@@ -41,8 +41,8 @@ export default function RootLayout({
             <UserHeader />
 
             <div
-              className="w-[100%] h-[100vh]"
-              style={{ width: "100%", position: "relative" }}
+              className="w-[100%] h-[100vh] "
+              style={{ width: "100%", position: "fixed" }}
             >
               <LightRays
                 raysOrigin="top-center"
@@ -55,11 +55,10 @@ export default function RootLayout({
                 noiseAmount={0.1}
                 distortion={0.05}
                 className="custom-rays"
-              >
-                {children}
-                <UserFooter />
-              </LightRays>
+              ></LightRays>
             </div>
+            {children}
+            <UserFooter />
           </ThemeProvider>
         </body>
       </html>

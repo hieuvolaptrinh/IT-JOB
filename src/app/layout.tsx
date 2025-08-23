@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import UserHeader from "@/components/custom/layout/user/header";
+import UserFooter from "@/components/custom/layout/user/footer";
+import LightRays from "@/components/custom/react.bits/light-rays";
+import { Button } from "@/components/ui/button";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,7 +39,27 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             <UserHeader />
-            {children}
+            <button>ádas</button>
+            <div
+              className="w-[100%] h-[100vh]"
+              style={{ width: "100%", position: "relative" }}
+            >
+              <LightRays
+                raysOrigin="top-center"
+                raysColor="#00ffff"
+                raysSpeed={1.5}
+                lightSpread={0.8}
+                rayLength={1.2}
+                followMouse={true}
+                mouseInfluence={0.1}
+                noiseAmount={0.1}
+                distortion={0.05}
+                className="custom-rays"
+              >
+                {children}
+                <UserFooter />
+              </LightRays>
+            </div>
           </ThemeProvider>
         </body>
       </html>

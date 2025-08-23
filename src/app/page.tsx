@@ -1,15 +1,94 @@
-import LightRays from "@/components/custom/react.bits/light-rays";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export default function Home() {
   return (
-    <>
-      <h1>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos
-        recusandae, qui assumenda, repellat quaerat ipsum iusto rerum blanditiis
-        quibusdam repudiandae perspiciatis quas deserunt sit itaque officiis
-        pariatur dolorum et provident.
-      </h1>
-    </>
+    <div className="container mx-auto px-4 py-8 min-h-screen">
+      <div className="flex flex-col items-center justify-center min-h-[80vh] space-y-8">
+        {/* Hero Section */}
+        <div className="text-center space-y-6 max-w-4xl">
+          <h1 className="text-4xl md:text-6xl font-bold">
+            <span className="bg-gradient-to-r from-sky-500 to-purple-600 bg-clip-text text-transparent">
+              Chào mừng đến với
+            </span>
+            <br />
+            <span className="bg-gradient-to-r from-purple-600 to-fuchsia-500 bg-clip-text text-transparent">
+              IT-Job Platform
+            </span>
+          </h1>
+
+          <p className="text-xl text-muted-foreground leading-relaxed">
+            Nền tảng kết nối nhân tài IT hàng đầu Việt Nam
+            <br />
+            Tìm kiếm cơ hội nghề nghiệp tuyệt vời hoặc tìm kiếm ứng viên phù hợp
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" className="text-lg px-8">
+              Tìm việc ngay
+            </Button>
+            <Button size="lg" variant="outline" className="text-lg px-8">
+              Đăng tin tuyển dụng
+            </Button>
+          </div>
+        </div>
+
+        {/* Feature Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl w-full mt-16">
+          <Card className="backdrop-blur-sm bg-card/80 border-primary/20">
+            <CardHeader>
+              <CardTitle className="text-primary">🚀 Cơ hội việc làm</CardTitle>
+              <CardDescription>
+                Hàng nghìn việc làm IT từ các công ty hàng đầu
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">
+                Frontend, Backend, Fullstack, DevOps, Mobile, AI/ML và nhiều vị
+                trí khác
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="backdrop-blur-sm bg-card/80 border-primary/20">
+            <CardHeader>
+              <CardTitle className="text-primary">
+                💼 Tuyển dụng dễ dàng
+              </CardTitle>
+              <CardDescription>
+                Đăng tin và tìm kiếm ứng viên chất lượng
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">
+                Hệ thống lọc ứng viên thông minh và quản lý ứng tuyển hiệu quả
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="backdrop-blur-sm bg-card/80 border-primary/20">
+            <CardHeader>
+              <CardTitle className="text-primary">
+                🎯 Phù hợp hoàn hảo
+              </CardTitle>
+              <CardDescription>
+                AI matching giữa ứng viên và nhà tuyển dụng
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">
+                Thuật toán thông minh giúp kết nối đúng người với đúng việc
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
   );
 }

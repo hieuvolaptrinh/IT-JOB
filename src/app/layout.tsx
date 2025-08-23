@@ -39,7 +39,7 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             <UserHeader />
-            <button>ádas</button>
+
             <div
               className="w-[100%] h-[100vh]"
               style={{ width: "100%", position: "relative" }}

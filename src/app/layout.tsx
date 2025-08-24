@@ -40,9 +40,6 @@ export default function RootLayout({
           >
             <TargetCursor spinDuration={2} hideDefaultCursor={true} />
 
-            <button className="cursor-target">Click me!</button>
-            <div className="cursor-target">Hover target</div>
-
             <UserHeader />
 
             {children}

@@ -1,43 +1,177 @@
 import { Badge } from "@/components/ui/badge";
-import { CiLocationOn } from "react-icons/ci";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  MapPin,
+  Clock,
+  DollarSign,
+  Users,
+  Calendar,
+  Bookmark,
+  Share2,
+} from "lucide-react";
 import Image from "next/image";
 
-const CompanyJobInfo = () => {
+interface JobHeaderProps {
+  job?: {
+    title: string;
+    company: string;
+    logo: string;
+    location: string;
+    salary: string;
+    type: string;
+    level: string;
+    postedDate: string;
+    applications: number;
+  };
+}
+
+const CompanyJobInfo = ({ job }: JobHeaderProps) => {
+  const defaultJob = {
+    title: "Flutter Mobile Apps Developer (Android, iOS, Dart)",
+    company: "CÔNG TY TNHH L.C.S",
+    logo: "/logo-company.jpg",
+    location: "Đà Nẵng",
+    salary: "15 - 25 triệu VND",
+    type: "Full-time",
+    level: "Middle",
+    postedDate: "2 ngày trước",
+    applications: 24,
+  };
+
+  const jobInfo = job || defaultJob;
+
   return (
-    <div className="p-6 border rounded-lg shadow-md bg-accent/30 grid grid-cols-3 gap-4">
-      <div className="col-span-1">
-        <div className="flex justify-around col-span-2">
-          <Image
-            src="/logo-company.jpg"
-            alt="Job Image"
-            width={100}
-            height={100}
-          />
-          <div>
-            <h1>CÔNG TY TNHH L.C.S</h1>
-            <p>Flutter Mobile Apps Developer (Android, iOS, Dart)</p>
-            <div className="flex space-x-2 mt-2">
-              {" "}
-              <Badge variant="destructive">
-                <CiLocationOn /> Đà nẵng
+    <Card className="mb-8 overflow-hidden border-0 shadow-lg bg-gradient-to-r from-background via-background to-accent/10">
+      <CardContent className="p-8">
+        <div className="flex flex-col lg:flex-row gap-6">
+          {/* Company Logo */}
+          <div className="flex-shrink-0">
+            <div className="relative">
+              <Image
+                src={jobInfo.logo}
+                alt={jobInfo.company}
+                width={100}
+                height={100}
+                className="cursor-target rounded-xl shadow-md border-2 border-background"
+              />
+            </div>
+          </div>
+
+          {/* Job Information */}
+          <div className="flex-1 space-y-4">
+            <div>
+              <h1 className="text-2xl lg:text-3xl font-bold text-foreground leading-tight">
+                {jobInfo.title}
+              </h1>
+              <p className="text-lg text-muted-foreground mt-1">
+                {jobInfo.company}
+              </p>
+            </div>
+
+            {/* Job Meta Information */}
+            <div className="flex flex-wrap gap-3">
+              <Badge
+                variant="secondary"
+                className="cursor-target text-sm py-1 px-3"
+              >
+                <MapPin className="cursor-target h-4 w-4 mr-1" />
+                {jobInfo.location}
               </Badge>
-              <Badge variant="destructive">
-                <CiLocationOn /> 2 ngày trước
+              <Badge
+                variant="secondary"
+                className="cursor-target text-sm py-1 px-3"
+              >
+                <DollarSign className="cursor-target h-4 w-4 mr-1" />
+                {jobInfo.salary}
               </Badge>
+              <Badge
+                variant="secondary"
+                className="cursor-target text-sm py-1 px-3"
+              >
+                <Clock className="cursor-target h-4 w-4 mr-1" />
+                {jobInfo.type}
+              </Badge>
+              <Badge
+                variant="secondary"
+                className="cursor-target text-sm py-1 px-3"
+              >
+                <Users className="cursor-target h-4 w-4 mr-1" />
+                {jobInfo.level}
+              </Badge>
+            </div>
+
+            {/* Additional Info */}
+            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+              <div className="flex items-center gap-1">
+                <Calendar className="cursor-target h-4 w-4" />
+                <span>Đăng {jobInfo.postedDate}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Users className="cursor-target h-4 w-4" />
+                <span>{jobInfo.applications} ứng viên</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex flex-col lg:flex-row gap-3 lg:items-start">
+            <Button size="lg" className="cursor-target lg:min-w-[140px]">
+              Ứng tuyển ngay
+            </Button>
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                size="lg"
+                className="cursor-target flex-1 lg:flex-none"
+              >
+                <Bookmark className="cursor-target h-4 w-4 mr-2" />
+                Lưu
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                className="cursor-target flex-1 lg:flex-none"
+              >
+                <Share2 className="cursor-target h-4 w-4 mr-2" />
+                Chia sẻ
+              </Button>
             </div>
           </div>
         </div>
-      </div>
-      <div className="col-span-2">
-        <h2 className="text-lg font-semibold">Mô tả công việc</h2>
-        <p className="mt-2 ">
-          Chúng tôi đang tìm kiếm một Flutter Mobile Apps Developer có kinh
-          nghiệm trong việc phát triển ứng dụng di động cho cả Android và iOS.
-          Bạn sẽ làm việc trong một môi trường năng động và sáng tạo, tham gia
-          vào việc thiết kế và phát triển các ứng dụng di động chất lượng cao.
-        </p>
-      </div>
-    </div>
+
+        {/* Quick Highlights */}
+        <div className="mt-6 pt-6 border-t border-border">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-primary">2+</div>
+              <div className="text-xs text-muted-foreground">
+                Năm kinh nghiệm
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-primary">Flutter</div>
+              <div className="text-xs text-muted-foreground">
+                Công nghệ chính
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-primary">Remote</div>
+              <div className="text-xs text-muted-foreground">
+                Hình thức làm việc
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-primary">15-25M</div>
+              <div className="text-xs text-muted-foreground">
+                Mức lương (VND)
+              </div>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   );
 };
+
 export default CompanyJobInfo;

@@ -85,7 +85,7 @@ export default function FormLogin() {
             {/* Submit */}
             <Button
               type="submit"
-              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold"
+              className="cursor-target w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold"
             >
               Đăng nhập
             </Button>
@@ -104,9 +104,9 @@ export default function FormLogin() {
               type="button"
               onClick={handleGoogleLogin}
               variant="outline"
-              className="w-full flex items-center justify-center gap-2 border-gray-300 dark:border-gray-700"
+              className="cursor-target w-full flex items-center justify-center gap-2 border-gray-300 dark:border-gray-700"
             >
-              <FcGoogle className="text-xl" />
+              <FcGoogle className="cursor-target text-xl" />
               Đăng nhập bằng Google
             </Button>
 
@@ -115,7 +115,7 @@ export default function FormLogin() {
               Chưa có tài khoản?{" "}
               <a
                 href="/register"
-                className="text-blue-600 dark:text-blue-400 hover:underline"
+                className="cursor-target text-blue-600 dark:text-blue-400 hover:underline"
               >
                 Đăng ký ngay
               </a>

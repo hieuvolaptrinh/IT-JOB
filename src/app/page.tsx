@@ -91,10 +91,14 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="text-lg px-8">
+              <Button size="lg" className="text-lg px-8 cursor-target">
                 Tìm việc ngay
               </Button>
-              <Button size="lg" variant="outline" className="text-lg px-8">
+              <Button
+                size="lg"
+                variant="outline"
+                className="text-lg px-8 cursor-target"
+              >
                 Đăng tin tuyển dụng
               </Button>
             </div>
@@ -113,7 +117,7 @@ export default function Home() {
           />
           {/* Feature Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl w-full mt-10">
-            <Card className="backdrop-blur-sm bg-card/80 border-primary/20">
+            <Card className="backdrop-blur-sm bg-card/80 border-primary/20 cursor-target">
               <CardHeader>
                 <CardTitle className="text-primary">
                   🚀 Cơ hội việc làm
@@ -130,7 +134,7 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="backdrop-blur-sm bg-card/80 border-primary/20">
+            <Card className="backdrop-blur-sm bg-card/80 border-primary/20 cursor-target">
               <CardHeader>
                 <CardTitle className="text-primary">
                   💼 Tuyển dụng dễ dàng
@@ -146,7 +150,7 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="backdrop-blur-sm bg-card/80 border-primary/20">
+            <Card className="backdrop-blur-sm bg-card/80 border-primary/20 cursor-target">
               <CardHeader>
                 <CardTitle className="text-primary">
                   🎯 Phù hợp hoàn hảo

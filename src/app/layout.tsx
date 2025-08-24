@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import UserHeader from "@/components/custom/layout/user/header";
 import UserFooter from "@/components/custom/layout/user/footer";
 import LightRays from "@/components/custom/react.bits/light-rays";
+import TargetCursor from "@/components/custom/react.bits/target.cursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,6 +38,11 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
+            <TargetCursor spinDuration={2} hideDefaultCursor={true} />
+
+            <button className="cursor-target">Click me!</button>
+            <div className="cursor-target">Hover target</div>
+
             <UserHeader />
 
             {children}

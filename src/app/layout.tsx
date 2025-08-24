@@ -37,7 +37,10 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <UserHeader />
+            <div className="user-header té tes hiếu">
+              {" "}
+              <UserHeader />
+            </div>
 
             <div
               className="w-[100%] h-[100vh] "

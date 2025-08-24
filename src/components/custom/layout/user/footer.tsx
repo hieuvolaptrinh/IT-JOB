@@ -39,7 +39,7 @@ const UserFooter = () => {
         {/* Logo và Social Links */}
         <div className="md:col-span-4 lg:col-span-3">
           <div className="flex items-center space-x-3 mb-6">
-            <Avatar className="h-12 w-12 ring-2 ring-primary/20">
+            <Avatar className="cursor-target h-12 w-12 ring-2 ring-primary/20">
               <AvatarImage src="https://github.com/shadcn.png" alt="IT Job" />
               <AvatarFallback className="bg-gradient-to-br from-sky-400 to-purple-600 text-white font-semibold">
                 IJ
@@ -65,23 +65,23 @@ const UserFooter = () => {
             <Button
               variant="outline"
               size="icon"
-              className="hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="cursor-target hover:bg-primary  transition-colors"
             >
-              <Github className="h-4 w-4" />
+              <Github className="cursor-target h-4 w-4" />
             </Button>
             <Button
               variant="outline"
               size="icon"
-              className="hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="cursor-target hover:bg-primary  transition-colors"
             >
-              <Linkedin className="h-4 w-4" />
+              <Linkedin className="cursor-target h-4 w-4" />
             </Button>
             <Button
               variant="outline"
               size="icon"
-              className="hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="cursor-target hover:bg-primary  transition-colors"
             >
-              <Facebook className="h-4 w-4" />
+              <Facebook className="cursor-target h-4 w-4" />
             </Button>
           </div>
         </div>
@@ -93,46 +93,46 @@ const UserFooter = () => {
             <li>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors flex items-center group"
+                className="cursor-target text-muted-foreground hover:text-primary transition-colors flex items-center group"
               >
                 Giới thiệu
-                <ArrowRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="cursor-target h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             </li>
             <li>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors flex items-center group"
+                className="cursor-target text-muted-foreground hover:text-primary transition-colors flex items-center group"
               >
                 Tầm nhìn
-                <ArrowRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="cursor-target h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             </li>
             <li>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors flex items-center group"
+                className="cursor-target text-muted-foreground hover:text-primary transition-colors flex items-center group"
               >
                 Sứ mệnh
-                <ArrowRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="cursor-target h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             </li>
             <li>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors flex items-center group"
+                className="cursor-target text-muted-foreground hover:text-primary transition-colors flex items-center group"
               >
                 Đội ngũ
-                <ArrowRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="cursor-target h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             </li>
             <li>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors flex items-center group"
+                className="cursor-target text-muted-foreground hover:text-primary transition-colors flex items-center group"
               >
                 Tuyển dụng
-                <ArrowRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="cursor-target h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             </li>
           </ul>
@@ -145,46 +145,46 @@ const UserFooter = () => {
             <li>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors flex items-center group"
+                className="cursor-target text-muted-foreground hover:text-primary transition-colors flex items-center group"
               >
                 Tìm việc làm
-                <ArrowRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="cursor-target h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             </li>
             <li>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors flex items-center group"
+                className="cursor-target text-muted-foreground hover:text-primary transition-colors flex items-center group"
               >
                 Đăng tin tuyển dụng
-                <ArrowRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="cursor-target h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             </li>
             <li>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors flex items-center group"
+                className="cursor-target text-muted-foreground hover:text-primary transition-colors flex items-center group"
               >
                 Tư vấn nghề nghiệp
-                <ArrowRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="cursor-target h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             </li>
             <li>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors flex items-center group"
+                className="cursor-target text-muted-foreground hover:text-primary transition-colors flex items-center group"
               >
                 Đánh giá kỹ năng
-                <ArrowRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="cursor-target h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             </li>
             <li>
               <a
                 href="#"
-                className="text-muted-foreground hover:text-primary transition-colors flex items-center group"
+                className="cursor-target text-muted-foreground hover:text-primary transition-colors flex items-center group"
               >
                 Khóa học
-                <ArrowRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="cursor-target h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             </li>
           </ul>
@@ -195,19 +195,19 @@ const UserFooter = () => {
           <h3 className="font-semibold text-foreground mb-4">Liên hệ</h3>
           <div className="space-y-3">
             <div className="flex items-center space-x-3 text-muted-foreground">
-              <Mail className="h-4 w-4 text-primary" />
+              <Mail className="cursor-target h-4 w-4 text-primary" />
               <span className="text-sm">contact@itjob.vn</span>
             </div>
             <div className="flex items-center space-x-3 text-muted-foreground">
-              <Phone className="h-4 w-4 text-primary" />
+              <Phone className="cursor-target h-4 w-4 text-primary" />
               <span className="text-sm">+84 123 456 789</span>
             </div>
             <div className="flex items-center space-x-3 text-muted-foreground">
-              <MapPin className="h-4 w-4 text-primary" />
+              <MapPin className="cursor-target h-4 w-4 text-primary" />
               <span className="text-sm">Tp. Hồ Chí Minh, Việt Nam</span>
             </div>
             <div className="flex items-center space-x-3 text-muted-foreground">
-              <Globe className="h-4 w-4 text-primary" />
+              <Globe className="cursor-target h-4 w-4 text-primary" />
               <span className="text-sm">www.itjob.vn</span>
             </div>
           </div>
@@ -215,7 +215,7 @@ const UserFooter = () => {
           <div className="mt-4">
             <Badge
               variant="secondary"
-              className="bg-gradient-to-r from-sky-100 to-purple-100 text-sky-800 dark:from-purple-900/20 dark:to-sky-900/20 dark:text-purple-300"
+              className="cursor-target bg-gradient-to-r from-sky-100 to-purple-100 text-sky-800 dark:from-purple-900/20 dark:to-sky-900/20 dark:text-purple-300"
             >
               🔥 Mới ra mắt
             </Badge>
@@ -223,25 +223,26 @@ const UserFooter = () => {
         </div>
 
         {/* Interactive Stack */}
-        <div className="md:col-span-2 flex justify-center items-center">
-          <div className="relative">
-            <Stack
-              randomRotation={true}
-              sensitivity={150}
-              sendToBackOnClick={true}
-              cardDimensions={{ width: 180, height: 180 }}
-              cardsData={images}
-              animationConfig={{ stiffness: 300, damping: 25 }}
-            />
-            <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2">
-              <Badge
-                variant="outline"
-                className="text-xs bg-card/80 backdrop-blur-sm"
-              >
-                Kéo thả để tương tác
-              </Badge>
-            </div>
-          </div>
+        <div className="md:col-span-2  ">
+          <h3 className="font-semibold text-foreground mb-4">
+            Hình ảnh tiêu biểu
+          </h3>
+
+          <Stack
+            randomRotation={true}
+            sensitivity={150}
+            sendToBackOnClick={true}
+            cardDimensions={{ width: 200, height: 200 }}
+            cardsData={images}
+            animationConfig={{ stiffness: 200, damping: 25 }}
+          />
+
+          <Badge
+            variant="outline"
+            className="cursor-target text-xs bg-card/80 backdrop-blur-sm mt-5"
+          >
+            Kéo thả để tương tác
+          </Badge>
         </div>
       </div>
 
@@ -251,32 +252,32 @@ const UserFooter = () => {
           <div className="flex items-center space-x-2 text-muted-foreground">
             <span className="text-sm">© 2024 IT-Job Platform.</span>
             <span className="text-sm">Được phát triển với</span>
-            <Heart className="h-4 w-4 text-red-500 fill-current animate-pulse" />
+            <Heart className="cursor-target h-4 w-4 text-red-500 fill-current animate-pulse" />
             <span className="text-sm">tại Việt Nam</span>
           </div>
 
           <div className="flex space-x-6 text-sm">
             <a
               href="#"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="cursor-target text-muted-foreground hover:text-primary transition-colors"
             >
               Điều khoản sử dụng
             </a>
             <a
               href="#"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="cursor-target text-muted-foreground hover:text-primary transition-colors"
             >
               Chính sách bảo mật
             </a>
             <a
               href="#"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="cursor-target text-muted-foreground hover:text-primary transition-colors"
             >
               Cookie
             </a>
             <a
               href="#"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="cursor-target text-muted-foreground hover:text-primary transition-colors"
             >
               Trợ giúp
             </a>

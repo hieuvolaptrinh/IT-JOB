@@ -122,7 +122,7 @@ export default function FormRegister() {
             {/* Submit */}
             <Button
               type="submit"
-              className="w-full bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-500 hover:to-teal-500 text-white font-semibold"
+              className="cursor-target w-full bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-500 hover:to-teal-500 text-white font-semibold"
             >
               Đăng ký
             </Button>
@@ -141,9 +141,9 @@ export default function FormRegister() {
               type="button"
               onClick={handleGoogleRegister}
               variant="outline"
-              className="w-full flex items-center justify-center gap-2 border-gray-300 dark:border-gray-700"
+              className="cursor-target w-full flex items-center justify-center gap-2 border-gray-300 dark:border-gray-700"
             >
-              <FcGoogle className="text-xl" />
+              <FcGoogle className="cursor-target text-xl" />
               Đăng ký bằng Google
             </Button>
 
@@ -152,7 +152,7 @@ export default function FormRegister() {
               Đã có tài khoản?{" "}
               <a
                 href="/login"
-                className="text-blue-600 dark:text-blue-400 hover:underline"
+                className="cursor-target text-blue-600 dark:text-blue-400 hover:underline"
               >
                 Đăng nhập ngay
               </a>

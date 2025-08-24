@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import UserHeader from "@/components/custom/layout/user/header";
 import UserFooter from "@/components/custom/layout/user/footer";
 import LightRays from "@/components/custom/react.bits/light-rays";
+import TargetCursor from "@/components/custom/react.bits/target.cursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,28 +38,9 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <div className="dev test conflict">
-              {" "}
-              <UserHeader />
-            </div>
+            <TargetCursor spinDuration={2} hideDefaultCursor={true} />
 
-            <div
-              className="w-[100%] h-[100vh] "
-              style={{ width: "100%", position: "fixed" }}
-            >
-              <LightRays
-                raysOrigin="top-center"
-                raysColor="#00ffff"
-                raysSpeed={1.5}
-                lightSpread={0.8}
-                rayLength={1.2}
-                followMouse={true}
-                mouseInfluence={0.1}
-                noiseAmount={0.1}
-                distortion={0.05}
-                className="custom-rays"
-              ></LightRays>
-            </div>
+            <UserHeader />
 
             {children}
             <UserFooter />

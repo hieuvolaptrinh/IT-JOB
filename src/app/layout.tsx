@@ -5,7 +5,6 @@ import { ThemeProvider } from "@/components/theme-provider";
 import UserHeader from "@/components/custom/layout/user/header";
 import UserFooter from "@/components/custom/layout/user/footer";
 import LightRays from "@/components/custom/react.bits/light-rays";
-import { Button } from "@/components/ui/button";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -57,6 +56,7 @@ export default function RootLayout({
                 className="custom-rays"
               ></LightRays>
             </div>
+
             {children}
             <UserFooter />
           </ThemeProvider>

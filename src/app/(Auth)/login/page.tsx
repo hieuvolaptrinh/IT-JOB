@@ -1,14 +1,13 @@
 "use client";
 
-import FormLogin from "./FormLogin";
-import Image from "next/image";
+import FormLogin from "./form.login";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 
 export default function Page() {
   return (
-    <div className="h-[88vh] w-full flex bg-gradient-to-br from-blue-100 via-white to-purple-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="container mx-auto h-[88vh] w-full flex ">
       {/* Bên trái */}
-      <div className="flex-1 hidden md:flex flex-col items-center justify-center p-10 space-y-6">
+      <div className="mt-10 flex-1 hidden md:flex flex-col items-center justify-center p-10 space-y-6">
         {/* Hình minh họa động (có thể thay bằng Lottie) */}
         <DotLottieReact src="actionImage.lottie" loop autoplay />
 
@@ -27,7 +26,7 @@ export default function Page() {
       </div>
 
       {/* Bên phải */}
-      <div className="flex-1 flex items-center justify-center bg-white/90 dark:bg-gray-950/95 shadow-2xl rounded-l-3xl">
+      <div className="flex-1 flex items-center justify-center">
         <FormLogin />
       </div>
     </div>

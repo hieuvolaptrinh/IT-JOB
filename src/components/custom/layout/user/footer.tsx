@@ -34,8 +34,8 @@ const images = [
 ];
 const UserFooter = () => {
   return (
-    <footer className="py-12 mx-auto md:container px-4 backdrop-blur-sm bg-primary/5 border-t border-border/50">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+    <footer className="mt-10 py-12 mx-auto px-4 backdrop-blur-sm bg-primary/5 border-t border-border/50">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 px-20">
         {/* Logo và Social Links */}
         <div className="md:col-span-4 lg:col-span-3">
           <div className="flex items-center space-x-3 mb-6">

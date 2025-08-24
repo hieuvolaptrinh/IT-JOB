@@ -308,7 +308,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
         ) : (
           <img
             className={cx(
-              "h-[var(--logoloop-logoHeight)] w-auto block object-contain ",
+              "h-[var(--logoloop-logoHeight)] w-auto block object-contain cursor-target",
               "[-webkit-user-drag:none] pointer-events-none",
               "[image-rendering:-webkit-optimize-contrast]",
               "motion-reduce:transition-none",
@@ -335,7 +335,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
         const inner = (item as any).href ? (
           <a
             className={cx(
-              "inline-flex items-center no-underline rounded",
+              "inline-flex items-center no-underline rounded cursor-target",
               "transition-opacity duration-200 ease-linear",
               "hover:opacity-80",
               "focus-visible:outline focus-visible:outline-current focus-visible:outline-offset-2"
@@ -371,7 +371,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
       () =>
         Array.from({ length: copyCount }, (_, copyIndex) => (
           <ul
-            className="flex items-center"
+            className="flex items-center "
             key={`copy-${copyIndex}`}
             role="list"
             aria-hidden={copyIndex > 0}

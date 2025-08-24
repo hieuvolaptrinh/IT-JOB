@@ -5,7 +5,7 @@ import FormRegister from "@/app/(Auth)/register/form.register";
 
 export default function Page() {
   return (
-    <div className=" mx-auto h-[100vh]">
+    <div className="container  mx-auto ">
       <div className="  flex ">
         {/* Bên trái */}
         <div className="mt-10 flex-1 hidden md:flex flex-col items-center justify-center p-10 space-y-6">
@@ -27,7 +27,7 @@ export default function Page() {
         </div>
 
         {/* Bên phải */}
-        <div className="mt-15 flex-1 flex items-center justify-center">
+        <div className="mt-20 flex-1 flex items-center justify-center">
           <FormRegister />
         </div>
       </div>

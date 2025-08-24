@@ -223,25 +223,26 @@ const UserFooter = () => {
         </div>
 
         {/* Interactive Stack */}
-        <div className="md:col-span-2 flex justify-center items-center">
-          <div className="relative">
-            <Stack
-              randomRotation={true}
-              sensitivity={150}
-              sendToBackOnClick={true}
-              cardDimensions={{ width: 180, height: 180 }}
-              cardsData={images}
-              animationConfig={{ stiffness: 300, damping: 25 }}
-            />
-            <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2">
-              <Badge
-                variant="outline"
-                className="text-xs bg-card/80 backdrop-blur-sm"
-              >
-                Kéo thả để tương tác
-              </Badge>
-            </div>
-          </div>
+        <div className="md:col-span-2  ">
+          <h3 className="font-semibold text-foreground mb-4">
+            Hình ảnh tiêu biểu
+          </h3>
+
+          <Stack
+            randomRotation={true}
+            sensitivity={150}
+            sendToBackOnClick={true}
+            cardDimensions={{ width: 200, height: 200 }}
+            cardsData={images}
+            animationConfig={{ stiffness: 200, damping: 25 }}
+          />
+
+          <Badge
+            variant="outline"
+            className="text-xs bg-card/80 backdrop-blur-sm mt-5"
+          >
+            Kéo thả để tương tács
+          </Badge>
         </div>
       </div>
 

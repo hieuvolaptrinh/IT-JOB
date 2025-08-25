@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import { useRef, useEffect, useState } from "react";
 import { Renderer, Program, Triangle, Mesh } from "ogl";
@@ -394,33 +393,32 @@ void main() {
     const u = uniformsRef.current;
     const renderer = rendererRef.current;
 
-    // @ts-ignore
     u.raysColor.value = hexToRgb(raysColor);
-    // @ts-ignore
+
     u.raysSpeed.value = raysSpeed;
-    // @ts-ignore
+
     u.lightSpread.value = lightSpread;
-    // @ts-ignore
+
     u.rayLength.value = rayLength;
-    // @ts-ignore
+
     u.pulsating.value = pulsating ? 1.0 : 0.0;
-    // @ts-ignore
+
     u.fadeDistance.value = fadeDistance;
-    // @ts-ignore
+
     u.saturation.value = saturation;
-    // @ts-ignore
+
     u.mouseInfluence.value = mouseInfluence;
-    // @ts-ignore
+
     u.noiseAmount.value = noiseAmount;
-    // @ts-ignore
+
     u.distortion.value = distortion;
 
     const { clientWidth: wCSS, clientHeight: hCSS } = containerRef.current;
     const dpr = renderer.dpr;
     const { anchor, dir } = getAnchorAndDir(raysOrigin, wCSS * dpr, hCSS * dpr);
-    // @ts-ignore
+
     u.rayPos.value = anchor;
-    // @ts-ignore
+
     u.rayDir.value = dir;
   }, [
     raysColor,

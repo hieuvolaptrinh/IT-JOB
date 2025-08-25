@@ -1,5 +1,8 @@
 import LightRays from "@/components/custom/react.bits/light-rays";
+<<<<<<< HEAD
 import LogoLoop from "@/components/custom/react.bits/logo.loop";
+=======
+>>>>>>> homePage
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -8,6 +11,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import Routes from "@/routes";
+import Link from "next/link";
 
 import {
   SiReact,
@@ -33,10 +38,10 @@ const techLogos = [
 
 export default function Home() {
   return (
-    <div data-page="home">
+    <div className="container mx-auto px-4 py-8 min-h-screen">
       <div
-        className="w-[100%] h-[100vh] "
-        style={{ width: "100%", position: "fixed", zIndex: -1 }}
+        className="w-[100%] h-[100vh] pointer-events-none"
+        style={{ width: "100%", position: "fixed" }}
       >
         <LightRays
           raysOrigin="top-center"
@@ -51,19 +56,18 @@ export default function Home() {
           className="custom-rays"
         ></LightRays>
       </div>
-      <div className="container mx-auto px-4 py-20 relative z-10">
-        <div className="flex flex-col items-center justify-center  space-y-8">
-          {/* Hero Section */}
-          <div className="text-center space-y-6 max-w-4xl">
-            <h1 className="text-4xl md:text-6xl font-bold">
-              <span className="bg-gradient-to-r from-sky-500 to-purple-600 bg-clip-text text-transparent">
-                Chào mừng đến với
-              </span>
-              <br />
-              <span className="bg-gradient-to-r from-purple-600 to-fuchsia-500 bg-clip-text text-transparent">
-                IT-Job Platform
-              </span>
-            </h1>
+      <div className="flex flex-col items-center justify-center min-h-[80vh] space-y-8">
+        {/* Hero Section */}
+        <div className="text-center space-y-6 max-w-4xl mt-20">
+          <h1 className="text-4xl md:text-6xl font-bold">
+            <span className="bg-gradient-to-r from-sky-500 to-purple-600 bg-clip-text text-transparent">
+              Chào mừng đến với
+            </span>
+            <br />
+            <span className="bg-gradient-to-r from-purple-600 to-fuchsia-500 bg-clip-text text-transparent">
+              IT-Job Platform
+            </span>
+          </h1>
 
             <p className="text-xl text-muted-foreground leading-relaxed">
               Nền tảng kết nối nhân tài IT hàng đầu Việt Nam

@@ -229,7 +229,7 @@ const UserFooter = () => {
           </h3>
 
           <Stack
-            randomRotation={true}
+            // randomRotation={true}
             sensitivity={150}
             sendToBackOnClick={true}
             cardDimensions={{ width: 200, height: 200 }}

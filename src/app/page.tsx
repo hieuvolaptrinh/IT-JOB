@@ -1,8 +1,5 @@
 import LightRays from "@/components/custom/react.bits/light-rays";
-<<<<<<< HEAD
 import LogoLoop from "@/components/custom/react.bits/logo.loop";
-=======
->>>>>>> homePage
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -69,89 +66,87 @@ export default function Home() {
             </span>
           </h1>
 
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              Nền tảng kết nối nhân tài IT hàng đầu Việt Nam
-              <br />
-              Tìm kiếm cơ hội nghề nghiệp tuyệt vời hoặc tìm kiếm ứng viên phù
-              hợp
-            </p>
+          <p className="text-xl text-muted-foreground leading-relaxed">
+            Nền tảng kết nối nhân tài IT hàng đầu Việt Nam
+            <br />
+            Tìm kiếm cơ hội nghề nghiệp tuyệt vời hoặc tìm kiếm ứng viên phù hợp
+          </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href={Routes.home}>
               <Button size="lg" className="text-lg px-8 cursor-target">
                 Tìm việc ngay
               </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="text-lg px-8 cursor-target"
-              >
-                Đăng tin tuyển dụng
-              </Button>
-            </div>
+            </Link>
+            <Button
+              size="lg"
+              variant="outline"
+              className="text-lg px-8 cursor-target"
+            >
+              Đăng tin tuyển dụng
+            </Button>
           </div>
-          <LogoLoop
-            logos={techLogos}
-            speed={60}
-            direction="left"
-            logoHeight={48}
-            gap={40}
-            pauseOnHover
-            scaleOnHover
-            fadeOut
-            // fadeOutColor="#ffffff"
-            ariaLabel="Technology partners"
-          />
-          {/* Feature Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl w-full mt-10">
-            <Card className="backdrop-blur-sm bg-card/80 border-primary/20 cursor-target">
-              <CardHeader>
-                <CardTitle className="text-primary">
-                  🚀 Cơ hội việc làm
-                </CardTitle>
-                <CardDescription>
-                  Hàng nghìn việc làm IT từ các công ty hàng đầu
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Frontend, Backend, Fullstack, DevOps, Mobile, AI/ML và nhiều
-                  vị trí khác
-                </p>
-              </CardContent>
-            </Card>
+        </div>
+        <LogoLoop
+          logos={techLogos}
+          speed={60}
+          direction="left"
+          logoHeight={48}
+          gap={40}
+          pauseOnHover
+          scaleOnHover
+          fadeOut
+          // fadeOutColor="#ffffff"
+          ariaLabel="Technology partners"
+        />
+        {/* Feature Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl w-full mt-10">
+          <Card className="backdrop-blur-sm bg-card/80 border-primary/20 cursor-target">
+            <CardHeader>
+              <CardTitle className="text-primary">🚀 Cơ hội việc làm</CardTitle>
+              <CardDescription>
+                Hàng nghìn việc làm IT từ các công ty hàng đầu
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">
+                Frontend, Backend, Fullstack, DevOps, Mobile, AI/ML và nhiều vị
+                trí khác
+              </p>
+            </CardContent>
+          </Card>
 
-            <Card className="backdrop-blur-sm bg-card/80 border-primary/20 cursor-target">
-              <CardHeader>
-                <CardTitle className="text-primary">
-                  💼 Tuyển dụng dễ dàng
-                </CardTitle>
-                <CardDescription>
-                  Đăng tin và tìm kiếm ứng viên chất lượng
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Hệ thống lọc ứng viên thông minh và quản lý ứng tuyển hiệu quả
-                </p>
-              </CardContent>
-            </Card>
+          <Card className="backdrop-blur-sm bg-card/80 border-primary/20 cursor-target">
+            <CardHeader>
+              <CardTitle className="text-primary">
+                💼 Tuyển dụng dễ dàng
+              </CardTitle>
+              <CardDescription>
+                Đăng tin và tìm kiếm ứng viên chất lượng
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">
+                Hệ thống lọc ứng viên thông minh và quản lý ứng tuyển hiệu quả
+              </p>
+            </CardContent>
+          </Card>
 
-            <Card className="backdrop-blur-sm bg-card/80 border-primary/20 cursor-target">
-              <CardHeader>
-                <CardTitle className="text-primary">
-                  🎯 Phù hợp hoàn hảo
-                </CardTitle>
-                <CardDescription>
-                  AI matching giữa ứng viên và nhà tuyển dụng
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Thuật toán thông minh giúp kết nối đúng người với đúng việc
-                </p>
-              </CardContent>
-            </Card>
-          </div>
+          <Card className="backdrop-blur-sm bg-card/80 border-primary/20 cursor-target">
+            <CardHeader>
+              <CardTitle className="text-primary">
+                🎯 Phù hợp hoàn hảo
+              </CardTitle>
+              <CardDescription>
+                AI matching giữa ứng viên và nhà tuyển dụng
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">
+                Thuật toán thông minh giúp kết nối đúng người với đúng việc
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>

@@ -1,3 +1,4 @@
+"use client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,6 +9,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { useState, useEffect } from "react";
 
 import { Menu } from "lucide-react";
 import Link from "next/link";
@@ -16,6 +18,21 @@ import { ModeToggle } from "../../toggle-them";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const UserHeader = () => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 500) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const navigationItems = [
     {
       title: "Jobs",
@@ -60,7 +77,14 @@ const UserHeader = () => {
     // responsive lg
 
     <>
-      <header className="container fixed top-0 left-1/2 translate-x-[-50%] z-50 md:w-[80%] mt-2 bg-primary/5 backdrop-blur-sm  px-4 rounded-3xl shadow-2xl shadow-primary/30 border-1 border-primary/50">
+      <header
+        className={`
+    container fixed top-0 left-1/2 translate-x-[-50%] z-50 
+    md:w-[80%] mt-2 px-4 rounded-3xl shadow-2xl shadow-primary/30 border-1 border-primary/50 backdrop-blur-sm
+    transition-colors duration-500
+    ${scrolled ? "bg-primary/5" : "bg-background"}
+  `}
+      >
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center space-x-3">

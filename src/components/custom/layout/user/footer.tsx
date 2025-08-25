@@ -226,7 +226,7 @@ const UserFooter = () => {
         <div className="md:col-span-2 flex justify-center items-center">
           <div className="relative">
             <Stack
-              randomRotation={true}
+              // randomRotation={true}
               sensitivity={150}
               sendToBackOnClick={true}
               cardDimensions={{ width: 180, height: 180 }}

@@ -1,3 +1,4 @@
+import LightRays from "@/components/custom/react.bits/light-rays";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -6,13 +7,32 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import Routes from "@/routes";
+import Link from "next/link";
 
 export default function Home() {
   return (
     <div className="container mx-auto px-4 py-8 min-h-screen">
+      <div
+        className="w-[100%] h-[100vh] pointer-events-none"
+        style={{ width: "100%", position: "fixed" }}
+      >
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#00ffff"
+          raysSpeed={1.5}
+          lightSpread={0.8}
+          rayLength={1.2}
+          followMouse={true}
+          mouseInfluence={0.1}
+          noiseAmount={0.1}
+          distortion={0.05}
+          className="custom-rays"
+        ></LightRays>
+      </div>
       <div className="flex flex-col items-center justify-center min-h-[80vh] space-y-8">
         {/* Hero Section */}
-        <div className="text-center space-y-6 max-w-4xl">
+        <div className="text-center space-y-6 max-w-4xl mt-20">
           <h1 className="text-4xl md:text-6xl font-bold">
             <span className="bg-gradient-to-r from-sky-500 to-purple-600 bg-clip-text text-transparent">
               Chào mừng đến với
@@ -30,10 +50,16 @@ export default function Home() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-lg px-8">
-              Tìm việc ngay
-            </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8">
+            <Link href={Routes.home}>
+              <Button size="lg" className="text-lg px-8 cursor-pointer">
+                Tìm việc ngay
+              </Button>
+            </Link>
+            <Button
+              size="lg"
+              variant="outline"
+              className="text-lg px-8 cursor-pointer"
+            >
               Đăng tin tuyển dụng
             </Button>
           </div>

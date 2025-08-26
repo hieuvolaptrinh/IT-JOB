@@ -99,16 +99,16 @@ function FeaturedCompanies() {
       >
         {companies.map((c, i) => (
           <SwiperSlide key={i} className="!w-[800px] !h-[350px]">
-            <div className="shadow-lg bg-card transition-all duration-300 hover:scale-105 w-full mb-12 relative">
+            <div className="shadow-lg bg-card transition-all duration-300 hover:scale-105 w-full mb-12 relative ">
               {/* Cover */}
               <img
                 src={c.cover}
                 alt={c.name}
-                className="h-full w-full object-contain"
+                className="h-full w-full object-contain cursor-target"
               />
 
               {/* Info card */}
-              <div className="p-4 absolute rounded-2xl -bottom-15 left-1/2 transform -translate-x-1/2 bg-card w-[720px] shadow">
+              <div className="p-4 absolute rounded-2xl -bottom-15 left-1/2 transform -translate-x-1/2 bg-card w-[720px] shadow cursor-target">
                 <div className="flex items-center gap-3 mb-3">
                   <img
                     src={c.logo}

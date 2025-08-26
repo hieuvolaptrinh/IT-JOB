@@ -16,6 +16,7 @@ import Link from "next/link";
 import * as React from "react";
 import { ModeToggle } from "../../toggle-them";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Input } from "@/components/ui/input";
 
 const UserHeader = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -35,22 +36,16 @@ const UserHeader = () => {
 
   const navigationItems = [
     {
-      title: "Jobs",
-      href: "/jobs",
-      items: [
-        { title: "All Jobs", href: "/jobs" },
-        { title: "Frontend", href: "/jobs/frontend" },
-        { title: "Backend", href: "/jobs/backend" },
-        { title: "Fullstack", href: "/jobs/fullstack" },
-      ],
+      title: "Home Page",
+      href: "/home",
     },
     {
-      title: "Companies",
-      href: "/companies",
+      title: "Tools",
+      href: "/tools",
       items: [
-        { title: "Browse Companies", href: "/companies" },
-        { title: "Top Companies", href: "/companies/top" },
-        { title: "Startups", href: "/companies/startups" },
+        { title: "Create CV", href: "/tools/create-cv" },
+        { title: "Hiring Now", href: "/tools/hiring-now" },
+        { title: "Startups", href: "/tools/startups" },
       ],
     },
     {
@@ -118,26 +113,35 @@ const UserHeader = () => {
                   <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium transition-colors bg-primary/10 ">
                     {item.title}
                   </NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <div className="grid w-[300px] gap-1 p-4">
-                      {item.items.map((subItem) => (
-                        <NavigationMenuLink key={subItem.title} asChild>
-                          <Link
-                            href={subItem.href}
-                            className="block select-none space-y-1 cursor-target rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                          >
-                            <div className="text-sm font-medium">
-                              {subItem.title}
-                            </div>
-                          </Link>
-                        </NavigationMenuLink>
-                      ))}
-                    </div>
-                  </NavigationMenuContent>
+                  {item.items && (
+                    <NavigationMenuContent>
+                      <div className="grid w-[300px] gap-1 p-4">
+                        {item.items.map((subItem) => (
+                          <NavigationMenuLink key={subItem.title} asChild>
+                            <Link
+                              href={subItem.href}
+                              className="block select-none space-y-1 cursor-target rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                            >
+                              <div className="text-sm font-medium">
+                                {subItem.title}
+                              </div>
+                            </Link>
+                          </NavigationMenuLink>
+                        ))}
+                      </div>
+                    </NavigationMenuContent>
+                  )}
                 </NavigationMenuItem>
               ))}
             </NavigationMenuList>
           </NavigationMenu>
+          <div className="flex w-full sm:w-[20%] items-center gap-2 md:hidden">
+            <Input
+              type="email"
+              className="shadow-md shadow-primary/50"
+              placeholder="Email"
+            />
+          </div>
 
           {/* Right side - Auth buttons and theme toggle */}
           <div className="flex items-center space-x-3">
@@ -170,7 +174,20 @@ const UserHeader = () => {
                   <span className="sr-only">Toggle menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+              <SheetContent
+                side="right"
+                className="w-[300px] sm:w-[400px] pt-10"
+              >
+                <div className="flex w-full max-w-sm items-center gap-2">
+                  <Input
+                    type="email"
+                    className="shadow-md shadow-primary/50"
+                    placeholder="Email"
+                  />
+                  <Button type="submit" variant="default">
+                    Subscribe
+                  </Button>
+                </div>
                 <div className="flex flex-col space-y-4 mt-8">
                   <div className="flex flex-col space-y-2 sm:hidden">
                     <Button
@@ -192,15 +209,16 @@ const UserHeader = () => {
                           {item.title}
                         </h3>
                         <div className="flex flex-col space-y-1 pl-4">
-                          {item.items.map((subItem) => (
-                            <Link
-                              key={subItem.title}
-                              href={subItem.href}
-                              className="text-bold text-sm transition-colors hover:text-foreground/80 text-foreground/60"
-                            >
-                              {subItem.title}
-                            </Link>
-                          ))}
+                          {item.items &&
+                            item.items.map((subItem) => (
+                              <Link
+                                key={subItem.title}
+                                href={subItem.href}
+                                className="text-bold text-sm transition-colors hover:text-foreground/80 text-foreground/60"
+                              >
+                                {subItem.title}
+                              </Link>
+                            ))}
                         </div>
                       </div>
                     ))}

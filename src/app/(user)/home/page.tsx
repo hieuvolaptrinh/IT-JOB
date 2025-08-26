@@ -9,6 +9,7 @@ import QuickSearchSection from "@/components/custom/layout/user/home/quickSearch
 import SearchBar from "@/components/custom/layout/user/home/searchBar";
 import VantaGlobe from "@/components/custom/layout/user/home/techBackground";
 import TextRotator from "@/components/custom/layout/user/home/textRotater";
+import { jobToday, popularCompany } from "@/type/fake.data";
 import React from "react";
 
 function Page() {
@@ -25,6 +26,7 @@ function Page() {
           </div>
         </div>
       </div>
+
       <div className="bg-input min-h-screen w-full rounded-tl-[50px] rounded-tr-[50px] -mt-10">
         <div className="max-w-[1200px] mx-auto">
           <div className="z-10 -translate-y-30">
@@ -37,10 +39,17 @@ function Page() {
             <FeatureHr />
           </div>
           <div className="mt-20">
-            <JobToday />
+            <h2 className="text-3xl font-extrabold relative inline-block">
+              <span className="bg-gradient-to-r from-red-400 to-yellow-400 bg-clip-text text-transparent">
+                Công việc hôm nay
+              </span>
+              <span className="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-red-400 to-yellow-400 rounded-full opacity-30"></span>
+            </h2>
+
+            <JobToday jobs={jobToday} slidesPerView={3} />
           </div>
           <div className="mt-20">
-            <PopularCompanies />
+            <PopularCompanies popularCompany={popularCompany} />
           </div>
           <div className="mt-20">
             <NewestJob />

@@ -1,4 +1,4 @@
-import LogoLoop from "@/components/custom/react.bits/LogoLoop";
+import LogoLoop from "@/components/custom/react.bits/logo.loop";
 import React from "react";
 
 const hrLogo = [

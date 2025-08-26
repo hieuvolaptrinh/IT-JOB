@@ -127,7 +127,16 @@ function TopHeader({ onMobileMenuToggle }: { onMobileMenuToggle: () => void }) {
           </Button>
 
           <div className="hidden lg:flex items-center space-x-2">
-            <h1 className="text-xl font-bold font-mono">HR Portal</h1>
+            <h1 className="text-xl font-bold">
+              HR
+              <span className="bg-gradient-to-r from-sky-500 to-purple-600 bg-clip-text text-transparent">
+                IT
+              </span>
+              <span className="text-muted-foreground">-</span>
+              <span className="bg-gradient-to-r from-purple-600 to-fuchsia-500 bg-clip-text text-transparent">
+                Job
+              </span>
+            </h1>
           </div>
         </div>
 

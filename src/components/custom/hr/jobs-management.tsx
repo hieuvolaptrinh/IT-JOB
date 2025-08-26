@@ -3,24 +3,12 @@
 import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { hrJobs } from "@/type/fake.data";
+
 import { DataTable } from "./data-table";
+import { Job } from "@/type/test.type";
+import { hrJobs } from "@/type/fake.data";
 
-interface Job {
-  id: number;
-  title: string;
-  department: string;
-  location: string;
-  salary: string;
-  status: "open" | "draft" | "closed";
-  applicants: number;
-  datePosted: string;
-  skills: string[];
-}
-
-export function JobsManagement() {
-  const [jobs] = React.useState<Job[]>(hrJobs as Job[]);
-
+const JobsManagement = () => {
   const getStatusBadge = (status: string) => {
     const variants = {
       open: "default",
@@ -152,7 +140,7 @@ export function JobsManagement() {
 
       {/* Jobs Table */}
       <DataTable
-        data={jobs}
+        data={hrJobs as any}
         columns={columns}
         searchKey="title"
         filterKey="status"
@@ -161,4 +149,5 @@ export function JobsManagement() {
       />
     </div>
   );
-}
+};
+export default JobsManagement;

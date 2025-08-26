@@ -1,52 +1,11 @@
-"use client";
-
 import * as React from "react";
-import {
-  Users,
-  Briefcase,
-  Calendar,
-  TrendingUp,
-  Plus,
-  FileText,
-  UserPlus,
-  Bell,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Briefcase, Calendar, FileText, Bell } from "lucide-react";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { hrStats, hrActivities } from "@/type/fake.data";
+import { hrActivities } from "@/type/fake.data";
 
-interface KPICardProps {
-  title: string;
-  value: number;
-  icon: React.ReactNode;
-  trend?: number;
-  className?: string;
-}
-
-function KPICard({ title, value, icon, trend, className }: KPICardProps) {
-  return (
-    <Card className={className}>
-      <CardContent className="p-6">
-        <div className="flex items-center justify-between">
-          <div className="space-y-2">
-            <p className="text-sm font-mono text-muted-foreground uppercase tracking-wide">
-              {title}
-            </p>
-            <p className="text-3xl font-bold font-mono">{value}</p>
-            {trend && (
-              <div className="flex items-center text-xs">
-                <TrendingUp className="mr-1 h-3 w-3 text-green-500" />
-                <span className="text-green-500 font-mono">+{trend}%</span>
-                <span className="text-muted-foreground ml-1">vs last week</span>
-              </div>
-            )}
-          </div>
-          <div className="text-primary/60">{icon}</div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
+import QuickActions from "./dard.board/quiz.action";
+import KPI from "./dard.board/kpi";
 
 function ActivityFeed() {
   const formatTime = (timestamp: string) => {
@@ -100,53 +59,7 @@ function ActivityFeed() {
   );
 }
 
-function QuickActions() {
-  const actions = [
-    {
-      label: "Post New Job",
-      icon: <Plus className="h-4 w-4" />,
-      variant: "default" as const,
-      onClick: () => console.log("Post job"),
-    },
-    {
-      label: "Create Pipeline",
-      icon: <UserPlus className="h-4 w-4" />,
-      variant: "outline" as const,
-      onClick: () => console.log("Create pipeline"),
-    },
-    {
-      label: "Schedule Interview",
-      icon: <Calendar className="h-4 w-4" />,
-      variant: "outline" as const,
-      onClick: () => console.log("Schedule interview"),
-    },
-  ];
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-mono">Quick Actions</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="grid grid-cols-1 gap-3">
-          {actions.map((action, index) => (
-            <Button
-              key={index}
-              variant={action.variant}
-              onClick={action.onClick}
-              className="justify-start font-mono"
-            >
-              {action.icon}
-              {action.label}
-            </Button>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-export function HRDashboard() {
+const HRDashboard = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -157,45 +70,18 @@ export function HRDashboard() {
         </p>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <KPICard
-          title="Open Jobs"
-          value={hrStats.openJobs}
-          icon={<Briefcase className="h-8 w-8" />}
-          trend={12}
-        />
-        <KPICard
-          title="New Candidates"
-          value={hrStats.newCandidates}
-          icon={<Users className="h-8 w-8" />}
-          trend={8}
-        />
-        <KPICard
-          title="Today's Interviews"
-          value={hrStats.todayInterviews}
-          icon={<Calendar className="h-8 w-8" />}
-        />
-        <KPICard
-          title="Total Applications"
-          value={hrStats.totalApplications}
-          icon={<FileText className="h-8 w-8" />}
-          trend={15}
-        />
-      </div>
+      <KPI />
 
-      {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Activity Feed - Takes 2 columns on large screens */}
         <div className="lg:col-span-2">
           <ActivityFeed />
         </div>
 
-        {/* Quick Actions - Takes 1 column on large screens */}
         <div className="lg:col-span-1">
           <QuickActions />
         </div>
       </div>
     </div>
   );
-}
+};
+export default HRDashboard;

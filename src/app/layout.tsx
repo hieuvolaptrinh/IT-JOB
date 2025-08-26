@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import UserHeader from "@/components/custom/layout/user/header";
 import UserFooter from "@/components/custom/layout/user/footer";
 
 import TargetCursor from "@/components/custom/react.bits/target.cursor";

@@ -203,7 +203,7 @@ const jobs = [
 ];
 
 // chia mảng jobs thành từng nhóm 9
-const chunkArray = (arr, size) => {
+const chunkArray = (arr: any, size: any) => {
   const res = [];
   for (let i = 0; i < arr.length; i += size) {
     res.push(arr.slice(i, i + size));
@@ -260,7 +260,7 @@ export default function NewestJob() {
         {jobChunks.map((chunk, i) => (
           <SwiperSlide key={i}>
             <div className="grid grid-cols-3 gap-4 pb-6">
-              {chunk.map((job, j) => (
+              {chunk.map((job: any, j: any) => (
                 <div
                   key={j}
                   className="p-4 border rounded-xl bg-card flex gap-4 items-center cursor-pointer 
@@ -279,7 +279,7 @@ export default function NewestJob() {
                     <p>{job.company}</p>
                     <p className="text-sm text-gray-500">{job.location}</p>
                     <div className="mt-2 flex flex-wrap gap-1">
-                      {job.tags.map((tag, t) => (
+                      {job.tags.map((tag: any, t: any) => (
                         <span
                           key={t}
                           className="text-xs px-2 py-1 bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-200 rounded"

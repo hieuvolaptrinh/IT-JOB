@@ -49,13 +49,13 @@ const items = [
   },
 ];
 
-export default function FeatureCards() {
+export default function FeatureCards(props?: any) {
   return (
     <Card className="w-full max-w-7xl mx-auto shadow-md rounded-2xl text-sm">
-      <CardContent className="p-6">
+      <CardContent className="p-6 ">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           {items.map((item, idx) => (
-            <div key={idx} className="flex flex-col gap-3">
+            <div key={idx} className="flex flex-col gap-3 cursor-target">
               <div>{item.icon}</div>
               <h3 className="text-[15px] font-semibold">{item.title}</h3>
               <p className="text-gray-600 text-sm flex-1">{item.desc}</p>

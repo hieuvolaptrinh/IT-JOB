@@ -30,8 +30,6 @@ export default function RootLayout({
           >
             <TargetCursor spinDuration={2} hideDefaultCursor={true} />
 
-            <UserHeader />
-
             {children}
             <UserFooter />
           </ThemeProvider>

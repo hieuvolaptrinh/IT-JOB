@@ -22,9 +22,12 @@ function TextRotator() {
   }, []);
 
   return (
-    <div className="text-3xl font-bold text-white">
+    <div className="text-3xl font-bold text-white cursor-target inline-block">
       Tìm kiếm{" "}
-      <span ref={el} className="bg-red-600 text-white px-2 py-1 rounded"></span>
+      <span
+        ref={el}
+        className="bg-red-600 text-white px-2 py-1 rounded cursor-target"
+      ></span>
     </div>
   );
 }

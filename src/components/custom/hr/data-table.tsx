@@ -52,23 +52,19 @@ export function DataTable<T extends Record<string, any>>({
   const [sortBy, setSortBy] = React.useState<keyof T | null>(null);
   const [sortOrder, setSortOrder] = React.useState<"asc" | "desc">("asc");
 
-  // Filter and search data
   const filteredData = React.useMemo(() => {
     let result = [...data];
 
-    // Apply search
     if (search && searchKey) {
       result = result.filter((item) =>
         String(item[searchKey]).toLowerCase().includes(search.toLowerCase())
       );
     }
 
-    // Apply filter
     if (filter !== "all" && filterKey) {
       result = result.filter((item) => item[filterKey] === filter);
     }
 
-    // Apply sorting
     if (sortBy) {
       result.sort((a, b) => {
         const aVal = a[sortBy];

@@ -12,38 +12,36 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Star, User } from "lucide-react";
+import { User } from "lucide-react";
 import { hrCandidates } from "@/type/fake.data";
-import { DataTable } from "./data-table";
+import { DataTable } from "../data-table";
 import { Candidate } from "@/type/test.type";
-import CandidateProfile from "../layout/hr/candidate.profile";
+import CandidateProfile from "../../layout/hr/candidate.profile";
+
+const getStatusBadge = (status: string) => {
+  const statusColors = {
+    applied: "bg-blue-500",
+    phone_screen: "bg-yellow-500",
+    technical: "bg-purple-500",
+    onsite: "bg-orange-500",
+    offer: "bg-green-500",
+    hired: "bg-emerald-600",
+    rejected: "bg-red-500",
+  } as const;
+
+  return (
+    <Badge
+      variant="secondary"
+      className={`${
+        statusColors[status as keyof typeof statusColors] || "bg-gray-500"
+      } text-white`}
+    >
+      {status.replace("_", " ").toUpperCase()}
+    </Badge>
+  );
+};
 
 export function CandidatesManagement() {
-  const [candidates] = React.useState<any[]>(hrCandidates as any[]);
-
-  const getStatusBadge = (status: string) => {
-    const statusColors = {
-      applied: "bg-blue-500",
-      phone_screen: "bg-yellow-500",
-      technical: "bg-purple-500",
-      onsite: "bg-orange-500",
-      offer: "bg-green-500",
-      hired: "bg-emerald-600",
-      rejected: "bg-red-500",
-    } as const;
-
-    return (
-      <Badge
-        variant="secondary"
-        className={`${
-          statusColors[status as keyof typeof statusColors] || "bg-gray-500"
-        } text-white`}
-      >
-        {status.replace("_", " ").toUpperCase()}
-      </Badge>
-    );
-  };
-
   const renderSkills = (skills: string[]) => (
     <div className="flex flex-wrap gap-1">
       {skills.slice(0, 3).map((skill) => (
@@ -105,17 +103,6 @@ export function CandidatesManagement() {
       render: (value: string) => getStatusBadge(value),
     },
     {
-      key: "rating" as keyof Candidate,
-      header: "Rating",
-      sortable: true,
-      render: (value: number) => (
-        <div className="flex items-center space-x-1">
-          <Star className="h-4 w-4 text-yellow-400 fill-current" />
-          <span className="font-mono font-bold">{value}</span>
-        </div>
-      ),
-    },
-    {
       key: "dateApplied" as keyof Candidate,
       header: "Applied",
       sortable: true,
@@ -160,25 +147,8 @@ export function CandidatesManagement() {
     { value: "rejected", label: "Rejected" },
   ];
 
-  const handleRowAction = (action: string, candidate: Candidate) => {
-    switch (action) {
-      case "view":
-        console.log("View candidate:", candidate);
-        break;
-      case "edit":
-        console.log("Edit candidate:", candidate);
-        break;
-      case "delete":
-        console.log("Delete candidate:", candidate);
-        break;
-      default:
-        break;
-    }
-  };
-
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-2">
           <h1 className="text-3xl font-bold font-mono">Candidates</h1>
@@ -189,14 +159,15 @@ export function CandidatesManagement() {
         <Button className="font-mono">Add Candidate</Button>
       </div>
 
-      {/* Candidates Table */}
       <DataTable
-        data={candidates}
+        data={hrCandidates}
         columns={columns}
         searchKey="name"
         filterKey="status"
         filterOptions={filterOptions}
-        onRowAction={handleRowAction}
+        onRowAction={(e) => {
+          console.log("Chưa code", e);
+        }}
       />
     </div>
   );

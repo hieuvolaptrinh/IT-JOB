@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 import { hrCandidates, hrPipelineStages } from "@/type/fake.data";
 import { Candidate, PipelineStage } from "@/type/test.type";
-import PipelineColumn from "./pipeline/pipeline.column";
+import PipelineColumn from "./pipeline.column";
 
 export function HRPipeline() {
   const [candidates, setCandidates] = React.useState<Candidate[]>(

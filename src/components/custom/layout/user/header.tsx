@@ -143,11 +143,11 @@ const UserHeader = () => {
               ))}
             </NavigationMenuList>
           </NavigationMenu>
-          <div className="flex w-full sm:w-[20%] items-center gap-2 md:hidden">
+          <div className="flex w-full sm:w-[30%] items-center gap-2 hidden sm:block lg:hidden ">
             <Input
-              type="email"
+              type="text"
               className="shadow-md shadow-primary/50"
-              placeholder="Email"
+              placeholder="Tìm kiếm..."
             />
           </div>
 

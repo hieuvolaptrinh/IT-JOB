@@ -36,9 +36,9 @@ const techLogos = [
 
 const Home = () => {
   return (
-    <div className="container mx-auto px-4 py-8 min-h-screen">
+    <div className="container mx-auto px-4 py-8 min-h-screen ">
       <div
-        className="w-[100%] h-[100vh] pointer-events-none"
+        className="fixed top-0 left-0 w-[100%] h-[100vh] pointer-events-none"
         style={{ width: "100%", position: "fixed" }}
       >
         <LightRays
@@ -54,7 +54,7 @@ const Home = () => {
           className="custom-rays"
         ></LightRays>
       </div>
-      <div className="flex flex-col items-center justify-center min-h-[80vh] space-y-8">
+      <div className="flex flex-col items-center justify-center h-full w-full m-0 space-y-8">
         {/* Hero Section */}
         <div className="text-center space-y-6 max-w-4xl mt-20">
           <h1 className="text-4xl md:text-6xl font-bold">

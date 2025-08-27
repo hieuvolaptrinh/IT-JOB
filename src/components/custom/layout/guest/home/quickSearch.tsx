@@ -33,14 +33,16 @@ const companies = [
 
 export default function JobLists() {
   return (
-    <div className="container mx-auto p-6">
-      <h2 className="text-3xl font-extrabold relative inline-block">
-        <span className="bg-gradient-to-r from-red-400 to-yellow-400 bg-clip-text text-transparent">
-          Tìm kiếm nhanh
-        </span>
-        <span className="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-red-400 to-yellow-400 rounded-full opacity-30"></span>
-      </h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+    <div className=" mx-auto p-6 ">
+      <div className=" text-center sm:text-left mb-10">
+        <h2 className="text-3xl font-extrabold relative inline-block">
+          <span className="bg-gradient-to-r from-red-400 to-yellow-400 bg-clip-text text-transparent">
+            Tìm kiếm nhanh
+          </span>
+          <span className="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-red-400 to-yellow-400 rounded-full opacity-30"></span>
+        </h2>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-1 justify-items-center">
         <AnimatedList
           title="TOP Việc làm cho Fresher"
           items={fresherJobs}

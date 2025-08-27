@@ -118,7 +118,7 @@ function BlogSection() {
         )}
 
         {/* Other Blogs */}
-        <div className="md:col-span-5 flex flex-col gap-4 md:max-h-[450px] md:overflow-auto">
+        <div className="md:col-span-5 flex flex-col gap-4 max-h-[450px] overflow-auto">
           {others.map((b, i) => (
             <a
               key={i}

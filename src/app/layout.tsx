@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import UserFooter from "@/components/custom/layout/user/footer";
 
 import TargetCursor from "@/components/custom/react.bits/target.cursor";
-import UserHeader from "@/components/custom/layout/user/header";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -29,9 +27,8 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             <TargetCursor spinDuration={2} hideDefaultCursor={true} />
-            <UserHeader />
+
             {children}
-            <UserFooter />
           </ThemeProvider>
         </body>
       </html>

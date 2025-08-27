@@ -1,14 +1,14 @@
-import BlogSection from "@/components/custom/layout/guest/home/blogSection";
-import FeatureCards from "@/components/custom/layout/guest/home/featureCards";
-import FeaturedCompanies from "@/components/custom/layout/guest/home/featureCompany";
-import FeatureHr from "@/components/custom/layout/guest/home/featureHr";
-import JobToday from "@/components/custom/layout/guest/home/jobToday";
-import NewestJob from "@/components/custom/layout/guest/home/newestJob";
-import PopularCompanies from "@/components/custom/layout/guest/home/popularCompany";
-import QuickSearchSection from "@/components/custom/layout/guest/home/quickSearch";
-import SearchBar from "@/components/custom/layout/guest/home/searchBar";
-import VantaGlobe from "@/components/custom/layout/guest/home/techBackground";
-import TextRotator from "@/components/custom/layout/guest/home/textRotater";
+import BlogSection from "@/components/custom/layout/user/home/blogSection";
+import FeatureCards from "@/components/custom/layout/user/home/featureCards";
+import FeaturedCompanies from "@/components/custom/layout/user/home/featureCompany";
+import FeatureHr from "@/components/custom/layout/user/home/featureHr";
+import JobToday from "@/components/custom/layout/user/home/jobToday";
+import NewestJob from "@/components/custom/layout/user/home/newestJob";
+import PopularCompanies from "@/components/custom/layout/user/home/popularCompany";
+import QuickSearchSection from "@/components/custom/layout/user/home/quickSearch";
+import SearchBar from "@/components/custom/layout/user/home/searchBar";
+import VantaGlobe from "@/components/custom/layout/user/home/techBackground";
+import TextRotator from "@/components/custom/layout/user/home/textRotater";
 import { jobToday, popularCompany } from "@/type/fake.data";
 import React from "react";
 

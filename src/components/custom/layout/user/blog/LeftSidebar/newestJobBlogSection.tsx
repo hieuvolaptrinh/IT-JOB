@@ -1,6 +1,6 @@
 import React from "react";
 
-function NewestJobBlogSection({ jobs }) {
+function NewestJobBlogSection({ jobs }: { jobs: any[] }) {
   return (
     <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-4 flex flex-col h-1/3">
       <h2 className="text-lg font-bold mb-3">📌 Việc làm mới nhất</h2>

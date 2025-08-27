@@ -12,9 +12,9 @@ import {
   Eye,
 } from "lucide-react";
 import Image from "next/image";
-import VantaGlobe from "@/components/custom/layout/guest/home/techBackground";
-import TextRotator from "@/components/custom/layout/guest/home/textRotater";
-import SearchBar from "@/components/custom/layout/guest/home/searchBar";
+import VantaGlobe from "@/components/custom/layout/user/home/techBackground";
+import TextRotator from "@/components/custom/layout/user/home/textRotater";
+import SearchBar from "@/components/custom/layout/user/home/searchBar";
 
 import React from "react";
 import {
@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/pagination";
 import HotJob from "@/components/custom/jobs/hot.jobs";
 import { jobToday } from "@/type/fake.data";
-import JobToday from "@/components/custom/layout/guest/home/jobToday";
+import JobToday from "@/components/custom/layout/user/home/jobToday";
 // Mock data - Trong thực tế sẽ fetch từ API
 const jobsList = [
   {

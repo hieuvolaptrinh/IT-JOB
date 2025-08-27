@@ -18,13 +18,8 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-
-interface NavigationItem {
-  href: string;
-  icon: any;
-  label: string;
-  badge?: number;
-}
+import { NavigationItem } from "@/types/test.type";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const NAVIGATION_ITEMS: NavigationItem[] = [
   { href: "/hr", icon: LayoutDashboard, label: "Dashboard" },
@@ -32,7 +27,8 @@ const NAVIGATION_ITEMS: NavigationItem[] = [
   { href: "/hr/candidates", icon: Users, label: "Candidates", badge: 8 },
   { href: "/hr/pipeline", icon: GitBranch, label: "Pipeline" },
 ];
-
+import Routes from "@/routes";
+import LogoApp from "../../logo.app";
 export function HRLayout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const pathname = usePathname();
@@ -69,8 +65,6 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
       })}
     </nav>
   );
-
-  // Profile Card Component
   const ProfileCard = () => (
     <div className="p-4 bg-card rounded-lg border">
       <div className="space-y-2">
@@ -95,7 +89,6 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
       {/* Top Header */}
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur">
         <div className="flex h-16 items-center justify-between px-4 lg:px-6">
-          {/* Left side */}
           <div className="flex items-center space-x-4">
             <Button
               variant="ghost"
@@ -105,21 +98,35 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
             >
               <Menu className="h-5 w-5" />
             </Button>
-            <div className="hidden lg:flex items-center">
-              <h1 className="text-xl font-bold">
-                HR
-                <span className="bg-gradient-to-r from-sky-500 to-purple-600 bg-clip-text text-transparent">
-                  IT
-                </span>
-                <span className="text-muted-foreground">-</span>
-                <span className="bg-gradient-to-r from-purple-600 to-fuchsia-500 bg-clip-text text-transparent">
-                  Job
-                </span>
-              </h1>
+
+            <div className="flex items-center space-x-3">
+              <Link href={Routes.home} className="cursor-target">
+                <Avatar className="h-8 w-8 ring-2 ring-primary/20 cursor-target">
+                  <AvatarImage
+                    src="https://github.com/shadcn.png"
+                    alt="IT Job"
+                  />
+                  <AvatarFallback className="bg-gradient-to-br from-sky-400 to-purple-600 text-white font-semibold">
+                    IJ
+                  </AvatarFallback>
+                </Avatar>
+              </Link>
+              <Link
+                href={Routes.home}
+                className="flex items-center space-x-1 cursor-target"
+              >
+                <h1 className="text-xl font-bold">
+                  <span className="bg-gradient-to-r from-sky-500 to-purple-600 bg-clip-text text-transparent">
+                    IT
+                  </span>
+                  <span className="text-muted-foreground">-</span>
+                  <span className="bg-gradient-to-r from-purple-600 to-fuchsia-500 bg-clip-text text-transparent">
+                    Job
+                  </span>
+                </h1>
+              </Link>
             </div>
           </div>
-
-          {/* Center - Search */}
           <div className="flex-1 max-w-md mx-4">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -129,8 +136,6 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
               />
             </div>
           </div>
-
-          {/* Right side */}
           <div className="flex items-center space-x-4">
             <Button variant="ghost" size="sm" className="relative">
               <Bell className="h-5 w-5" />

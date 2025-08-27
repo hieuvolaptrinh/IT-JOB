@@ -1,4 +1,4 @@
-import { HRLayout } from "@/components/custom/layout/hr/layout";
+import { HRLayout } from "@/components/custom/layout/hr/layout.hr";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

@@ -17,14 +17,9 @@ import * as React from "react";
 import { ModeToggle } from "../../toggle-them";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
+
 import Routes from "@/routes";
+import LogoApp from "../../logo.app";
 
 const UserHeader = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -45,6 +40,10 @@ const UserHeader = () => {
   const navigationItems = [
     {
       title: "Home Page",
+      href: "/home",
+    },
+    {
+      title: "Blog",
       href: "/home",
     },
     {
@@ -77,8 +76,6 @@ const UserHeader = () => {
   ];
 
   return (
-    // responsive lg
-
     <>
       <header
         className={`
@@ -91,12 +88,14 @@ const UserHeader = () => {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center space-x-3">
-            <Avatar className="h-8 w-8 ring-2 ring-primary/20 cursor-target">
-              <AvatarImage src="https://github.com/shadcn.png" alt="IT Job" />
-              <AvatarFallback className="bg-gradient-to-br from-sky-400 to-purple-600 text-white font-semibold">
-                IJ
-              </AvatarFallback>
-            </Avatar>
+            <Link href={Routes.home} className="cursor-target">
+              <Avatar className="h-8 w-8 ring-2 ring-primary/20 cursor-target">
+                <AvatarImage src="https://github.com/shadcn.png" alt="IT Job" />
+                <AvatarFallback className="bg-gradient-to-br from-sky-400 to-purple-600 text-white font-semibold">
+                  IJ
+                </AvatarFallback>
+              </Avatar>
+            </Link>
             <Link
               href={Routes.home}
               className="flex items-center space-x-1 cursor-target"
@@ -112,7 +111,6 @@ const UserHeader = () => {
               </h1>
             </Link>
           </div>
-
           {/* pc*/}
           <NavigationMenu className="hidden lg:flex" viewport={false}>
             <NavigationMenuList className="flex space-x-1 ">
@@ -188,12 +186,12 @@ const UserHeader = () => {
               >
                 <div className="flex w-full max-w-sm items-center gap-2">
                   <Input
-                    type="email"
+                    type="text"
                     className="shadow-md shadow-primary/50"
-                    placeholder="Email"
+                    placeholder="Search now"
                   />
                   <Button type="submit" variant="default">
-                    Subscribe
+                    Search
                   </Button>
                 </div>
                 <div className="flex flex-col space-y-4 mt-8">

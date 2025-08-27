@@ -1,6 +1,6 @@
 import PostCard from "@/components/custom/layout/user/blog/Maincontent/postcard";
-import { Heart, MessageCircle, Share2, ImageIcon } from "lucide-react";
-import Image from "next/image";
+import { ImageIcon } from "lucide-react";
+
 import React, { useState } from "react";
 
 function MainContent({ posts }) {
@@ -33,7 +33,7 @@ function MainContent({ posts }) {
 
   return (
     <div>
-      <main className="md:col-span-2 space-y-6">
+      <main className="md:col-span-2 space-y-6 ">
         {/* FORM ĐĂNG BÀI */}
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-4">
           <div className="flex items-start gap-3">

@@ -17,6 +17,14 @@ import * as React from "react";
 import { ModeToggle } from "../../toggle-them";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import Routes from "@/routes";
 
 const UserHeader = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -90,7 +98,7 @@ const UserHeader = () => {
               </AvatarFallback>
             </Avatar>
             <Link
-              href="/"
+              href={Routes.home}
               className="flex items-center space-x-1 cursor-target"
             >
               <h1 className="text-xl font-bold">

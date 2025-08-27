@@ -60,7 +60,7 @@ const companies = [
 
 function FeaturedCompanies() {
   return (
-    <div className="w-full max-w-6xl mx-auto py-10 relative">
+    <div className="w-full max-w-6xl mx-auto py-10 relative md:block hidden">
       {/* Title */}
       <h2 className="text-3xl font-bold mb-6 flex items-center gap-2">
         <span className="text-2xl">🌞</span>

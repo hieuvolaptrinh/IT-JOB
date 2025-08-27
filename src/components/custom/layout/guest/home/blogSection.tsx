@@ -78,7 +78,7 @@ function BlogSection() {
   const others = blogs.filter((b) => !b.featured);
 
   return (
-    <div className="w-full">
+    <div className="w-full px-2 lg:mx-0">
       {/* Header */}
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-3xl font-extrabold relative inline-block">
@@ -92,22 +92,22 @@ function BlogSection() {
         </a>
       </div>
 
-      <div className="grid grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         {/* Featured Blog */}
         {featured && (
-          <div className="col-span-7">
+          <div className="md:col-span-7">
             <a href={featured.link} className="block group">
-              <div className="w-full h-full relative overflow-hidden shadow">
+              <div className="w-full h-[220px] md:h-[350px] relative overflow-hidden shadow rounded-xl">
                 <img
                   src={featured.image}
                   alt={featured.title}
-                  className="object-contain group-hover:scale-105 transition w-full h-full"
+                  className="object-cover group-hover:scale-105 transition w-full h-full"
                 />
               </div>
-              <h3 className="mt-3 font-bold text-lg group-hover:text-red-500 transition">
+              <h3 className="mt-3 font-bold text-lg md:text-xl group-hover:text-red-500 transition">
                 {featured.title}
               </h3>
-              <p className="text-sm text-gray-600 mt-1 line-clamp-2">
+              <p className="text-sm text-gray-600 mt-1 line-clamp-2 md:line-clamp-3">
                 {featured.desc}
               </p>
               <span className="text-red-500 text-sm mt-1 inline-block hover:underline">
@@ -118,25 +118,25 @@ function BlogSection() {
         )}
 
         {/* Other Blogs */}
-        <div className="col-span-5 flex flex-col gap-4 max-h-[450px] overflow-auto">
+        <div className="md:col-span-5 flex flex-col gap-4 max-h-[450px] md:overflow-auto">
           {others.map((b, i) => (
             <a
               key={i}
               href={b.link}
               className="flex gap-3 group border-b pb-3 last:border-none"
             >
-              <div className="w-[150px]  relative overflow-hidden flex-shrink-0">
+              <div className="w-[120px] md:w-[150px] h-[80px] relative overflow-hidden flex-shrink-0 rounded-lg">
                 <img
                   src={b.image}
                   alt={b.title}
-                  className="object-contain group-hover:scale-105 transition w-full h-full"
+                  className="object-cover group-hover:scale-105 transition w-full h-full"
                 />
               </div>
               <div>
-                <h4 className="font-semibold text-sm group-hover:text-red-500 transition">
+                <h4 className="font-semibold text-sm md:text-base group-hover:text-red-500 transition line-clamp-2">
                   {b.title}
                 </h4>
-                <p className="text-xs text-gray-600 mt-1 line-clamp-2">
+                <p className="text-xs md:text-sm text-gray-600 mt-1 line-clamp-2">
                   {b.desc}
                 </p>
                 <span className="text-red-500 text-xs mt-1 inline-block hover:underline">

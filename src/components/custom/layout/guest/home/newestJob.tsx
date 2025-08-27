@@ -217,17 +217,17 @@ export default function NewestJob() {
 
   return (
     <div>
-      <div className="mb-5 flex items-center justify-between">
-        <div>
-          <h2 className="text-3xl font-extrabold relative inline-block">
+      <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
+        <div className="text-center sm:text-left">
+          <h2 className="text-2xl sm:text-3xl font-extrabold relative inline-block">
             <span className="bg-gradient-to-r from-red-400 to-yellow-400 bg-clip-text text-transparent">
               Công việc mới nhất
             </span>
             <span className="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-red-400 to-yellow-400 rounded-full opacity-30"></span>
           </h2>
         </div>
-        <div className="pr-5 cursor-pointer group">
-          <span className="flex items-center gap-1 bg-gradient-to-r from-red-400 to-yellow-400 bg-clip-text text-transparent transition-transform group-hover:translate-x-1">
+        <div className="pr-0 sm:pr-5 cursor-pointer group text-center sm:text-right">
+          <span className="flex items-center justify-center sm:justify-end gap-1 bg-gradient-to-r from-red-400 to-yellow-400 bg-clip-text text-transparent transition-transform group-hover:translate-x-1">
             Xem tất cả
             <MoveRight
               color="orange"
@@ -239,7 +239,6 @@ export default function NewestJob() {
 
       <Swiper
         modules={[Navigation, Pagination]}
-        navigation
         slidesPerView={1}
         navigation={{
           nextEl: ".custom-next-2",
@@ -249,29 +248,27 @@ export default function NewestJob() {
           el: ".custom-pagination-2",
           clickable: true,
         }}
-        coverflowEffect={{
-          rotate: 0,
-          stretch: 0,
-          depth: 100,
-          modifier: 2,
-          slideShadows: false,
+        breakpoints={{
+          640: { slidesPerView: 1 }, // mobile
+          768: { slidesPerView: 1 }, // tablet
+          1024: { slidesPerView: 1 }, // desktop vẫn 1 slide (vì mỗi slide chứa 9 job)
         }}
       >
         {jobChunks.map((chunk, i) => (
           <SwiperSlide key={i}>
-            <div className="grid grid-cols-3 gap-4 pb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-6">
               {chunk.map((job: any, j: any) => (
                 <div
                   key={j}
                   className="p-4 border rounded-xl bg-card flex gap-4 items-center cursor-pointer 
-        shadow-sm hover:shadow-xl hover:shadow-red-400/30 
-        transition-all duration-300 ease-in-out"
+              shadow-sm hover:shadow-xl hover:shadow-red-400/30 
+              transition-all duration-300 ease-in-out"
                 >
                   <div>
                     <img
                       src={job.icon}
                       alt={job.company}
-                      className="w-18 h-18 object-contain"
+                      className="w-16 h-16 object-contain"
                     />
                   </div>
                   <div>
@@ -295,6 +292,7 @@ export default function NewestJob() {
           </SwiperSlide>
         ))}
       </Swiper>
+
       <div className="flex items-center justify-center gap-4 mt-2 w-fit mx-auto">
         <button className="custom-prev-2 bg-card  shadow p-2 rounded-full hover:scale-105 cursor-pointer">
           <MoveLeft className="w-6 h-6" />

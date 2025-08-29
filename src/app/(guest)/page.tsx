@@ -51,7 +51,7 @@ export const intro = [
 ];
 const Home = () => {
   return (
-    <div className="container mx-auto px-4 py-8 min-h-screen ">
+    <div className=" mx-auto px-4 py-8 min-h-screen ">
       <div
         className="fixed top-0 left-0 w-[100%] h-[100vh] pointer-events-none"
         style={{ width: "100%", position: "fixed" }}
@@ -116,9 +116,11 @@ const Home = () => {
           ariaLabel="Technology partners"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl w-full mt-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {intro.map((item, index) => (
-            <IntroCard key={index} data={[item]} />
+            <div className="col-span-3 md:col-span-1" key={index}>
+              <IntroCard data={item} />
+            </div>
           ))}
         </div>
       </div>

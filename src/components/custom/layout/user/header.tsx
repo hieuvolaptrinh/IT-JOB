@@ -19,7 +19,6 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 
 import Routes from "@/routes";
-import LogoApp from "../../logo.app";
 
 const UserHeader = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -115,33 +114,48 @@ const UserHeader = () => {
           <NavigationMenu className="hidden lg:flex" viewport={false}>
             <NavigationMenuList className="flex space-x-1 ">
               {navigationItems.map((item) => (
-                <NavigationMenuItem key={item.title} className="cursor-target">
-                  <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium transition-colors bg-primary/10 ">
-                    {item.title}
-                  </NavigationMenuTrigger>
-                  {item.items && (
-                    <NavigationMenuContent>
-                      <div className="grid w-[300px] gap-1 p-4">
-                        {item.items.map((subItem) => (
-                          <NavigationMenuLink key={subItem.title} asChild>
-                            <Link
-                              href={subItem.href}
-                              className="block select-none space-y-1 cursor-target rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                            >
-                              <div className="text-sm font-medium">
-                                {subItem.title}
-                              </div>
-                            </Link>
-                          </NavigationMenuLink>
-                        ))}
-                      </div>
-                    </NavigationMenuContent>
+                <React.Fragment key={item.title}>
+                  {!item.items || item.items.length === 0 ? (
+                    <NavigationMenuItem className="bg-primary/10 rounded-md cursor-target">
+                      <NavigationMenuLink asChild>
+                        <Link
+                          href={item.href}
+                          className="block select-none space-y-1 cursor-target rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                        >
+                          <div className="text-sm font-medium">
+                            {item.title}
+                          </div>
+                        </Link>
+                      </NavigationMenuLink>
+                    </NavigationMenuItem>
+                  ) : (
+                    <NavigationMenuItem className="cursor-target">
+                      <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium transition-colors bg-primary/10 ">
+                        {item.title}
+                      </NavigationMenuTrigger>
+                      <NavigationMenuContent>
+                        <div className="grid w-[300px] gap-1 p-4">
+                          {item.items.map((subItem) => (
+                            <NavigationMenuLink key={subItem.title} asChild>
+                              <Link
+                                href={subItem.href}
+                                className="block select-none space-y-1 cursor-target rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                              >
+                                <div className="text-sm font-medium">
+                                  {subItem.title}
+                                </div>
+                              </Link>
+                            </NavigationMenuLink>
+                          ))}
+                        </div>
+                      </NavigationMenuContent>
+                    </NavigationMenuItem>
                   )}
-                </NavigationMenuItem>
+                </React.Fragment>
               ))}
             </NavigationMenuList>
           </NavigationMenu>
-          <div className="flex w-full sm:w-[30%] items-center gap-2 hidden sm:block lg:hidden ">
+          <div className="w-full sm:w-[30%] items-center gap-2 hidden sm:flex lg:hidden">
             <Input
               type="text"
               className="shadow-md shadow-primary/50"

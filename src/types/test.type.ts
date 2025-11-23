@@ -9,17 +9,9 @@ export interface Candidate {
   status: string;
   dateApplied: string;
   rating: number;
-
   avatar: string;
   resume: string;
   notes: string;
-}
-
-export interface NavigationItem {
-  href: string;
-  icon: any;
-  label: string;
-  badge?: number;
 }
 export interface Job {
   id: number;

@@ -1,4 +1,4 @@
-import JobsManagement from "@/components/custom/hr/jobs/jobs.management";
+import JobsManagement from "@/pages/hr/jobs-management.page";
 
 export default function HRJobsPage() {
   return <JobsManagement />;

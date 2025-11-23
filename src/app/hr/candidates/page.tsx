@@ -1,4 +1,4 @@
-import { CandidatesManagement } from "@/components/custom/hr/candidate/candidates-management";
+import { CandidatesManagement } from "@/pages/hr/candidates-management.page";
 
 export default function HRCandidatesPage() {
   return <CandidatesManagement />;

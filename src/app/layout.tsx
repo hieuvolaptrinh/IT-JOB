@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "@/providers/theme-provider";
 
-import TargetCursor from "@/components/custom/react.bits/target.cursor";
+import TargetCursor from "@/components/ui/react.bits/target.cursor";
 
 export const metadata: Metadata = {
   title: "Create Next App",

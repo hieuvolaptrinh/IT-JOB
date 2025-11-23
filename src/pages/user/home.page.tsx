@@ -1,0 +1,62 @@
+import BlogSection from "@/sections/user/home/blog.section";
+import FeatureCards from "@/sections/user/home/feature-cards.section";
+import FeaturedCompanies from "@/sections/user/home/feature-company.section";
+import FeatureHr from "@/sections/user/home/feature-hr.section";
+import JobToday from "@/sections/user/home/job-today.section";
+import NewestJob from "@/sections/user/home/newest-job.section";
+import PopularCompanies from "@/sections/user/home/popular-company.section";
+import QuickSearchSection from "@/sections/user/home/quick-search.section";
+import SearchBar from "@/components/ui/customs/search-bar";
+import VantaGlobe from "@/components/ui/customs/tech-background";
+import TextRotator from "@/components/ui/customs/text-rotater";
+import { jobToday, popularCompany } from "@/types/fake.data";
+import React from "react";
+
+function HomePage() {
+  return (
+    <div className="">
+      <div className="relative w-full h-[600px]">
+        <VantaGlobe />
+        <div className=" max-w-[1200px] mx-auto mb-50 -mt-130">
+          <div className="mt-24 text-center md:text-left md:ml-2 lg:ml-0">
+            <TextRotator />
+          </div>
+          <div className="mt-8">
+            <SearchBar />
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-input min-h-screen w-full rounded-tl-[50px] rounded-tr-[50px] -mt-10">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="z-10 -translate-y-30">
+            <FeatureCards />
+          </div>
+          <div className="-mt-25">
+            <FeaturedCompanies />
+          </div>
+          <div>
+            <FeatureHr />
+          </div>
+          <div className="mt-20">
+            <JobToday jobs={jobToday} slidesPerView={3} />
+          </div>
+          <div className="mt-20">
+            <PopularCompanies popularCompany={popularCompany} />
+          </div>
+          <div className="mt-20">
+            <NewestJob />
+          </div>
+          <div className="mt-20">
+            <BlogSection />
+          </div>
+          <div className="mt-20">
+            <QuickSearchSection />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default HomePage;

@@ -1,5 +1,11 @@
-const AdminPage = () => {
-  return <h1 className="text-2xl font-bold">Admin Dashboard</h1>;
-};
+import AdminPage from "@/pages/admin/admin.page";
 
-export default AdminPage;
+function page() {
+  return (
+    <div>
+      <AdminPage />
+    </div>
+  );
+}
+
+export default page;

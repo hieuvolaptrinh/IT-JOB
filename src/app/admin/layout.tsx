@@ -1,4 +1,4 @@
-import { AdminLayout } from "@/components/custom/layout/admin/layout.admin";
+import { AdminLayout } from "@/layouts/admin/admin.layout";
 
 export default function RootLayout({
   children,

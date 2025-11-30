@@ -11,25 +11,25 @@ const IntroCard = ({ data }) => {
   return (
     <>
       <CardAction
-        className="group relative backdrop-blur-sm bg-card/80 border-primary/20 cursor-pointer p-6 w-full rounded-2xl  cursor-target
-                   transition-all duration-500 ease-out transform-gpu
-                   hover:scale-[1.02] hover:-translate-y-2 hover:rotate-4
-                   hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25),0_0_40px_rgba(59,130,246,0.15)]
+        className="group relative backdrop-blur-sm bg-card/30 border-primary/20 cursor-pointer p-4 w-full rounded-lg cursor-target
+                   transition-all duration-300 ease-out transform-gpu
+                   hover:scale-[1.01] hover:-translate-y-1 hover:rotate-1
+                   hover:shadow-[0_10px_20px_-5px_rgba(0,0,0,0.1),0_0_20px_rgba(59,130,246,0.1)]
                    hover:bg-card/90 hover:border-primary/40
-                   before:absolute before:inset-0 before:rounded-2xl before:bg-gradient-to-br 
+                   before:absolute before:inset-0 before:rounded-lg before:bg-gradient-to-br 
                    before:from-transparent before:via-transparent before:to-primary/5
-                   before:opacity-0 before:transition-opacity before:duration-500
+                   before:opacity-0 before:transition-opacity before:duration-300
                    hover:before:opacity-100
-                   active:scale-[0.98] active:transition-transform active:duration-100"
+                   active:scale-[0.99] active:transition-transform active:duration-100"
       >
         <div
-          className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/10 via-transparent to-purple-500/10 
-                        opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          className="absolute inset-0 rounded-lg bg-gradient-to-br from-primary/10 via-transparent to-purple-500/10 
+                        opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         />
 
         <div
-          className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/20 via-purple-500/20 to-pink-500/20 
-                        opacity-0 transition-opacity duration-500 group-hover:opacity-100 blur-sm"
+          className="absolute inset-0 rounded-lg bg-gradient-to-r from-primary/20 via-purple-500/20 to-pink-500/20 
+                        opacity-0 transition-opacity duration-300 group-hover:opacity-100 blur-sm"
         />
 
         <div className="relative z-10">

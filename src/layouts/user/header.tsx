@@ -46,12 +46,12 @@ const UserHeader = () => {
 
   const navigationItems = [
     {
-      title: "Home Page",
+      title: "Trang chủ",
       href: "/home",
     },
     {
-      title: "Blog",
-      href: "/home",
+      title: "Công việc",
+      href: "/jobs",
     },
     {
       title: "Tools",
@@ -63,22 +63,12 @@ const UserHeader = () => {
       ],
     },
     {
-      title: "Resources",
-      href: "/resources",
-      items: [
-        { title: "Blog", href: "/blog" },
-        { title: "Career Tips", href: "/career-tips" },
-        { title: "Interview Prep", href: "/interview-prep" },
-      ],
+      title: "Bài viết",
+      href: "/blog",
     },
     {
-      title: "About",
+      title: "Về chúng tôi",
       href: "/about",
-      items: [
-        { title: "About Us", href: "/about" },
-        { title: "Contact", href: "/contact" },
-        { title: "FAQ", href: "/faq" },
-      ],
     },
   ];
 
@@ -86,35 +76,25 @@ const UserHeader = () => {
     <>
       <header
         className={`
-    container fixed top-0 left-1/2 translate-x-[-50%] z-50 
-    md:w-[80%] mt-2 px-4 rounded-3xl shadow-2xl shadow-primary/30 border-1 border-primary/50 backdrop-blur-sm
-    transition-colors duration-500
-    ${scrolled ? "bg-primary/5" : "bg-background"}
+    container fixed top-2 left-1/2 translate-x-[-50%] z-50 
+    w-[95%] md:w-full max-w-7xl px-4 rounded-2xl shadow-md border border-border/40 backdrop-blur-md
+    transition-all duration-300
+    ${scrolled ? "bg-background/95 shadow-lg" : "bg-background/60"}
   `}
       >
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-14 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center space-x-3">
-            <Link href={Routes.home} className="cursor-target">
-              <Avatar className="h-8 w-8 ring-2 ring-primary/20 cursor-target">
-                <AvatarImage src="https://github.com/shadcn.png" alt="IT Job" />
-                <AvatarFallback className="bg-gradient-to-br from-sky-400 to-purple-600 text-white font-semibold">
-                  IJ
-                </AvatarFallback>
-              </Avatar>
-            </Link>
             <Link
               href={Routes.home}
-              className="flex items-center space-x-1 cursor-target"
+              className="cursor-target flex items-center gap-2"
             >
-              <h1 className="text-xl font-bold">
-                <span className="bg-gradient-to-r from-sky-500 to-purple-600 bg-clip-text text-transparent">
-                  IT
-                </span>
-                <span className="text-muted-foreground">-</span>
-                <span className="bg-gradient-to-r from-purple-600 to-fuchsia-500 bg-clip-text text-transparent">
-                  Job
-                </span>
+              <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold shadow-sm">
+                IJ
+              </div>
+              <h1 className="text-lg font-bold tracking-tight">
+                <span className="text-foreground">IT</span>
+                <span className="text-primary">-Job</span>
               </h1>
             </Link>
           </div>
@@ -124,21 +104,19 @@ const UserHeader = () => {
               {navigationItems.map((item) => (
                 <React.Fragment key={item.title}>
                   {!item.items || item.items.length === 0 ? (
-                    <NavigationMenuItem className="bg-primary/10 rounded-md cursor-target">
+                    <NavigationMenuItem className="cursor-target">
                       <NavigationMenuLink asChild>
                         <Link
                           href={item.href}
-                          className="block select-none space-y-1 cursor-target rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-transparent px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
                         >
-                          <div className="text-sm font-medium">
-                            {item.title}
-                          </div>
+                          {item.title}
                         </Link>
                       </NavigationMenuLink>
                     </NavigationMenuItem>
                   ) : (
                     <NavigationMenuItem className="cursor-target">
-                      <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium transition-colors bg-primary/10 ">
+                      <NavigationMenuTrigger className="h-9 px-4 py-2 text-sm font-medium transition-colors bg-transparent hover:bg-accent hover:text-accent-foreground data-[state=open]:bg-accent/50">
                         {item.title}
                       </NavigationMenuTrigger>
                       <NavigationMenuContent>
@@ -166,7 +144,7 @@ const UserHeader = () => {
           <div className="w-full sm:w-[30%] items-center gap-2 hidden sm:flex lg:hidden">
             <Input
               type="text"
-              className="shadow-md shadow-primary/50"
+              className="h-9 shadow-sm"
               placeholder="Tìm kiếm..."
             />
           </div>
@@ -176,15 +154,19 @@ const UserHeader = () => {
             {/* Desktop Auth Buttons */}
             <div className="hidden sm:flex items-center space-x-2">
               <Button
-                className="cursor-target"
-                variant="destructive"
+                className="cursor-target h-9 px-4"
+                variant="ghost"
                 size="sm"
                 asChild
               >
-                <Link href="/login">Login</Link>
+                <Link href="/login">Đăng nhập</Link>
               </Button>
-              <Button className="cursor-target" size="sm" asChild>
-                <Link href="/register">Sign Up</Link>
+              <Button
+                className="cursor-target h-9 px-4 shadow-sm"
+                size="sm"
+                asChild
+              >
+                <Link href="/register">Đăng ký</Link>
               </Button>
             </div>
 

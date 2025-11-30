@@ -27,12 +27,12 @@ function HomePage() {
         </div>
       </div>
 
-      <div className="bg-input min-h-screen w-full rounded-tl-[50px] rounded-tr-[50px] -mt-10">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="z-10 -translate-y-30">
+      <div className="bg-background min-h-screen w-full rounded-t-3xl border-t border-border/50 -mt-10 relative z-10 shadow-2xl shadow-black/5">
+        <div className="max-w-[1200px] mx-auto px-4">
+          <div className="z-10 -translate-y-20">
             <FeatureCards />
           </div>
-          <div className="-mt-25">
+          <div className="-mt-10">
             <FeaturedCompanies />
           </div>
           <div>

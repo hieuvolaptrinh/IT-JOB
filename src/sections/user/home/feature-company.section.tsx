@@ -63,7 +63,6 @@ function FeaturedCompanies() {
     <div className="w-full max-w-6xl mx-auto py-10 relative md:block hidden">
       {/* Title */}
       <h2 className="text-3xl font-bold mb-6 flex items-center gap-2">
-        <span className="text-2xl">🌞</span>
         <span>
           Công Ty{" "}
           <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">

@@ -54,21 +54,22 @@ const UserHeader = () => {
       href: "/jobs",
     },
     {
-      title: "Tools",
-      href: "/tools",
-      items: [
-        { title: "Create CV", href: "/tools/create-cv" },
-        { title: "Hiring Now", href: "/tools/hiring-now" },
-        { title: "Startups", href: "/tools/startups" },
-      ],
+      title: "Cộng đồng",
+      href:"#",
+      items:[
+        {
+        title: "Hỏi đáp",
+        href: "/QA"
+      },
+      {
+        title: "Chia sẽ kinh nghiệm",
+        href: "/blog"
+      }
+      ]
     },
     {
-      title: "Bài viết",
-      href: "/blog",
-    },
-    {
-      title: "Về chúng tôi",
-      href: "/about",
+      title: "Công ty",
+      href: "/companies",
     },
   ];
 
@@ -77,7 +78,7 @@ const UserHeader = () => {
       <header
         className={`
     container fixed top-2 left-1/2 translate-x-[-50%] z-50 
-    w-[95%] md:w-full max-w-7xl px-4 rounded-2xl shadow-md border border-border/40 backdrop-blur-md
+    w-[95%] md:w-full max-w-[1200px] px-4 rounded-2xl shadow-md border border-border/40 backdrop-blur-md
     transition-all duration-300
     ${scrolled ? "bg-background/95 shadow-lg" : "bg-background/60"}
   `}
@@ -192,10 +193,10 @@ const UserHeader = () => {
                   <Input
                     type="text"
                     className="shadow-md shadow-primary/50"
-                    placeholder="Search now"
+                    placeholder="Nhập từ khóa"
                   />
                   <Button type="submit" variant="default">
-                    Search
+                    Tìm kiếm
                   </Button>
                 </div>
                 <div className="flex flex-col space-y-4 mt-8">
@@ -205,19 +206,21 @@ const UserHeader = () => {
                       variant="destructive"
                       asChild
                     >
-                      <Link href="/login">Login</Link>
+                      <Link href="/login">Đăng nhập</Link>
                     </Button>
                     <Button className="cursor-target" asChild>
-                      <Link href="/signup">Sign Up</Link>
+                      <Link href="/signup">Đăng ký</Link>
                     </Button>
                   </div>
 
                   <div className="flex flex-col space-y-4">
                     {navigationItems.map((item) => (
                       <div key={item.title} className="space-y-2">
-                        <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wide">
+                        <Link key={item.title} href={item.href}>
+                         <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wide">
                           {item.title}
-                        </h3>
+                           </h3>
+                        </Link>
                         <div className="flex flex-col space-y-1 pl-4">
                           {item.items &&
                             item.items.map((subItem) => (

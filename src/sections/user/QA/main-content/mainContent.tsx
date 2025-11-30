@@ -1,4 +1,4 @@
-import PostCard from "@/components/custom/layout/user/blog/Maincontent/postcard";
+import PostCard from "@/components/cards/post.card";
 import { ImageIcon } from "lucide-react";
 
 import React, { useState } from "react";

@@ -34,6 +34,6 @@ export default function VantaGlobe() {
   }, [vantaEffect]);
 
   return (
-    <div ref={vantaRef} className="w-full h-full overflow-hidden -z-100" />
+    <div ref={vantaRef} className="w-full h-[400px] overflow-hidden -z-100" />
   );
 }

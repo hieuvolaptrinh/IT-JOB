@@ -6,6 +6,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import HotJob from "@/sections/user/job/hot-jobs.section";
+import SectionTitle from "@/components/ui/customs/section-title";
 
 function JobToday({ jobs }: any) {
   const prevRef = useRef(null);
@@ -23,14 +24,10 @@ function JobToday({ jobs }: any) {
 
   return (
     <div className="w-full mt-10">
-      <div className="text-center md:text-left mb-5 ">
-        <h2 className="text-xl  sm:text-2xl md:text-3xl font-extrabold relative inline-block">
-          <span className="bg-gradient-to-r from-red-400 to-yellow-400 bg-clip-text text-transparent">
-            Công việc hôm nay
-          </span>
-          <span className="absolute bottom-0 left-0 w-full h-[2px] sm:h-[3px] md:h-[4px] bg-gradient-to-r from-red-400 to-yellow-400 rounded-full opacity-30"></span>
-        </h2>
-      </div>
+      <SectionTitle 
+        title="Công Việc Hôm Nay" 
+        subtitle="Cập nhật mới nhất các vị trí tuyển dụng hot trong ngày"
+      />
       <div className="relative w-full px-4 sm:px-6 lg:px-8">
         <Swiper
           modules={[Navigation, Autoplay]}
@@ -59,7 +56,7 @@ function JobToday({ jobs }: any) {
         <button
           ref={prevRef}
           className="absolute left-1 sm:left-3 top-1/2 -translate-y-1/2 z-10 
-                     bg-red-100 text-red-500 p-2 rounded-full w-8 h-8 sm:w-10 sm:h-10 
+                     bg-primary/10 text-primary p-2 rounded-full w-8 h-8 sm:w-10 sm:h-10 
                      flex items-center justify-center hover:scale-110 transition"
         >
           ❮
@@ -67,7 +64,7 @@ function JobToday({ jobs }: any) {
         <button
           ref={nextRef}
           className="absolute right-1 sm:right-3 top-1/2 -translate-y-1/2 z-10 
-                     bg-red-100 text-red-500 p-2 rounded-full w-8 h-8 sm:w-10 sm:h-10 
+                     bg-primary/10 text-primary p-2 rounded-full w-8 h-8 sm:w-10 sm:h-10 
                      flex items-center justify-center hover:scale-110 transition"
         >
           ❯

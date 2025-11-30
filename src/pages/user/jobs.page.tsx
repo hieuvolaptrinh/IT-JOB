@@ -79,192 +79,188 @@ const jobsList = [
 const JobsPage = () => {
   return (
     <>
-      <div className="container min-h-screen mx-auto">
-        <div>
-          <div className="relative w-full h-[600px]">
-            <VantaGlobe />
-            <div className=" max-w-[1200px] mx-auto mb-50 -mt-130">
-              <div className="mt-24">
-                <TextRotator />
-              </div>
-              <div className="mt-8">
-                <SearchBar />
-              </div>
+      <div className="container mx-auto">
+        <div className="relative w-full">
+          <VantaGlobe />
+          <div className="absolute w-full top-10 left-1/2 translate-x-[-50%] max-w-[1200px] mx-auto mb-50">
+            <div className="mt-24">
+              <TextRotator />
+            </div>
+            <div className="mt-8">
+              <SearchBar />
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-2 ">
-            <div className="container mx-auto px-4 py-8 md:col-span-2  col-span-3">
-              {/* Filter Section */}
-              <div className="mb-6 flex flex-wrap gap-2">
-                <Badge variant="secondary" className="cursor-target">
-                  Tất cả
-                </Badge>
-                <Badge variant="outline" className="cursor-target">
-                  Frontend
-                </Badge>
-                <Badge variant="outline" className="cursor-target">
-                  Backend
-                </Badge>
-                <Badge variant="outline" className="cursor-target">
-                  Mobile
-                </Badge>
-                <Badge variant="outline" className="cursor-target">
-                  DevOps
-                </Badge>
-                <Badge variant="outline" className="cursor-target">
-                  Full-stack
-                </Badge>
-              </div>
+        </div>
+        <div className="gap-2 p-10">
+          <div className="container mx-auto px-4 py-8">
+            {/* Filter Section */}
+            <div className="mb-6 flex flex-wrap gap-2">
+              <Badge variant="secondary" className="cursor-target">
+                Tất cả
+              </Badge>
+              <Badge variant="outline" className="cursor-target">
+                Frontend
+              </Badge>
+              <Badge variant="outline" className="cursor-target">
+                Backend
+              </Badge>
+              <Badge variant="outline" className="cursor-target">
+                Mobile
+              </Badge>
+              <Badge variant="outline" className="cursor-target">
+                DevOps
+              </Badge>
+              <Badge variant="outline" className="cursor-target">
+                Full-stack
+              </Badge>
+            </div>
 
-              {/* Jobs List */}
-              <div className="space-y-6">
-                {jobsList.map((job) => (
-                  <Card
-                    key={job.id}
-                    className="hover:shadow-lg transition-all duration-300 border-l-4 border-l-primary/20 hover:border-l-primary"
-                  >
-                    <CardContent className="py-1 px-4">
-                      <div className="flex flex-col lg:flex-row gap-6">
-                        {/* Company Logo */}
-                        <div className="flex-shrink-0">
-                          <Image
-                            src={job.logo}
-                            alt={job.company}
-                            width={200}
-                            height={200}
-                            className="cursor-target rounded-lg shadow-md"
-                          />
+            {/* Jobs List */}
+            <div className="space-y-6">
+              {jobsList.map((job) => (
+                <Card
+                  key={job.id}
+                  className="hover:shadow-lg transition-all duration-300 border-l-4 border-l-primary/20 hover:border-l-primary"
+                >
+                  <CardContent className="py-1 px-4">
+                    <div className="flex flex-col lg:flex-row gap-6">
+                      {/* Company Logo */}
+                      <div className="flex-shrink-0">
+                        <Image
+                          src={job.logo}
+                          alt={job.company}
+                          width={200}
+                          height={200}
+                          className="cursor-target rounded-lg shadow-md"
+                        />
+                      </div>
+
+                      {/* Job Information */}
+                      <div className="flex-1 space-y-3">
+                        <div>
+                          <Link
+                            href={`/jobs/${job.id}`}
+                            className="cursor-target group"
+                          >
+                            <h2 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
+                              {job.title}
+                            </h2>
+                          </Link>
+                          <p className="text-muted-foreground">{job.company}</p>
                         </div>
 
-                        {/* Job Information */}
-                        <div className="flex-1 space-y-3">
-                          <div>
-                            <Link
-                              href={`/jobs/${job.id}`}
-                              className="cursor-target group"
-                            >
-                              <h2 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
-                                {job.title}
-                              </h2>
-                            </Link>
-                            <p className="text-muted-foreground">
-                              {job.company}
-                            </p>
-                          </div>
+                        {/* Job Meta */}
+                        <div className="flex flex-wrap gap-3">
+                          <Badge
+                            variant="secondary"
+                            className="cursor-target text-xs"
+                          >
+                            <MapPin className="cursor-target h-3 w-3 mr-1" />
+                            {job.location}
+                          </Badge>
+                          <Badge
+                            variant="secondary"
+                            className="cursor-target text-xs"
+                          >
+                            <DollarSign className="cursor-target h-3 w-3 mr-1" />
+                            {job.salary}
+                          </Badge>
+                          <Badge
+                            variant="secondary"
+                            className="cursor-target text-xs"
+                          >
+                            <Clock className="cursor-target h-3 w-3 mr-1" />
+                            {job.type}
+                          </Badge>
+                          <Badge
+                            variant="secondary"
+                            className="cursor-target text-xs"
+                          >
+                            <Users className="cursor-target h-3 w-3 mr-1" />
+                            {job.level}
+                          </Badge>
+                        </div>
 
-                          {/* Job Meta */}
-                          <div className="flex flex-wrap gap-3">
+                        <div className="flex flex-wrap gap-2">
+                          {job.skills.map((skill, index) => (
                             <Badge
-                              variant="secondary"
-                              className="cursor-target text-xs"
+                              key={index}
+                              variant="outline"
+                              className="cursor-target text-xs hover:bg-primary hover:text-primary-foreground transition-colors"
                             >
-                              <MapPin className="cursor-target h-3 w-3 mr-1" />
-                              {job.location}
+                              {skill}
                             </Badge>
-                            <Badge
-                              variant="secondary"
-                              className="cursor-target text-xs"
-                            >
-                              <DollarSign className="cursor-target h-3 w-3 mr-1" />
-                              {job.salary}
-                            </Badge>
-                            <Badge
-                              variant="secondary"
-                              className="cursor-target text-xs"
-                            >
-                              <Clock className="cursor-target h-3 w-3 mr-1" />
-                              {job.type}
-                            </Badge>
-                            <Badge
-                              variant="secondary"
-                              className="cursor-target text-xs"
-                            >
-                              <Users className="cursor-target h-3 w-3 mr-1" />
-                              {job.level}
-                            </Badge>
-                          </div>
+                          ))}
+                        </div>
 
-                          <div className="flex flex-wrap gap-2">
-                            {job.skills.map((skill, index) => (
-                              <Badge
-                                key={index}
-                                variant="outline"
-                                className="cursor-target text-xs hover:bg-primary hover:text-primary-foreground transition-colors"
-                              >
-                                {skill}
-                              </Badge>
-                            ))}
-                          </div>
+                        {/* Description */}
+                        <p className="text-sm text-muted-foreground line-clamp-2">
+                          {job.description}
+                        </p>
 
-                          {/* Description */}
-                          <p className="text-sm text-muted-foreground line-clamp-2">
-                            {job.description}
-                          </p>
-
-                          {/* Footer */}
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                              <div className="flex items-center gap-1">
-                                <Calendar className="cursor-target h-3 w-3" />
-                                <span>{job.postedDate}</span>
-                              </div>
-                              <div className="flex items-center gap-1">
-                                <Users className="cursor-target h-3 w-3" />
-                                <span>{job.applications} ứng viên</span>
-                              </div>
+                        {/* Footer */}
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                            <div className="flex items-center gap-1">
+                              <Calendar className="cursor-target h-3 w-3" />
+                              <span>{job.postedDate}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Users className="cursor-target h-3 w-3" />
+                              <span>{job.applications} ứng viên</span>
                             </div>
                           </div>
                         </div>
-
-                        <div className="flex flex-col gap-2 lg:w-40">
-                          <Link href={`/jobs/${job.id}`}>
-                            <Button className="cursor-target w-full" size="sm">
-                              <Eye className="cursor-target h-4 w-4 mr-2" />
-                              Xem chi tiết
-                            </Button>
-                          </Link>
-                          <Button
-                            variant="outline"
-                            className="cursor-target w-full"
-                            size="sm"
-                          >
-                            <Bookmark className="cursor-target h-4 w-4 mr-2" />
-                            Lưu việc
-                          </Button>
-                        </div>
                       </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-              <Pagination>
-                <PaginationContent>
-                  <PaginationItem>
-                    <PaginationPrevious href="#" />
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationLink href="#">1</PaginationLink>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationLink href="#" isActive>
-                      2
-                    </PaginationLink>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationLink href="#">3</PaginationLink>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationEllipsis />
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationNext href="#" />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
+
+                      <div className="flex flex-col gap-2 lg:w-40">
+                        <Link href={`/jobs/${job.id}`}>
+                          <Button className="cursor-target w-full" size="sm">
+                            <Eye className="cursor-target h-4 w-4 mr-2" />
+                            Xem chi tiết
+                          </Button>
+                        </Link>
+                        <Button
+                          variant="outline"
+                          className="cursor-target w-full"
+                          size="sm"
+                        >
+                          <Bookmark className="cursor-target h-4 w-4 mr-2" />
+                          Lưu việc
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
-            <div className="md:col-span-1 col-span-3">
-              <JobToday jobs={jobToday} slidesPerView={1} />
-            </div>
+            <Pagination className="mt-5">
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious href="#" />
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink href="#">1</PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink href="#" isActive>
+                    2
+                  </PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink href="#">3</PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationEllipsis />
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationNext href="#" />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+          <div className="">
+            <JobToday jobs={jobToday} slidesPerView={1} />
           </div>
         </div>
       </div>

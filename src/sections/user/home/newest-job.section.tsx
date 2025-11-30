@@ -9,6 +9,7 @@ import { MoveLeft, MoveRight } from "lucide-react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { useState } from "react";
+import SectionTitle from "@/components/ui/customs/section-title";
 
 const jobs = [
   {
@@ -217,25 +218,12 @@ export default function NewestJob() {
 
   return (
     <div>
-      <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
-        <div className="text-center sm:text-left">
-          <h2 className="text-2xl sm:text-3xl font-extrabold relative inline-block">
-            <span className="bg-gradient-to-r from-red-400 to-yellow-400 bg-clip-text text-transparent">
-              Công việc mới nhất
-            </span>
-            <span className="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-red-400 to-yellow-400 rounded-full opacity-30"></span>
-          </h2>
-        </div>
-        <div className="pr-0 sm:pr-5 cursor-pointer group text-center sm:text-right">
-          <span className="flex items-center justify-center sm:justify-end gap-1 bg-gradient-to-r from-red-400 to-yellow-400 bg-clip-text text-transparent transition-transform group-hover:translate-x-1">
-            Xem tất cả
-            <MoveRight
-              color="orange"
-              className="w-4 h-4 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0"
-            />
-          </span>
-        </div>
-      </div>
+      <SectionTitle 
+        title="Công Việc Mới Nhất" 
+        subtitle="Cơ hội việc làm vừa được đăng tuyển"
+        showViewAll 
+        viewAllLink="/jobs"
+      />
 
       <Swiper
         modules={[Navigation, Pagination]}
@@ -261,7 +249,7 @@ export default function NewestJob() {
                 <div
                   key={j}
                   className="p-4 border rounded-xl bg-card flex gap-4 items-center cursor-pointer 
-              shadow-sm hover:shadow-xl hover:shadow-red-400/30 
+              shadow-sm hover:shadow-xl hover:shadow-primary/30 
               transition-all duration-300 ease-in-out"
                 >
                   <div>
@@ -274,12 +262,12 @@ export default function NewestJob() {
                   <div>
                     <h3 className="font-bold">{job.title}</h3>
                     <p>{job.company}</p>
-                    <p className="text-sm text-gray-500">{job.location}</p>
+                    <p className="text-sm text-muted-foreground">{job.location}</p>
                     <div className="mt-2 flex flex-wrap gap-1">
                       {job.tags.map((tag: any, t: any) => (
                         <span
                           key={t}
-                          className="text-xs px-2 py-1 bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-200 rounded"
+                          className="text-xs px-2 py-1 bg-primary/10 text-primary rounded"
                         >
                           {tag}
                         </span>

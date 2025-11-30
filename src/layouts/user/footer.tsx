@@ -38,25 +38,21 @@ const images = [
 ];
 const UserFooter = () => {
   return (
-    <footer className="mt-10 py-12 mx-auto px-4 backdrop-blur-sm bg-primary/5 border-t border-border/50">
+    <footer className="py-12 mx-auto px-4 backdrop-blur-sm bg-gray-200 border-t border-border/50">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 px-20">
         {/* Logo và Social Links */}
         <div className="md:col-span-4 lg:col-span-3">
           <div className="flex items-center space-x-3 mb-6">
             <Avatar className="cursor-target h-12 w-12 ring-2 ring-primary/20">
               <AvatarImage src="https://github.com/shadcn.png" alt="IT Job" />
-              <AvatarFallback className="bg-gradient-to-br from-sky-400 to-purple-600 text-white font-semibold">
+              <AvatarFallback className="bg-primary text-primary-foreground font-semibold">
                 IJ
               </AvatarFallback>
             </Avatar>
             <h1 className="text-3xl font-bold">
-              <span className="bg-gradient-to-r from-sky-500 to-purple-600 bg-clip-text text-transparent">
-                IT
-              </span>
+              <span className="text-primary">IT</span>
               <span className="text-muted-foreground">-</span>
-              <span className="bg-gradient-to-r from-purple-600 to-fuchsia-500 bg-clip-text text-transparent">
-                Job
-              </span>
+              <span className="text-primary">Job</span>
             </h1>
           </div>
 
@@ -219,7 +215,7 @@ const UserFooter = () => {
           <div className="mt-4">
             <Badge
               variant="secondary"
-              className="cursor-target bg-gradient-to-r from-sky-100 to-purple-100 text-sky-800 dark:from-purple-900/20 dark:to-sky-900/20 dark:text-purple-300"
+              className="cursor-target bg-primary/10 text-primary"
             >
               🔥 Mới ra mắt
             </Badge>
@@ -256,7 +252,7 @@ const UserFooter = () => {
           <div className="flex items-center space-x-2 text-muted-foreground">
             <span className="text-sm">© 2024 IT-Job Platform.</span>
             <span className="text-sm">Được phát triển với</span>
-            <Heart className="cursor-target h-4 w-4 text-red-500 fill-current animate-pulse" />
+            <Heart className="cursor-target h-4 w-4 text-destructive fill-current animate-pulse"/>
             <span className="text-sm">tại Việt Nam</span>
           </div>
 

@@ -22,7 +22,7 @@ function TextRotator() {
   }, []);
 
   return (
-    <div className="text-3xl font-bold text-white cursor-target inline-block">
+    <div className="text-3xl font-bold text-white cursor-target inline-block px-4">
       Tìm kiếm{" "}
       <span
         ref={el}

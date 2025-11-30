@@ -1,4 +1,4 @@
-import BlogSection from "@/sections/user/home/blog.section";
+import QASection from "@/sections/user/home/QA.section";
 import FeatureCards from "@/sections/user/home/feature-cards.section";
 import FeaturedCompanies from "@/sections/user/home/feature-company.section";
 import FeatureHr from "@/sections/user/home/feature-hr.section";
@@ -15,9 +15,9 @@ import React from "react";
 function HomePage() {
   return (
     <div className="">
-      <div className="relative w-full h-[600px]">
+      <div className="relative w-full h-[500px]">
         <VantaGlobe />
-        <div className=" max-w-[1200px] mx-auto mb-50 -mt-130">
+        <div className="absolute w-full top-14 left-1/2 translate-x-[-50%] max-w-[1200px] mx-auto mb-50">
           <div className="mt-24 text-center md:text-left md:ml-2 lg:ml-0">
             <TextRotator />
           </div>
@@ -27,7 +27,7 @@ function HomePage() {
         </div>
       </div>
 
-      <div className="bg-background min-h-screen w-full rounded-t-3xl border-t border-border/50 -mt-10 relative z-10 shadow-2xl shadow-black/5">
+      <div className="bg-background  w-full rounded-t-3xl border-t border-border/50 -mt-20 relative z-10 shadow-2xl shadow-black/5">
         <div className="max-w-[1200px] mx-auto px-4">
           <div className="z-10 -translate-y-20">
             <FeatureCards />
@@ -48,7 +48,7 @@ function HomePage() {
             <NewestJob />
           </div>
           <div className="mt-20">
-            <BlogSection />
+            <QASection />
           </div>
           <div className="mt-20">
             <QuickSearchSection />

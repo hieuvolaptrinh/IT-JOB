@@ -6,6 +6,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import { Bookmark, MoveLeft, MoveRight } from "lucide-react";
+import SectionTitle from "@/components/ui/customs/section-title";
 
 const companies = [
   {
@@ -61,15 +62,7 @@ const companies = [
 function FeaturedCompanies() {
   return (
     <div className="w-full max-w-6xl mx-auto py-10 relative md:block hidden">
-      {/* Title */}
-      <h2 className="text-3xl font-bold mb-6 flex items-center gap-2">
-        <span>
-          Công Ty{" "}
-          <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">
-            Nổi Bật
-          </span>
-        </span>
-      </h2>
+      <SectionTitle title="Công Ty Nổi Bật" />
 
       {/* Swiper */}
       <Swiper
@@ -117,15 +110,15 @@ function FeaturedCompanies() {
                   <h3 className="font-bold text-base line-clamp-2 flex-1">
                     {c.name}
                   </h3>
-                  <button className="text-gray-500 hover:text-red-500">
+                  <button className="text-muted-foreground hover:text-primary">
                     <Bookmark size={18} />
                   </button>
                 </div>
 
-                <p className="text-sm text-gray-600 line-clamp-2">{c.desc}</p>
+                <p className="text-sm text-muted-foreground line-clamp-2">{c.desc}</p>
                 <a
                   href="#"
-                  className="mt-3 inline-block text-red-600 font-semibold hover:underline"
+                  className="mt-3 inline-block text-primary font-semibold hover:underline"
                 >
                   {c.jobs} vị trí tuyển dụng →
                 </a>

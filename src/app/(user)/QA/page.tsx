@@ -1,4 +1,4 @@
-import BlogPage from "@/pages/user/blog.page";
+import BlogPage from "@/pages/user/QA.page";
 
 function page() {
   return (

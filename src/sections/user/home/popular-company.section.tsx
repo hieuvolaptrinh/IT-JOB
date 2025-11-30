@@ -8,6 +8,7 @@ import "swiper/css/navigation";
 import { MoveLeft, MoveRight, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import SectionTitle from "@/components/ui/customs/section-title";
 
 // chia mảng jobs thành từng nhóm 9
 const chunkArray = (arr: any[], size: number) => {
@@ -24,14 +25,10 @@ export default function PopularCompanies({ popularCompany }: any) {
 
   return (
     <div>
-      <div className="mb-5 text-center md:text-left">
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold relative inline-block">
-          <span className="bg-gradient-to-r from-red-400 to-yellow-400 bg-clip-text text-transparent">
-            Các công ty phổ biến
-          </span>
-          <span className="absolute bottom-0 left-0 w-full h-[2px] sm:h-[3px] md:h-[4px] bg-gradient-to-r from-red-400 to-yellow-400 rounded-full opacity-30"></span>
-        </h2>
-      </div>
+      <SectionTitle 
+        title="Các Công Ty Phổ Biến" 
+        subtitle="Khám phá những công ty được ứng viên quan tâm nhiều nhất"
+      />
 
       <Swiper
         modules={[Navigation, Pagination]}
@@ -53,7 +50,7 @@ export default function PopularCompanies({ popularCompany }: any) {
                 <div
                   key={j}
                   className="p-4 border rounded-xl bg-card cursor-pointer 
-                             shadow-sm hover:shadow-xl hover:shadow-red-400/30 
+                             shadow-sm hover:shadow-xl hover:shadow-primary/30 
                              transition-all duration-300 ease-in-out"
                 >
                   <img
@@ -63,13 +60,12 @@ export default function PopularCompanies({ popularCompany }: any) {
                   />
                   <h3 className="font-bold mt-2">{job.title}</h3>
                   <p>{job.company}</p>
-                  <p className="text-sm text-gray-500">{job.location}</p>
+                  <p className="text-sm text-muted-foreground">{job.location}</p>
                   <div className="mt-2 flex flex-wrap gap-1">
                     {job.tags.map((tag: any, t: any) => (
                       <span
                         key={t}
-                        className="text-xs px-2 py-1 bg-red-100 text-red-600 
-                                   dark:bg-red-900 dark:text-red-200 rounded"
+                        className="text-xs px-2 py-1 bg-primary/10 text-primary rounded"
                       >
                         {tag}
                       </span>
@@ -115,7 +111,7 @@ export default function PopularCompanies({ popularCompany }: any) {
         </a>
         <button
           onClick={() => setShowBanner(false)}
-          className="absolute top-2 right-4 bg-white/80 hover:bg-red-500 hover:text-white 
+          className="absolute top-2 right-4 bg-background/80 hover:bg-destructive hover:text-destructive-foreground 
                      rounded-full p-1 shadow transition cursor-pointer"
         >
           <X className="w-5 h-5" />

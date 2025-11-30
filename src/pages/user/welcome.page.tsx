@@ -144,12 +144,14 @@ const WelcomePage = () => {
                 Tìm việc ngay
               </Button>
             </Link>
-            <Button
-              variant="outline"
-              className="text-sm font-semibold px-8 h-11 border-2 hover:bg-secondary/50 transition-all duration-300 hover:-translate-y-0.5 rounded-md bg-background/50 backdrop-blur-sm"
-            >
-              Đăng tin tuyển dụng
-            </Button>
+            <Link href={Routes.login}>
+              <Button
+                variant="outline"
+                className="text-sm font-semibold px-8 h-11 border-2 hover:bg-secondary/50 transition-all duration-300 hover:-translate-y-0.5 rounded-md bg-background/50 backdrop-blur-sm"
+              >
+                Đăng nhập
+              </Button>
+            </Link>
           </div>
         </div>
 

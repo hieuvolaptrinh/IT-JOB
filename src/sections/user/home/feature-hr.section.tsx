@@ -1,4 +1,5 @@
 import LogoLoop from "@/components/ui/react.bits/logo.loop";
+import SectionTitle from "@/components/ui/customs/section-title";
 import React from "react";
 
 const hrLogo = [
@@ -60,14 +61,7 @@ const hrLogo = [
 function FeatureHr() {
   return (
     <div>
-      <div className="text-center md:text-left">
-        <h2 className="text-xl  sm:text-2xl md:text-3xl font-extrabold relative inline-block">
-          <span className="bg-gradient-to-r from-red-400 to-yellow-400 bg-clip-text text-transparent">
-            Nhà tuyển dụng hàng đầu
-          </span>
-          <span className="absolute bottom-0 left-0 w-full h-[2px] sm:h-[3px] md:h-[4px] bg-gradient-to-r from-red-400 to-yellow-400 rounded-full opacity-30"></span>
-        </h2>
-      </div>
+      <SectionTitle title="Nhà Tuyển Dụng Hàng Đầu" />
       <div className="mt-10">
         <LogoLoop
           logos={hrLogo}

@@ -3,49 +3,50 @@
 import { Card, CardContent } from "@/components/ui/shadcn/card";
 import {
   ArrowRight,
-  FileText,
-  Smile,
+  Briefcase,
+  Building2,
   GraduationCap,
   MessageSquare,
+  TrendingUp,
 } from "lucide-react";
 
 const items = [
   {
-    title: "Tạo CV",
-    desc: "Tạo CV ấn tượng chỉ với thao tác dễ dàng",
-    link: "Tạo ngay",
-    icon: <FileText className="w-7 h-7 text-orange-500" />,
+    title: "Việc làm IT",
+    desc: "Hàng nghìn cơ hội việc làm IT hấp dẫn",
+    link: "Tìm việc ngay",
+    icon: <Briefcase className="w-7 h-7 text-primary" />,
   },
   {
-    title: "Chuẩn hóa CV",
-    desc: "Chuyển CV hiện có thành CV chuẩn Developer",
-    link: "Chuẩn hóa ngay",
+    title: "Top Công ty",
+    desc: "Khám phá các công ty IT hàng đầu Việt Nam",
+    link: "Xem ngay",
     icon: (
       <div className="relative">
-        <FileText className="w-7 h-7 text-orange-500" />
-        <span className="absolute -top-2 left-5 bg-red-500 text-white text-[7px] font-bold px-2 py-0.5 rounded-full">
-          MỚI
+        <Building2 className="w-7 h-7 text-primary" />
+        <span className="absolute -top-2 left-5 bg-destructive text-destructive-foreground text-[7px] font-bold px-2 py-0.5 rounded-full">
+          HOT
         </span>
       </div>
     ),
   },
   {
-    title: "Trắc nghiệm tính cách",
-    desc: "Khám phá sự phù hợp của bạn với công việc IT",
-    link: "Kiểm tra",
-    icon: <Smile className="w-7 h-7 text-orange-500" />,
-  },
-  {
     title: "Việc làm Fresher",
     desc: "Đa dạng cơ hội việc làm IT cho Fresher",
     link: "Khám phá",
-    icon: <GraduationCap className="w-7 h-7 text-orange-500" />,
+    icon: <GraduationCap className="w-7 h-7 text-primary" />,
   },
   {
     title: "Câu hỏi phỏng vấn",
     desc: "Sẵn sàng cho buổi phỏng vấn của bạn",
     link: "Xem thêm",
-    icon: <MessageSquare className="w-7 h-7 text-orange-500" />,
+    icon: <MessageSquare className="w-7 h-7 text-primary" />,
+  },
+  {
+    title: "Xu hướng IT",
+    desc: "Cập nhật xu hướng công nghệ và mức lương",
+    link: "Tìm hiểu",
+    icon: <TrendingUp className="w-7 h-7 text-primary" />,
   },
 ];
 
@@ -58,10 +59,10 @@ export default function FeatureCards(props?: any) {
             <div key={idx} className="flex flex-col gap-3 cursor-target">
               <div>{item.icon}</div>
               <h3 className="text-[15px] font-semibold">{item.title}</h3>
-              <p className="text-gray-600 text-sm flex-1">{item.desc}</p>
+              <p className="text-muted-foreground text-sm flex-1">{item.desc}</p>
               <a
                 href="#"
-                className="text-red-600 font-semibold inline-flex items-center gap-1 hover:underline"
+                className="text-primary font-semibold inline-flex items-center gap-1 hover:underline"
               >
                 {item.link} <ArrowRight size={16} />
               </a>

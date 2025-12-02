@@ -8,12 +8,14 @@ const Routes = {
   // User routes
   profile: "/profile",
   profileEdit: "/profile/edit",
-  resume: "/resume",
-  appliedJobs: "/applied-jobs",
-  savedJobs: "/saved-jobs",
-  messages: "/messages",
-  notifications: "/notifications",
-  settings: "/settings",
+
+  // Dashboard routes (employee)
+  dashboard: "/dashboard",
+  dashboardResume: "/dashboard/resume",
+  dashboardAppliedJobs: "/dashboard/applied-jobs",
+  dashboardSavedJobs: "/dashboard/saved-jobs",
+  dashboardMessages: "/dashboard/messages",
+  dashboardSettings: "/dashboard/settings",
 
   // Job routes
   jobs: "/jobs",
@@ -22,6 +24,7 @@ const Routes = {
   // Community routes
   qa: "/QA",
   blog: "/blog",
+  notifications: "/notifications",
 
   // Company routes
   companies: "/companies",

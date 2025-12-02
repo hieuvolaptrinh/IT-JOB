@@ -211,7 +211,7 @@ const UserHeader = () => {
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link
-                      href={Routes.resume}
+                      href={Routes.dashboardResume}
                       className="cursor-target flex items-center"
                     >
                       <FileText className="mr-2 h-4 w-4" />
@@ -220,7 +220,7 @@ const UserHeader = () => {
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link
-                      href={Routes.appliedJobs}
+                      href={Routes.dashboardAppliedJobs}
                       className="cursor-target flex items-center"
                     >
                       <Briefcase className="mr-2 h-4 w-4" />
@@ -229,7 +229,7 @@ const UserHeader = () => {
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link
-                      href={Routes.savedJobs}
+                      href={Routes.dashboardSavedJobs}
                       className="cursor-target flex items-center"
                     >
                       <Bookmark className="mr-2 h-4 w-4" />
@@ -238,7 +238,7 @@ const UserHeader = () => {
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link
-                      href={Routes.messages}
+                      href={Routes.dashboardMessages}
                       className="cursor-target flex items-center"
                     >
                       <MessageSquare className="mr-2 h-4 w-4" />
@@ -248,7 +248,7 @@ const UserHeader = () => {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
                     <Link
-                      href={Routes.settings}
+                      href={Routes.dashboardSettings}
                       className="cursor-target flex items-center"
                     >
                       <Settings className="mr-2 h-4 w-4" />

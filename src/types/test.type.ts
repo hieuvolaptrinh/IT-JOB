@@ -69,7 +69,31 @@ export interface Post {
   company?: string;
 }
 
-export const mockPosts: Post[] = [
+// ============== MOCK DATA FROM FAKE.DATA.TS ==============
+
+// Blog/Home page data
+export const jobs = [
+  { id: 1, title: "Frontend Intern (ReactJS)", company: "Tech Startup VN" },
+  { id: 2, title: "Java Backend Fresher", company: "Enterprise JSC" },
+  { id: 3, title: "DevOps Engineer", company: "Cloud Services VN" },
+  { id: 4, title: "Frontend Intern (ReactJS)", company: "Tech Startup VN" },
+  { id: 5, title: "Java Backend Fresher", company: "Enterprise JSC" },
+  { id: 6, title: "DevOps Engineer", company: "Cloud Services VN" },
+  { id: 7, title: "Frontend Intern (ReactJS)", company: "Tech Startup VN" },
+  { id: 8, title: "Java Backend Fresher", company: "Enterprise JSC" },
+  { id: 9, title: "DevOps Engineer", company: "Cloud Services VN" },
+];
+
+export const followList = [
+  { id: 1, name: "Tech Startup VN", logo: "/logo-company.jpg" },
+  { id: 2, name: "Enterprise JSC", logo: "/logo-company.jpg" },
+  { id: 3, name: "Nguyễn Văn C", logo: "/logo-company.jpg" },
+  { id: 4, name: "Tech Startup VN", logo: "/logo-company.jpg" },
+  { id: 5, name: "Enterprise JSC", logo: "/logo-company.jpg" },
+  { id: 6, name: "Nguyễn Văn C", logo: "/logo-company.jpg" },
+];
+
+export const posts: Post[] = [
   {
     id: 1,
     author: "Người dùng hiện tại",
@@ -145,33 +169,6 @@ export const mockPosts: Post[] = [
     liked: false,
     showComments: false,
   },
-];
-
-// ============== MOCK DATA FROM FAKE.DATA.TS ==============
-
-// Blog/Home page data
-export const jobs = [
-  { id: 1, title: "Frontend Intern (ReactJS)", company: "Tech Startup VN" },
-  { id: 2, title: "Java Backend Fresher", company: "Enterprise JSC" },
-  { id: 3, title: "DevOps Engineer", company: "Cloud Services VN" },
-  { id: 4, title: "Frontend Intern (ReactJS)", company: "Tech Startup VN" },
-  { id: 5, title: "Java Backend Fresher", company: "Enterprise JSC" },
-  { id: 6, title: "DevOps Engineer", company: "Cloud Services VN" },
-  { id: 7, title: "Frontend Intern (ReactJS)", company: "Tech Startup VN" },
-  { id: 8, title: "Java Backend Fresher", company: "Enterprise JSC" },
-  { id: 9, title: "DevOps Engineer", company: "Cloud Services VN" },
-];
-
-export const followList = [
-  { id: 1, name: "Tech Startup VN", logo: "/logo-company.jpg" },
-  { id: 2, name: "Enterprise JSC", logo: "/logo-company.jpg" },
-  { id: 3, name: "Nguyễn Văn C", logo: "/logo-company.jpg" },
-  { id: 4, name: "Tech Startup VN", logo: "/logo-company.jpg" },
-  { id: 5, name: "Enterprise JSC", logo: "/logo-company.jpg" },
-  { id: 6, name: "Nguyễn Văn C", logo: "/logo-company.jpg" },
-];
-
-export const posts = [
   {
     id: 1,
     author: "Nguyễn Văn A",

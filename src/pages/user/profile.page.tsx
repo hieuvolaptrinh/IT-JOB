@@ -32,7 +32,7 @@ import { useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/shadcn/dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import PostCard from "@/components/post/post-card";
-import { Post, Comment, mockPosts } from "@/types/test.type";
+import { Post, Comment, posts as mockPosts } from "@/types/test.type";
 
 export default function ProfilePage() {
   const { user } = useAuth();
@@ -40,7 +40,7 @@ export default function ProfilePage() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxImages, setLightboxImages] = useState<string[]>([]);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [posts, setPosts] = useState<Post[]>(
+  const [userPosts, setUserPosts] = useState<Post[]>(
     mockPosts.map((p) => ({
       ...p,
       author: user?.name || p.author,
@@ -63,8 +63,8 @@ export default function ProfilePage() {
   }
 
   const handleLikePost = (postId: number) => {
-    setPosts(
-      posts.map((post) =>
+    setUserPosts(
+      userPosts.map((post) =>
         post.id === postId
           ? {
               ...post,
@@ -77,8 +77,8 @@ export default function ProfilePage() {
   };
 
   const handleToggleComments = (postId: number) => {
-    setPosts(
-      posts.map((post) =>
+    setUserPosts(
+      userPosts.map((post) =>
         post.id === postId
           ? { ...post, showComments: !post.showComments }
           : post
@@ -100,8 +100,8 @@ export default function ProfilePage() {
       likes: 0,
     };
 
-    setPosts(
-      posts.map((post) =>
+    setUserPosts(
+      userPosts.map((post) =>
         post.id === postId
           ? {
               ...post,
@@ -355,7 +355,7 @@ export default function ProfilePage() {
             </Card>
 
             {/* Posts List */}
-            {posts.map((post, index) => (
+            {userPosts.map((post, index) => (
               <PostCard
                 key={post.id}
                 post={post}

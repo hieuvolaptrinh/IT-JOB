@@ -5,46 +5,14 @@ import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { FloatingIcons } from "@/components/ui/customs/floating-icons";
-import LightRays from "@/components/ui/react.bits/light-rays";
+
 import { ModeToggle } from "@/components/ui/customs/toggle-them";
 
 export default function LoginPage() {
   const router = useRouter();
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-background">
-      {/* Background */}
-      <div className="fixed inset-0 z-0 h-full w-full bg-background">
-        <div
-          className="absolute inset-0 z-0 opacity-20 dark:opacity-20 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage:
-              'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop")',
-          }}
-        />
-        <div className="hidden md:block">
-          <FloatingIcons />
-        </div>
-        <div className="absolute top-0 z-20 h-screen w-screen bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]" />
-        <div className="absolute bottom-0 left-0 z-20 h-screen w-screen bg-[radial-gradient(ellipse_80%_80%_at_0%_100%,rgba(120,119,198,0.15),rgba(255,255,255,0))]" />
-      </div>
-
-      {/* Light Rays */}
-      <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-50">
-        <LightRays
-          raysOrigin="top-center"
-          raysColor="#6366f1"
-          raysSpeed={1.5}
-          lightSpread={0.8}
-          rayLength={1.2}
-          followMouse={true}
-          mouseInfluence={0.1}
-          noiseAmount={0.1}
-          distortion={0.05}
-        />
-      </div>
-
+    <div className="relative min-h-screen w-full overflow-hidden ">
       {/* Theme Toggle */}
       <div className="absolute top-6 right-6 z-50">
         <ModeToggle />
@@ -77,12 +45,12 @@ export default function LoginPage() {
                   Kết nối nhân tài IT
                 </span>
                 <br />
-                <span className="text-foreground">
+                <span className="text-white/80">
                   với những cơ hội tuyệt vời 🚀
                 </span>
               </h1>
 
-              <p className="text-muted-foreground text-center max-w-md mx-auto">
+              <p className="text-center max-w-md mx-auto text-white/80">
                 Hãy đăng nhập để tiếp tục hành trình tuyển dụng hoặc tìm kiếm
                 công việc mơ ước.
               </p>

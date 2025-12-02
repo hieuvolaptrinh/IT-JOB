@@ -7,11 +7,11 @@ import {
 } from "@/components/ui/shadcn/card";
 import React from "react";
 
-const IntroCard = ({ data }) => {
+const IntroCard = ({ data }: { data: any }) => {
   return (
     <>
       <CardAction
-        className="group relative backdrop-blur-sm bg-card/30 border-primary/20 cursor-pointer p-4 w-full rounded-lg cursor-target
+        className="group relative backdrop-blur-sm bg-card/80 border-primary/20 cursor-pointer p-4 w-full rounded-lg cursor-target
                    transition-all duration-300 ease-out transform-gpu
                    hover:scale-[1.01] hover:-translate-y-1 hover:rotate-1
                    hover:shadow-[0_10px_20px_-5px_rgba(0,0,0,0.1),0_0_20px_rgba(59,130,246,0.1)]

@@ -1,5 +1,5 @@
 "use client";
-import IntroCard from "@/components/cards/intro.card";
+import IntroCard from "@/pages/welcome/intro.card";
 import { FloatingIcons } from "@/components/ui/customs/floating-icons";
 import { ModeToggle } from "@/components/ui/customs/toggle-them";
 import LightRays from "@/components/ui/react.bits/light-rays";
@@ -79,7 +79,7 @@ const WelcomePage = () => {
       <div className="fixed inset-0 z-0 h-full w-full bg-background">
         {/* Background Image */}
         <div
-          className="absolute inset-0 z-0 opacity-20 dark:opacity-20 bg-cover bg-center bg-no-repeat"
+          className="absolute inset-0 z-0  dark:opacity-20 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
               'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop")',
@@ -119,7 +119,7 @@ const WelcomePage = () => {
         {/* Hero Section */}
         <div className="text-center space-y-6 max-w-3xl animate-in fade-in slide-in-from-bottom-8 duration-1000">
           <div className="space-y-4">
-            <div className="inline-block rounded-xl bg-background/30 px-3 py-1 text-sm font-medium text-primary mb-2 border border-primary/10">
+            <div className="inline-block rounded-xl bg-background/80 px-3 py-1 text-sm font-medium text-primary mb-2 border border-primary/10">
               Nền tảng tuyển dụng thế hệ mới
             </div>
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-tight">
@@ -127,7 +127,7 @@ const WelcomePage = () => {
                 Kết nối nhân tài
               </span>
               <br />
-              <span className="text-foreground">Kiến tạo tương lai</span>
+              <span className="text-white">Kiến tạo tương lai</span>
             </h1>
 
             <div className="h-[60px] flex items-center justify-center">
@@ -147,7 +147,7 @@ const WelcomePage = () => {
             <Link href={Routes.login}>
               <Button
                 variant="outline"
-                className="text-sm font-semibold px-8 h-11 border-2 hover:bg-secondary/50 transition-all duration-300 hover:-translate-y-0.5 rounded-md bg-background/50 backdrop-blur-sm"
+                className="text-sm font-semibold px-8 h-11 border-2 hover:bg-secondary/50 transition-all duration-300 hover:-translate-y-0.5 rounded-md bg-background/80 backdrop-blur-sm"
               >
                 Đăng nhập
               </Button>
@@ -156,7 +156,7 @@ const WelcomePage = () => {
         </div>
 
         {/* Tech Stack Loop */}
-        <div className="w-full max-w-2xl py-4 opacity-80 hover:opacity-100 transition-opacity duration-500 border-y border-border/40 bg-background/30 backdrop-blur-sm">
+        <div className="w-full max-w-2xl py-4 opacity-80 hover:opacity-100 transition-opacity duration-500 border-y border-border/40 bg-background/80 backdrop-blur-sm">
           <LogoLoop
             logos={techLogos}
             speed={40}

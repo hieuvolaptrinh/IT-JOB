@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/shadcn/input";
 import { Badge } from "@/components/ui/shadcn/badge";
 import { Sheet, SheetContent } from "@/components/ui/shadcn/sheet";
 import { cn } from "@/lib/utils";
-import { NavigationItem } from "@/types/test.type";
+
 import {
   Avatar,
   AvatarFallback,
@@ -32,7 +32,6 @@ const NAVIGATION_ITEMS: NavigationItem[] = [
   { href: "/hr/pipeline", icon: GitBranch, label: "Pipeline" },
 ];
 import Routes from "@/routes";
-import LogoApp from "../../components/ui/customs/logo.app";
 export function HRLayout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const pathname = usePathname();

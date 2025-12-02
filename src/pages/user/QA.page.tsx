@@ -4,7 +4,7 @@ import RightSidebar from "@/sections/user/QA/right-sidebar/rightSidebar";
 import LeftSidebar from "@/sections/user/QA/left-sidebar/leftSidebar";
 import { companyPosts, followList, posts } from "@/types/fake.data";
 
-export default function BlogPage() {
+export default function QAPage() {
   return (
     <div className="min-h-screen bg-background mt-20">
       <div className="max-w-7xl mx-auto flex">

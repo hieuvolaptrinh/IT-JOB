@@ -1,9 +1,9 @@
-import BlogPage from "@/pages/user/QA.page";
+import QAPage from "@/pages/user/QA.page";
 
 function page() {
   return (
     <>
-      <BlogPage />
+      <QAPage />
     </>
   );
 }

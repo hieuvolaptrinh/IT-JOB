@@ -74,7 +74,7 @@ const blogs = [
   },
 ];
 
-function BlogSection() {
+function QASection() {
   const featured = blogs.find((b) => b.featured);
   const others = blogs.filter((b) => !b.featured);
 
@@ -88,7 +88,6 @@ function BlogSection() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-        {/* Featured Blog */}
         {featured && (
           <div className="md:col-span-7">
             <a href={featured.link} className="block group">
@@ -112,7 +111,6 @@ function BlogSection() {
           </div>
         )}
 
-        {/* Other Blogs */}
         <div className="md:col-span-5 flex flex-col gap-4 max-h-[450px] overflow-auto">
           {others.map((b, i) => (
             <a
@@ -146,4 +144,4 @@ function BlogSection() {
   );
 }
 
-export default BlogSection;
+export default QASection;

@@ -48,7 +48,7 @@
   /* Light Theme - Modern Professional Palette */
   --background: oklch(0.99 0.002 240);
   --foreground: oklch(0.13 0.02 240);
-  --card: oklch(1 0 0);
+  --card: oklch(94.611% 0.00011 271.152);
   --card-foreground: oklch(0.13 0.02 240);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.13 0.02 240);
@@ -81,7 +81,7 @@
 
 .dark {
   /* Dark Theme - Deep Navy/Cosmic Palette */
-  --background: oklch(0.1 0.03 260); /* Deep Navy */
+  --background: oklch(18.398% 0.01674 273.734); /* Deep Navy */
   --foreground: oklch(0.98 0.005 240);
   --card: oklch(0.14 0.04 260);
   --card-foreground: oklch(0.98 0.005 240);

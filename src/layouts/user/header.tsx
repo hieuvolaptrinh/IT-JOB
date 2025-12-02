@@ -76,7 +76,7 @@ const UserHeader = () => {
     container fixed top-2 left-1/2 translate-x-[-50%] z-50 
     w-[95%] md:w-full max-w-[1200px] px-4 rounded-2xl shadow-md border border-border/40 backdrop-blur-lg
     transition-all duration-300
-    ${scrolled ? "dark:bg-white/20 shadow-lg" : "bg-background/50"}
+    ${scrolled ? "dark:bg-white/20 shadow-lg bg-black/20" : "bg-background/50"}
   `}
       >
         <div className="flex h-14 items-center justify-between">

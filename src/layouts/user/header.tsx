@@ -1,9 +1,5 @@
 "use client";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/shadcn/avatar";
+
 import { Button } from "@/components/ui/shadcn/button";
 import {
   NavigationMenu,
@@ -33,7 +29,7 @@ const UserHeader = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 500) {
+      if (window.scrollY > 100) {
         setScrolled(true);
       } else {
         setScrolled(false);
@@ -55,17 +51,17 @@ const UserHeader = () => {
     },
     {
       title: "Cộng đồng",
-      href:"#",
-      items:[
+      href: "#",
+      items: [
         {
-        title: "Hỏi đáp",
-        href: "/QA"
-      },
-      {
-        title: "Chia sẽ kinh nghiệm",
-        href: "/blog"
-      }
-      ]
+          title: "Hỏi đáp",
+          href: "/QA",
+        },
+        {
+          title: "Chia sẽ kinh nghiệm",
+          href: "/blog",
+        },
+      ],
     },
     {
       title: "Công ty",
@@ -78,9 +74,9 @@ const UserHeader = () => {
       <header
         className={`
     container fixed top-2 left-1/2 translate-x-[-50%] z-50 
-    w-[95%] md:w-full max-w-[1200px] px-4 rounded-2xl shadow-md border border-border/40 backdrop-blur-md
+    w-[95%] md:w-full max-w-[1200px] px-4 rounded-2xl shadow-md border border-border/40 backdrop-blur-lg
     transition-all duration-300
-    ${scrolled ? "bg-background/95 shadow-lg" : "bg-background/60"}
+    ${scrolled ? "dark:bg-white/20 shadow-lg" : "bg-background/50"}
   `}
       >
         <div className="flex h-14 items-center justify-between">
@@ -217,9 +213,9 @@ const UserHeader = () => {
                     {navigationItems.map((item) => (
                       <div key={item.title} className="space-y-2">
                         <Link key={item.title} href={item.href}>
-                         <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wide">
-                          {item.title}
-                           </h3>
+                          <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wide">
+                            {item.title}
+                          </h3>
                         </Link>
                         <div className="flex flex-col space-y-1 pl-4">
                           {item.items &&

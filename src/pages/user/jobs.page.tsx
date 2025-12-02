@@ -26,7 +26,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/shadcn/pagination";
-import HotJob from "@/sections/user/job/hot-jobs.section";
+
 import { jobToday } from "@/types/fake.data";
 import JobToday from "@/sections/user/home/job-today.section";
 // Mock data - Trong thực tế sẽ fetch từ API

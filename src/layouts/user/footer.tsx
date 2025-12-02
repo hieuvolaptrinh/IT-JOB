@@ -38,7 +38,7 @@ const images = [
 ];
 const UserFooter = () => {
   return (
-    <footer className="py-12 mx-auto px-4 backdrop-blur-sm bg-gray-200 border-t border-border/50">
+    <footer className="py-12 mx-auto px-4 backdrop-blur-md bg-background/60 border-t border-border/40">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 px-20">
         {/* Logo và Social Links */}
         <div className="md:col-span-4 lg:col-span-3">
@@ -56,7 +56,7 @@ const UserFooter = () => {
             </h1>
           </div>
 
-          <p className="text-muted-foreground mb-6 leading-relaxed">
+          <p className="text-muted-foreground/90 mb-6 leading-relaxed">
             Nền tảng kết nối nhân tài IT hàng đầu Việt Nam. Tạo cầu nối giữa các
             chuyên gia công nghệ và cơ hội nghề nghiệp tuyệt vời.
           </p>
@@ -88,12 +88,14 @@ const UserFooter = () => {
 
         {/* About Us Section */}
         <div className="md:col-span-2">
-          <h3 className="font-semibold text-foreground mb-4">Về chúng tôi</h3>
+          <h3 className="font-semibold text-foreground/90 mb-4">
+            Về chúng tôi
+          </h3>
           <ul className="space-y-3">
             <li>
               <a
                 href="#"
-                className="cursor-target text-muted-foreground hover:text-primary transition-colors flex items-center group"
+                className="cursor-target text-muted-foreground/80 hover:text-primary transition-colors flex items-center group"
               >
                 Giới thiệu
                 <ArrowRight className="cursor-target h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -140,7 +142,7 @@ const UserFooter = () => {
 
         {/* Services Section */}
         <div className="md:col-span-2">
-          <h3 className="font-semibold text-foreground mb-4">Dịch vụ</h3>
+          <h3 className="font-semibold text-foreground/90 mb-4">Dịch vụ</h3>
           <ul className="space-y-3">
             <li>
               <a
@@ -192,21 +194,21 @@ const UserFooter = () => {
 
         {/* Contact Section */}
         <div className="md:col-span-2">
-          <h3 className="font-semibold text-foreground mb-4">Liên hệ</h3>
+          <h3 className="font-semibold text-foreground/90 mb-4">Liên hệ</h3>
           <div className="space-y-3">
-            <div className="flex items-center space-x-3 text-muted-foreground">
+            <div className="flex items-center space-x-3 text-muted-foreground/80">
               <Mail className="cursor-target h-4 w-4 text-primary" />
               <span className="text-sm">contact@itjob.vn</span>
             </div>
-            <div className="flex items-center space-x-3 text-muted-foreground">
+            <div className="flex items-center space-x-3 text-muted-foreground/80">
               <Phone className="cursor-target h-4 w-4 text-primary" />
               <span className="text-sm">+84 123 456 789</span>
             </div>
-            <div className="flex items-center space-x-3 text-muted-foreground">
+            <div className="flex items-center space-x-3 text-muted-foreground/80">
               <MapPin className="cursor-target h-4 w-4 text-primary" />
               <span className="text-sm">Tp. Hồ Chí Minh, Việt Nam</span>
             </div>
-            <div className="flex items-center space-x-3 text-muted-foreground">
+            <div className="flex items-center space-x-3 text-muted-foreground/80">
               <Globe className="cursor-target h-4 w-4 text-primary" />
               <span className="text-sm">www.itjob.vn</span>
             </div>
@@ -224,7 +226,7 @@ const UserFooter = () => {
 
         {/* Interactive Stack */}
         <div className="md:col-span-2  ">
-          <h3 className="font-semibold text-foreground mb-4">
+          <h3 className="font-semibold text-foreground/90 mb-4">
             Hình ảnh tiêu biểu
           </h3>
 
@@ -249,35 +251,35 @@ const UserFooter = () => {
       {/* Bottom Section */}
       <div className="mt-12 pt-8 border-t border-border/50">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <div className="flex items-center space-x-2 text-muted-foreground">
+          <div className="flex items-center space-x-2 text-muted-foreground/70">
             <span className="text-sm">© 2024 IT-Job Platform.</span>
             <span className="text-sm">Được phát triển với</span>
-            <Heart className="cursor-target h-4 w-4 text-destructive fill-current animate-pulse"/>
+            <Heart className="cursor-target h-4 w-4 text-destructive fill-current animate-pulse" />
             <span className="text-sm">tại Việt Nam</span>
           </div>
 
           <div className="flex space-x-6 text-sm">
             <a
               href="#"
-              className="cursor-target text-muted-foreground hover:text-primary transition-colors"
+              className="cursor-target text-muted-foreground/70 hover:text-primary transition-colors"
             >
               Điều khoản sử dụng
             </a>
             <a
               href="#"
-              className="cursor-target text-muted-foreground hover:text-primary transition-colors"
+              className="cursor-target text-muted-foreground/70 hover:text-primary transition-colors"
             >
               Chính sách bảo mật
             </a>
             <a
               href="#"
-              className="cursor-target text-muted-foreground hover:text-primary transition-colors"
+              className="cursor-target text-muted-foreground/70 hover:text-primary transition-colors"
             >
               Cookie
             </a>
             <a
               href="#"
-              className="cursor-target text-muted-foreground hover:text-primary transition-colors"
+              className="cursor-target text-muted-foreground/70 hover:text-primary transition-colors"
             >
               Trợ giúp
             </a>

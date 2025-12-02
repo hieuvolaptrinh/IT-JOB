@@ -33,7 +33,7 @@ export default function RootLayout({
       <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-50">
         <LightRays
           raysOrigin="top-center"
-          raysColor="#6366f1"
+          raysColor="#00ffff"
           raysSpeed={1.5}
           lightSpread={0.8}
           rayLength={1.2}
@@ -41,6 +41,7 @@ export default function RootLayout({
           mouseInfluence={0.1}
           noiseAmount={0.1}
           distortion={0.05}
+          className="custom-rays"
         />
       </div>
 

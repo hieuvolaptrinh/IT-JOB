@@ -5,18 +5,12 @@ import FormRegister from "@/components/forms/register.form";
 import { Button } from "@/components/ui/shadcn/button";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { ModeToggle } from "@/components/ui/customs/toggle-them";
 
 export default function RegisterPage() {
   const router = useRouter();
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden ">
-      {/* Theme Toggle */}
-      <div className="absolute top-6 right-6 z-50">
-        <ModeToggle />
-      </div>
-
       {/* Back Button */}
       <div className="absolute top-6 left-6 z-50">
         <Button

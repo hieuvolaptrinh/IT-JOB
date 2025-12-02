@@ -20,19 +20,39 @@ import {
   CardContent,
 } from "@/components/ui/shadcn/card";
 import { FcGoogle } from "react-icons/fc";
-import { LoginFormData, LoginFormSchema } from "@/validations/login.validation";
+import { LoginFormData, loginFormSchema } from "@/validations/login.validation";
+import { useAuth } from "@/contexts/auth.context";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import Routes from "@/routes";
 
 export default function FormLogin() {
+  const { login } = useAuth();
+  const router = useRouter();
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
   const form = useForm<LoginFormData>({
-    resolver: zodResolver(LoginFormSchema),
+    resolver: zodResolver(loginFormSchema),
     defaultValues: {
       email: "",
       password: "",
     },
   });
 
-  const onSubmit = (values: FormData) => {
-    console.log("Login data:", values);
+  const onSubmit = async (values: LoginFormData) => {
+    setError("");
+    setIsLoading(true);
+
+    const success = await login(values.email, values.password);
+
+    if (success) {
+      router.push(Routes.home);
+    } else {
+      setError("Email hoặc mật khẩu không đúng. Thử: user@gmail.com / 123456");
+    }
+
+    setIsLoading(false);
   };
 
   const handleGoogleLogin = () => {
@@ -81,12 +101,20 @@ export default function FormLogin() {
               )}
             />
 
+            {/* Error Message */}
+            {error && (
+              <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/20">
+                <p className="text-sm text-destructive">{error}</p>
+              </div>
+            )}
+
             {/* Submit */}
             <Button
               type="submit"
-              className="cursor-target w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold"
+              disabled={isLoading}
+              className="cursor-target w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold disabled:opacity-50"
             >
-              Đăng nhập
+              {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
             </Button>
 
             {/* Divider */}

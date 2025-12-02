@@ -11,7 +11,16 @@ import {
 } from "@/components/ui/shadcn/navigation-menu";
 import { useState, useEffect } from "react";
 
-import { Menu } from "lucide-react";
+import {
+  Menu,
+  User,
+  FileText,
+  Briefcase,
+  Bookmark,
+  MessageSquare,
+  Settings,
+  LogOut,
+} from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
 import { ModeToggle } from "../../components/ui/customs/toggle-them";
@@ -21,11 +30,26 @@ import {
   SheetTrigger,
 } from "@/components/ui/shadcn/sheet";
 import { Input } from "@/components/ui/shadcn/input";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/shadcn/dropdown-menu";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/components/ui/shadcn/avatar";
+import { useAuth } from "@/contexts/auth.context";
 
 import Routes from "@/routes";
 
 const UserHeader = () => {
   const [scrolled, setScrolled] = useState(false);
+  const { user, isAuthenticated, logout } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -148,24 +172,117 @@ const UserHeader = () => {
 
           {/* Right side - Auth buttons and theme toggle */}
           <div className="flex items-center space-x-3">
-            {/* Desktop Auth Buttons */}
-            <div className="hidden sm:flex items-center space-x-2">
-              <Button
-                className="cursor-target h-9 px-4"
-                variant="ghost"
-                size="sm"
-                asChild
-              >
-                <Link href="/login">Đăng nhập</Link>
-              </Button>
-              <Button
-                className="cursor-target h-9 px-4 shadow-sm"
-                size="sm"
-                asChild
-              >
-                <Link href="/register">Đăng ký</Link>
-              </Button>
-            </div>
+            {/* Desktop Auth Buttons or User Menu */}
+            {isAuthenticated ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    className="cursor-target relative h-9 w-9 rounded-full"
+                  >
+                    <Avatar className="h-9 w-9">
+                      <AvatarImage src={user?.avatar} alt={user?.name} />
+                      <AvatarFallback className="bg-primary text-primary-foreground">
+                        {user?.name?.charAt(0).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+                  <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium leading-none">
+                        {user?.name}
+                      </p>
+                      <p className="text-xs leading-none text-muted-foreground">
+                        {user?.email}
+                      </p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link
+                      href={Routes.profile}
+                      className="cursor-target flex items-center"
+                    >
+                      <User className="mr-2 h-4 w-4" />
+                      <span>Trang cá nhân</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link
+                      href={Routes.resume}
+                      className="cursor-target flex items-center"
+                    >
+                      <FileText className="mr-2 h-4 w-4" />
+                      <span>Hồ sơ / CV</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link
+                      href={Routes.appliedJobs}
+                      className="cursor-target flex items-center"
+                    >
+                      <Briefcase className="mr-2 h-4 w-4" />
+                      <span>Việc đã ứng tuyển</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link
+                      href={Routes.savedJobs}
+                      className="cursor-target flex items-center"
+                    >
+                      <Bookmark className="mr-2 h-4 w-4" />
+                      <span>Việc đã lưu</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link
+                      href={Routes.messages}
+                      className="cursor-target flex items-center"
+                    >
+                      <MessageSquare className="mr-2 h-4 w-4" />
+                      <span>Tin nhắn</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link
+                      href={Routes.settings}
+                      className="cursor-target flex items-center"
+                    >
+                      <Settings className="mr-2 h-4 w-4" />
+                      <span>Cài đặt</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={logout}
+                    className="cursor-target text-destructive focus:text-destructive"
+                  >
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Đăng xuất</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <div className="hidden sm:flex items-center space-x-2">
+                <Button
+                  className="cursor-target h-9 px-4"
+                  variant="ghost"
+                  size="sm"
+                  asChild
+                >
+                  <Link href="/login">Đăng nhập</Link>
+                </Button>
+                <Button
+                  className="cursor-target h-9 px-4 shadow-sm"
+                  size="sm"
+                  asChild
+                >
+                  <Link href="/register">Đăng ký</Link>
+                </Button>
+              </div>
+            )}
 
             <ModeToggle />
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import "./globals.css";
 import { ThemeProvider } from "@/providers/theme-provider";
+import { AuthProvider } from "@/contexts/auth.context";
 
 import TargetCursor from "@/components/ui/react.bits/target.cursor";
 
@@ -26,9 +27,11 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <TargetCursor spinDuration={2} hideDefaultCursor={true} />
+            <AuthProvider>
+              <TargetCursor spinDuration={2} hideDefaultCursor={true} />
 
-            {children}
+              {children}
+            </AuthProvider>
           </ThemeProvider>
         </body>
       </html>

@@ -2,7 +2,7 @@
 import MainContent from "@/sections/user/QA/main-content/mainContent";
 import RightSidebar from "@/sections/user/QA/right-sidebar/rightSidebar";
 import LeftSidebar from "@/sections/user/QA/left-sidebar/leftSidebar";
-import { companyPosts, followList, posts } from "@/types/fake.data";
+import { companyPosts, followList, posts } from "@/types/test.type";
 
 export default function QAPage() {
   return (

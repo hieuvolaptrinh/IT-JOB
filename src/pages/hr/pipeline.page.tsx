@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/shadcn/button";
 import { Card, CardContent } from "@/components/ui/shadcn/card";
-import { hrCandidates, hrPipelineStages } from "@/types/fake.data";
+import { hrCandidates, hrPipelineStages } from "@/types/test.type";
 import { Candidate, PipelineStage } from "@/types/test.type";
 import PipelineColumn from "@/components/cards/pipeline.column.card";
 

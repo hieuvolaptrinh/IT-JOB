@@ -9,7 +9,7 @@ import QuickSearchSection from "@/sections/user/home/quick-search.section";
 import SearchBar from "@/components/ui/customs/search-bar";
 import VantaGlobe from "@/components/ui/customs/tech-background";
 import TextRotator from "@/components/ui/customs/text-rotater";
-import { jobToday, popularCompany } from "@/types/fake.data";
+import { jobToday, popularCompany } from "@/types/test.type";
 import React from "react";
 
 function HomePage() {

@@ -5,7 +5,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/shadcn/card";
-import { hrActivities } from "@/types/fake.data";
+import { hrActivities } from "@/types/test.type";
 function ActivityFeed() {
   const formatTime = (timestamp: string) => {
     const date = new Date(timestamp);

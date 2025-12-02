@@ -19,7 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/shadcn/select";
 import { Calendar, Phone, Mail } from "lucide-react";
-import { hrPipelineStages } from "@/types/fake.data";
+import { hrPipelineStages } from "@/types/test.type";
 import { Candidate, PipelineStage } from "@/types/test.type";
 const PipelineColumn = ({
   stage,

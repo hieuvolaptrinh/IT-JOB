@@ -40,7 +40,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (email === "user@gmail.com" && password === "123456") {
       const userData: User = {
         email: "user@gmail.com",
-        name: "User Demo",
+        name: "Hiếu Võ Lập Trình",
         avatar: "https://github.com/shadcn.png",
       };
 

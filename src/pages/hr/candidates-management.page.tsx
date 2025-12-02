@@ -14,7 +14,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/shadcn/dialog";
 import { User } from "lucide-react";
-import { hrCandidates } from "@/types/fake.data";
+import { hrCandidates } from "@/types/test.type";
 import { DataTable } from "@/components/cards/data-table.card";
 import { Candidate } from "@/types/test.type";
 import CandidateProfile from "@/sections/hr/candidate.profile.section";

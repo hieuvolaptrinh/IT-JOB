@@ -13,64 +13,26 @@ import {
   AvatarImage,
 } from "@/components/ui/shadcn/avatar";
 import { Button } from "@/components/ui/shadcn/button";
-import { Badge } from "@/components/ui/shadcn/badge";
 import { Separator } from "@/components/ui/shadcn/separator";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/shadcn/tabs";
-
 import {
   MapPin,
   Briefcase,
   Calendar,
   Mail,
-  Edit,
-  ThumbsUp,
-  MessageCircle,
-  Share2,
   Image as ImageIcon,
   Video,
   Smile,
-  MoreHorizontal,
-  Heart,
-  Send,
   UserPlus,
   Users,
+  MessageCircle,
+  MoreHorizontal,
 } from "lucide-react";
 
 import { useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/shadcn/dialog";
+import { Dialog, DialogContent } from "@/components/ui/shadcn/dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-
-interface Comment {
-  id: number;
-  author: string;
-  avatar: string;
-  content: string;
-  timestamp: string;
-  likes: number;
-}
-
-interface Post {
-  id: number;
-  content: string;
-  image?: string;
-  images?: string[];
-  likes: number;
-  comments: Comment[];
-  shares: number;
-  timestamp: string;
-  liked: boolean;
-  showComments: boolean;
-}
+import PostCard from "@/components/post/post-card";
+import { Post, Comment, mockPosts } from "@/types/test.type";
 
 export default function ProfilePage() {
   const { user } = useAuth();
@@ -78,81 +40,13 @@ export default function ProfilePage() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxImages, setLightboxImages] = useState<string[]>([]);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [posts, setPosts] = useState<Post[]>([
-    {
-      id: 1,
-      content:
-        "Vừa hoàn thành dự án React mới! Rất hào hứng với những gì mình đã học được 🚀",
-      image:
-        "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800",
-      likes: 24,
-      comments: [
-        {
-          id: 1,
-          author: "Nguyễn Văn A",
-          avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix",
-          content: "Chúc mừng bạn! Dự án trông rất tuyệt 👏",
-          timestamp: "1 giờ trước",
-          likes: 3,
-        },
-        {
-          id: 2,
-          author: "Trần Thị B",
-          avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka",
-          content: "Bạn dùng framework gì vậy? Mình cũng đang học React",
-          timestamp: "45 phút trước",
-          likes: 1,
-        },
-        {
-          id: 3,
-          author: "Lê Văn C",
-          avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Max",
-          content: "UI/UX nhìn rất đẹp, có thể share source code không bạn?",
-          timestamp: "30 phút trước",
-          likes: 5,
-        },
-      ],
-      shares: 2,
-      timestamp: "2 giờ trước",
-      liked: false,
-      showComments: false,
-    },
-    {
-      id: 2,
-      content: "Chia sẻ một số tips về TypeScript cho các bạn mới bắt đầu...",
-      images: [
-        "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800",
-        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",
-        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800",
-        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",
-        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",
-      ],
-      likes: 48,
-      comments: [
-        {
-          id: 1,
-          author: "Phạm Văn D",
-          avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=John",
-          content: "Cảm ơn bạn, rất hữu ích!",
-          timestamp: "5 giờ trước",
-          likes: 8,
-        },
-        {
-          id: 2,
-          author: "Hoàng Thị E",
-          avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
-          content: "Mình đã save lại để học, thanks nhé!",
-          timestamp: "4 giờ trước",
-          likes: 2,
-        },
-      ],
-      shares: 8,
-      timestamp: "1 ngày trước",
-      liked: false,
-      showComments: false,
-    },
-  ]);
-  const [newComment, setNewComment] = useState<{ [key: number]: string }>({});
+  const [posts, setPosts] = useState<Post[]>(
+    mockPosts.map((p) => ({
+      ...p,
+      author: user?.name || p.author,
+      avatar: user?.avatar || p.avatar,
+    }))
+  );
 
   if (!user) {
     return (
@@ -192,8 +86,8 @@ export default function ProfilePage() {
     );
   };
 
-  const handleAddComment = (postId: number) => {
-    const commentText = newComment[postId]?.trim();
+  const handleAddComment = (postId: number, content: string) => {
+    const commentText = content.trim();
     if (!commentText) return;
 
     const newCommentObj: Comment = {
@@ -217,12 +111,6 @@ export default function ProfilePage() {
           : post
       )
     );
-
-    setNewComment({ ...newComment, [postId]: "" });
-  };
-
-  const getTopComments = (comments: Comment[], limit: number = 2) => {
-    return [...comments].sort((a, b) => b.likes - a.likes).slice(0, limit);
   };
 
   const openLightbox = (images: string[], startIndex: number = 0) => {
@@ -468,284 +356,17 @@ export default function ProfilePage() {
 
             {/* Posts List */}
             {posts.map((post, index) => (
-              <Card
+              <PostCard
                 key={post.id}
-                className="hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-bottom-4"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <CardContent className="pt-6">
-                  {/* Post Header */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
-                        <AvatarImage src={user.avatar} />
-                        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <p className="font-semibold cursor-target hover:text-primary transition-colors duration-300">
-                          {user.name}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {post.timestamp}
-                        </p>
-                      </div>
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="cursor-target hover:bg-accent hover:rotate-90 transition-all duration-300"
-                    >
-                      <MoreHorizontal className="h-4 w-4" />
-                    </Button>
-                  </div>
-
-                  {/* Post Content */}
-                  <p className="mb-4">{post.content}</p>
-
-                  {/* Post Image(s) */}
-                  {post.image && (
-                    <div className="rounded-lg overflow-hidden mb-4 group cursor-target">
-                      <img
-                        src={post.image}
-                        alt="Post"
-                        className="w-full h-auto transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                  )}
-
-                  {/* Multiple Post Images */}
-                  {post.images && post.images.length > 0 && (
-                    <div
-                      className={`mb-4 gap-2 ${
-                        post.images.length === 1
-                          ? "grid grid-cols-1"
-                          : post.images.length === 2
-                          ? "grid grid-cols-2"
-                          : post.images.length === 3
-                          ? "grid grid-cols-2"
-                          : post.images.length === 4
-                          ? "grid grid-cols-2"
-                          : "grid grid-cols-3"
-                      }`}
-                    >
-                      {post.images.slice(0, 5).map((img, imgIdx) => (
-                        <div
-                          key={imgIdx}
-                          onClick={() => openLightbox(post.images!, imgIdx)}
-                          className={`relative rounded-lg overflow-hidden group cursor-target ${
-                            post.images!.length === 3 && imgIdx === 0
-                              ? "col-span-2"
-                              : post.images!.length >= 5 && imgIdx === 4
-                              ? "relative"
-                              : ""
-                          }`}
-                        >
-                          <img
-                            src={img}
-                            alt={`Post image ${imgIdx + 1}`}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 aspect-square"
-                          />
-                          {post.images!.length > 3 && imgIdx === 2 && (
-                            <div
-                              className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white hover:bg-black/70 transition-colors duration-300"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                openLightbox(post.images!, 0);
-                              }}
-                            >
-                              <span className="text-4xl font-bold">
-                                +{post.images!.length - 3}
-                              </span>
-                              <span className="text-sm mt-2">Xem thêm</span>
-                            </div>
-                          )}
-                          {post.images!.length > 5 && imgIdx === 4 && (
-                            <div className="absolute inset-0 bg-black/70 flex items-center justify-center text-white text-2xl font-bold">
-                              +{post.images!.length - 5}
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Post Stats */}
-                  <div className="flex items-center justify-between text-sm text-muted-foreground mb-3">
-                    <div className="flex items-center gap-2 cursor-target hover:text-primary transition-colors duration-300">
-                      <div className="flex -space-x-1">
-                        <div className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center animate-pulse">
-                          <ThumbsUp className="h-3 w-3 text-white fill-white" />
-                        </div>
-                        <div
-                          className="w-5 h-5 rounded-full bg-red-500 flex items-center justify-center animate-pulse"
-                          style={{ animationDelay: "150ms" }}
-                        >
-                          <Heart className="h-3 w-3 text-white fill-white" />
-                        </div>
-                      </div>
-                      <span>{post.likes}</span>
-                    </div>
-                    <div className="flex gap-3">
-                      <span
-                        className="cursor-target hover:text-primary hover:underline transition-all duration-300"
-                        onClick={() => handleToggleComments(post.id)}
-                      >
-                        {post.comments.length} bình luận
-                      </span>
-                      <span className="cursor-target hover:text-primary hover:underline transition-all duration-300">
-                        {post.shares} chia sẻ
-                      </span>
-                    </div>
-                  </div>
-
-                  <Separator />
-
-                  {/* Post Actions */}
-                  <div className="flex justify-around pt-2">
-                    <Button
-                      variant="ghost"
-                      className={`cursor-target flex-1 transition-all duration-300 hover:scale-105 ${
-                        post.liked
-                          ? "text-blue-600 hover:text-blue-700"
-                          : "hover:bg-blue-50 dark:hover:bg-blue-950"
-                      }`}
-                      onClick={() => handleLikePost(post.id)}
-                    >
-                      <ThumbsUp
-                        className={`h-4 w-4 mr-2 transition-all duration-300 ${
-                          post.liked ? "fill-blue-600" : ""
-                        }`}
-                      />
-                      Thích
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      className="cursor-target flex-1 hover:bg-green-50 dark:hover:bg-green-950 hover:scale-105 transition-all duration-300"
-                      onClick={() => handleToggleComments(post.id)}
-                    >
-                      <MessageCircle className="h-4 w-4 mr-2" />
-                      Bình luận
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      className="cursor-target flex-1 hover:bg-amber-50 dark:hover:bg-amber-950 hover:scale-105 transition-all duration-300"
-                    >
-                      <Share2 className="h-4 w-4 mr-2" />
-                      Chia sẻ
-                    </Button>
-                  </div>
-
-                  {/* Comments Section - Always show top 2 comments */}
-                  {post.comments.length > 0 && (
-                    <div className="mt-4 space-y-4 animate-in fade-in slide-in-from-top-2">
-                      <Separator />
-
-                      {/* Comments List */}
-                      <div className="space-y-3 max-h-96 overflow-y-auto">
-                        {(post.showComments
-                          ? post.comments
-                          : getTopComments(post.comments, 2)
-                        ).map((comment, idx) => (
-                          <div
-                            key={comment.id}
-                            className="flex gap-3 animate-in fade-in slide-in-from-left-2"
-                            style={{ animationDelay: `${idx * 50}ms` }}
-                          >
-                            <Avatar className="h-10 w-10 cursor-target hover:scale-110 transition-transform duration-300">
-                              <AvatarImage src={comment.avatar} />
-                              <AvatarFallback>
-                                {comment.author.charAt(0)}
-                              </AvatarFallback>
-                            </Avatar>
-                            <div className="flex-1">
-                              <div className="bg-muted rounded-2xl px-4 py-2 hover:bg-muted/80 transition-colors duration-300">
-                                <p className="font-semibold text-sm cursor-target hover:text-primary transition-colors duration-300">
-                                  {comment.author}
-                                </p>
-                                <p className="text-sm">{comment.content}</p>
-                              </div>
-                              <div className="flex items-center gap-3 mt-1 px-4 text-xs text-muted-foreground">
-                                <span className="cursor-target hover:text-primary hover:underline transition-all duration-300">
-                                  Thích
-                                </span>
-                                <span className="cursor-target hover:text-primary hover:underline transition-all duration-300">
-                                  Trả lời
-                                </span>
-                                <span>{comment.timestamp}</span>
-                                {comment.likes > 0 && (
-                                  <span className="flex items-center gap-1">
-                                    <ThumbsUp className="h-3 w-3 fill-blue-600 text-blue-600" />
-                                    {comment.likes}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Show more comments button */}
-                      {!post.showComments && post.comments.length > 2 && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleToggleComments(post.id)}
-                          className="cursor-target w-full hover:bg-muted transition-all duration-300"
-                        >
-                          Xem thêm {post.comments.length - 2} bình luận
-                        </Button>
-                      )}
-
-                      {post.showComments && post.comments.length > 2 && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleToggleComments(post.id)}
-                          className="cursor-target w-full hover:bg-muted transition-all duration-300"
-                        >
-                          Ẩn bớt bình luận
-                        </Button>
-                      )}
-
-                      {/* Add Comment */}
-                      <div className="flex gap-3 pt-2">
-                        <Avatar className="h-10 w-10 cursor-target hover:scale-110 transition-transform duration-300">
-                          <AvatarImage src={user.avatar} />
-                          <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                        <div className="flex-1 flex gap-2">
-                          <input
-                            type="text"
-                            placeholder="Viết bình luận..."
-                            value={newComment[post.id] || ""}
-                            onChange={(e) =>
-                              setNewComment({
-                                ...newComment,
-                                [post.id]: e.target.value,
-                              })
-                            }
-                            onKeyPress={(e) => {
-                              if (e.key === "Enter" && !e.shiftKey) {
-                                e.preventDefault();
-                                handleAddComment(post.id);
-                              }
-                            }}
-                            className="cursor-target flex-1 rounded-full border border-input bg-muted px-4 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:border-primary/50 transition-all duration-300"
-                          />
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            onClick={() => handleAddComment(post.id)}
-                            className="cursor-target rounded-full hover:bg-primary hover:text-primary-foreground hover:scale-110 transition-all duration-300"
-                          >
-                            <Send className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
+                post={post}
+                index={index}
+                currentUserAvatar={user.avatar}
+                currentUserName={user.name}
+                onLikePost={handleLikePost}
+                onToggleComments={handleToggleComments}
+                onAddComment={handleAddComment}
+                onOpenLightbox={openLightbox}
+              />
             ))}
           </div>
         </div>

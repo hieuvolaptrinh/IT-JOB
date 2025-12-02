@@ -33,7 +33,24 @@ export const posts = [
       "Mình muốn chia sẻ hành trình học ReactJS và Next.js để apply vào các công ty startup IT.",
     image: "/logo-company.jpg",
     likes: 12,
-    comments: 5,
+    comments: [
+      {
+        id: 1,
+        author: "Lê Văn C",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Max",
+        content: "Bài viết rất hữu ích! Cảm ơn bạn đã chia sẻ",
+        timestamp: "2 giờ trước",
+        likes: 3,
+      },
+      {
+        id: 2,
+        author: "Phạm Thị D",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka",
+        content: "Mình cũng đang học ReactJS, có thể xin roadmap được không?",
+        timestamp: "1 giờ trước",
+        likes: 1,
+      },
+    ],
     company: "Tech Startup VN",
   },
   {
@@ -47,7 +64,16 @@ export const posts = [
       "Để chuẩn bị tốt cho vòng phỏng vấn backend, bạn nên nắm chắc về OOP, database, REST API và cơ chế authentication.",
     image: "/logo-company.jpg",
     likes: 20,
-    comments: 8,
+    comments: [
+      {
+        id: 1,
+        author: "Hoàng Văn E",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=John",
+        content: "Kinh nghiệm rất quý báu! Thanks bạn nhé",
+        timestamp: "3 giờ trước",
+        likes: 5,
+      },
+    ],
     company: "Enterprise JSC",
   },
   {

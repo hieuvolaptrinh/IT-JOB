@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/shadcn/button";
 
 import { DataTable } from "../../components/cards/data-table.card";
 import { Job } from "@/types/test.type";
-import { hrJobs } from "@/types/fake.data";
+import { hrJobs } from "@/types/test.type";
 
 const JobsManagement = () => {
   const getStatusBadge = (status: string) => {

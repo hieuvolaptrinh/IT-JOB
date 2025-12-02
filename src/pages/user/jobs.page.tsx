@@ -27,7 +27,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/shadcn/pagination";
 
-import { jobToday } from "@/types/fake.data";
+import { jobToday } from "@/types/test.type";
 import JobToday from "@/sections/user/home/job-today.section";
 // Mock data - Trong thực tế sẽ fetch từ API
 const jobsList = [

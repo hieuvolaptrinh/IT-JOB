@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/shadcn/card";
 import { TrendingUp } from "lucide-react";
+import { cn } from "@/lib/utils";
 // Type definition for KPICard props
 interface KPICardProps {
   title: string;
@@ -12,7 +13,7 @@ interface KPICardProps {
 // KPICard component
 function KPICard({ title, value, icon, trend, className }: KPICardProps) {
   return (
-    <Card className={className}>
+    <Card className={cn(className, "cursor-target hover:shadow-lg transition-shadow")}>
       <CardContent className="p-6">
         <div className="flex items-center justify-between">
           <div className="space-y-2">

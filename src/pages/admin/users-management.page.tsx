@@ -20,7 +20,8 @@ import {
   Trash2,
   CheckCircle,
   XCircle,
-  Clock
+  Clock,
+  MoreHorizontal
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -102,6 +103,30 @@ const UsersManagement = () => {
       location: "Hanoi",
       applications: 2
     },
+    {
+      id: 6,
+      name: "Nguyen Thi F",
+      email: "nguyenthif@email.com",
+      phone: "+84 917 890 123",
+      role: "candidate",
+      status: "active",
+      avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Emma",
+      joinDate: "2025-01-10",
+      location: "Ho Chi Minh City",
+      applications: 8
+    },
+    {
+      id: 7,
+      name: "Tran Van G",
+      email: "tranvang@company.com",
+      phone: "+84 918 901 234",
+      role: "company",
+      status: "inactive",
+      avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Oliver",
+      joinDate: "2024-10-15",
+      location: "Hanoi",
+      jobsPosted: 3
+    },
   ];
 
   const getRoleColor = (role: User["role"]) => {
@@ -154,7 +179,7 @@ const UsersManagement = () => {
             Manage all platform users and their roles
           </p>
         </div>
-        <Button className="gap-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+        <Button className="gap-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 cursor-target">
           <UserPlus className="h-4 w-4" />
           Add New User
         </Button>
@@ -163,7 +188,7 @@ const UsersManagement = () => {
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((stat, index) => (
-          <Card key={index} className="hover:shadow-lg transition-shadow">
+          <Card key={index} className="hover:shadow-lg transition-shadow cursor-target">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
@@ -196,7 +221,7 @@ const UsersManagement = () => {
               <Button
                 variant={filterRole === "all" ? "default" : "outline"}
                 onClick={() => setFilterRole("all")}
-                className="gap-2"
+                className="gap-2 cursor-target"
               >
                 <Filter className="h-4 w-4" />
                 All
@@ -204,24 +229,28 @@ const UsersManagement = () => {
               <Button
                 variant={filterRole === "admin" ? "default" : "outline"}
                 onClick={() => setFilterRole("admin")}
+                className="cursor-target"
               >
                 Admin
               </Button>
               <Button
                 variant={filterRole === "hr" ? "default" : "outline"}
                 onClick={() => setFilterRole("hr")}
+                className="cursor-target"
               >
                 HR
               </Button>
               <Button
                 variant={filterRole === "company" ? "default" : "outline"}
                 onClick={() => setFilterRole("company")}
+                className="cursor-target"
               >
                 Company
               </Button>
               <Button
                 variant={filterRole === "candidate" ? "default" : "outline"}
                 onClick={() => setFilterRole("candidate")}
+                className="cursor-target"
               >
                 Candidate
               </Button>
@@ -230,76 +259,109 @@ const UsersManagement = () => {
         </CardContent>
       </Card>
 
-      {/* Users List */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {filteredUsers.map((user) => (
-          <Card key={user.id} className="hover:shadow-lg transition-all duration-300 group">
-            <CardContent className="p-6">
-              <div className="flex items-start gap-4">
-                <Avatar className="h-16 w-16 ring-2 ring-primary/10 group-hover:ring-primary/30 transition-all">
-                  <AvatarImage src={user.avatar} alt={user.name} />
-                  <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                
-                <div className="flex-1 space-y-3">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h3 className="text-lg font-bold group-hover:text-primary transition-colors">
-                        {user.name}
-                      </h3>
-                      <div className="flex items-center gap-2 mt-1">
-                        <Badge className={cn("font-mono text-xs", getRoleColor(user.role))}>
-                          {user.role.toUpperCase()}
-                        </Badge>
+      {/* Users Table */}
+      <Card>
+        <CardHeader>
+          <CardTitle>All Users</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b">
+                  <th className="text-left p-4 font-semibold">User</th>
+                  <th className="text-left p-4 font-semibold">Contact</th>
+                  <th className="text-left p-4 font-semibold">Role</th>
+                  <th className="text-left p-4 font-semibold">Status</th>
+                  <th className="text-left p-4 font-semibold">Location</th>
+                  <th className="text-left p-4 font-semibold">Activity</th>
+                  <th className="text-left p-4 font-semibold">Join Date</th>
+                  <th className="text-right p-4 font-semibold">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredUsers.map((user) => (
+                  <tr key={user.id} className="border-b hover:bg-muted/50 transition-colors cursor-target">
+                    <td className="p-4">
+                      <div className="flex items-center gap-3">
+                        <Avatar className="h-10 w-10 ring-2 ring-primary/10">
+                          <AvatarImage src={user.avatar} alt={user.name} />
+                          <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <p className="font-semibold">{user.name}</p>
+                          <p className="text-sm text-muted-foreground">ID: {user.id}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="p-4">
+                      <div className="space-y-1 text-sm">
+                        <div className="flex items-center gap-2 text-muted-foreground">
+                          <Mail className="h-3 w-3" />
+                          <span className="truncate max-w-[200px]">{user.email}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-muted-foreground">
+                          <Phone className="h-3 w-3" />
+                          <span>{user.phone}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="p-4">
+                      <Badge className={cn("font-mono text-xs", getRoleColor(user.role))}>
+                        {user.role.toUpperCase()}
+                      </Badge>
+                    </td>
+                    <td className="p-4">
+                      <div className="flex items-center gap-2">
                         {getStatusIcon(user.status)}
+                        <span className="text-sm capitalize">{user.status}</span>
                       </div>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-2 text-sm">
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Mail className="h-4 w-4" />
-                      <span>{user.email}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Phone className="h-4 w-4" />
-                      <span>{user.phone}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <MapPin className="h-4 w-4" />
-                      <span>{user.location}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Calendar className="h-4 w-4" />
-                      <span>Joined {new Date(user.joinDate).toLocaleDateString()}</span>
-                    </div>
-                    {user.jobsPosted !== undefined && (
-                      <div className="text-sm font-semibold text-blue-600">
-                        {user.jobsPosted} jobs posted
+                    </td>
+                    <td className="p-4">
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <MapPin className="h-3 w-3" />
+                        <span>{user.location}</span>
                       </div>
-                    )}
-                    {user.applications !== undefined && (
-                      <div className="text-sm font-semibold text-green-600">
-                        {user.applications} applications
+                    </td>
+                    <td className="p-4">
+                      <div className="text-sm">
+                        {user.jobsPosted !== undefined && (
+                          <span className="text-blue-600 font-semibold">{user.jobsPosted} jobs</span>
+                        )}
+                        {user.applications !== undefined && (
+                          <span className="text-green-600 font-semibold">{user.applications} apps</span>
+                        )}
+                        {user.jobsPosted === undefined && user.applications === undefined && (
+                          <span className="text-muted-foreground">-</span>
+                        )}
                       </div>
-                    )}
-                  </div>
-
-                  <div className="flex gap-2 pt-2">
-                    <Button variant="outline" size="sm" className="gap-2 flex-1">
-                      <Edit className="h-4 w-4" />
-                      Edit
-                    </Button>
-                    <Button variant="outline" size="sm" className="gap-2 text-red-600 hover:text-red-700">
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+                    </td>
+                    <td className="p-4">
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Calendar className="h-3 w-3" />
+                        <span>{new Date(user.joinDate).toLocaleDateString()}</span>
+                      </div>
+                    </td>
+                    <td className="p-4">
+                      <div className="flex items-center justify-end gap-2">
+                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0 cursor-target">
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-red-600 hover:text-red-700 cursor-target">
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0 cursor-target">
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
 
       {filteredUsers.length === 0 && (
         <Card>

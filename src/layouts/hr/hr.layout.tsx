@@ -12,6 +12,7 @@ import {
   Search,
   Menu,
   X,
+  Building2,
 } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { Input } from "@/components/ui/shadcn/input";
@@ -33,6 +34,7 @@ const NAVIGATION_ITEMS: NavigationItem[] = [
   { href: "/hr/jobs", icon: Briefcase, label: "Jobs", badge: 3 },
   { href: "/hr/candidates", icon: Users, label: "Candidates", badge: 8 },
   { href: "/hr/pipeline", icon: GitBranch, label: "Pipeline" },
+  { href: "/hr/infor", icon: Building2, label: "Company Info" },
 ];
 export function HRLayout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
@@ -49,7 +51,7 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
             key={item.href}
             href={item.href}
             className={cn(
-              "flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+              "flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-target",
               isActive
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted"

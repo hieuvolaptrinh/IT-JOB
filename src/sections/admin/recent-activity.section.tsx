@@ -144,7 +144,7 @@ const getStatusIcon = (status?: Activity["status"]) => {
 
 const RecentActivity = () => {
   return (
-    <Card className="h-full">
+    <Card className="h-full cursor-target">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Clock className="h-5 w-5 text-primary" />
@@ -156,7 +156,7 @@ const RecentActivity = () => {
           {activities.map((activity) => (
             <div
               key={activity.id}
-              className="flex items-start gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors group"
+              className="flex items-start gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors group cursor-target"
             >
               <div className="flex-shrink-0">
                 {activity.user ? (

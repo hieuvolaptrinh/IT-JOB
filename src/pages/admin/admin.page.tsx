@@ -1,5 +1,7 @@
+import AdminDashboard from "@/pages/admin/dashboard.page";
+
 const AdminPage = () => {
-  return <h1 className="text-2xl font-bold">Admin Dashboard</h1>;
+  return <AdminDashboard />;
 };
 
 export default AdminPage;

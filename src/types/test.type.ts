@@ -1,5 +1,12 @@
 // ============== INTERFACES ==============
 
+export interface NavigationItem {
+  href: string;
+  icon: any;
+  label: string;
+  badge?: number;
+}
+
 export interface Candidate {
   id: number;
   name: string;

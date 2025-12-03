@@ -21,6 +21,7 @@ import {
   Linkedin,
   Instagram,
   Plus,
+  Building2,
 } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { Input } from "@/components/ui/shadcn/input";
@@ -40,6 +41,7 @@ const NAVIGATION_ITEMS: NavigationItem[] = [
   { href: "/admin", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/admin/jobs", icon: Briefcase, label: "Jobs Management", badge: 15 },
   { href: "/admin/users", icon: Users, label: "Users", badge: 120 },
+  { href: "/admin/company", icon: Building2, label: "Companies", badge: 6 },
   { href: "/admin/analytics", icon: BarChart3, label: "Analytics" },
   { href: "/admin/blog", icon: FileText, label: "Blog Posts", badge: 5 },
   { href: "/admin/social", icon: Globe, label: "Social Media" },

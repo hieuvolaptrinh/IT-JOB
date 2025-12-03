@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/shadcn/input";
 import { Badge } from "@/components/ui/shadcn/badge";
 import { Sheet, SheetContent } from "@/components/ui/shadcn/sheet";
 import { cn } from "@/lib/utils";
+import { NavigationItem } from "@/types/test.type";
 
 import {
   Avatar,
@@ -25,13 +26,14 @@ import {
   AvatarImage,
 } from "@/components/ui/shadcn/avatar";
 
+import Routes from "@/routes";
+
 const NAVIGATION_ITEMS: NavigationItem[] = [
   { href: "/hr", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/hr/jobs", icon: Briefcase, label: "Jobs", badge: 3 },
   { href: "/hr/candidates", icon: Users, label: "Candidates", badge: 8 },
   { href: "/hr/pipeline", icon: GitBranch, label: "Pipeline" },
 ];
-import Routes from "@/routes";
 export function HRLayout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const pathname = usePathname();

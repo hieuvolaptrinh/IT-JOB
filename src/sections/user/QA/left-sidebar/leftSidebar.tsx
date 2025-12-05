@@ -2,8 +2,9 @@
 
 import ProfileSection from "@/sections/user/QA/left-sidebar/profile.section";
 import FriendFollow from "@/sections/user/QA/right-sidebar/friend-follow.section";
+import { FollowListProps } from "@/types/follow.type";
 
-export default function LeftSidebar({ followList }) {
+export default function LeftSidebar({ followList }: FollowListProps) {
   return (
     <div className="flex flex-col gap-4">
       {/* Profile Card - Fixed size */}

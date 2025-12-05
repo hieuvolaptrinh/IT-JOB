@@ -42,7 +42,7 @@ const getStatusBadge = (status: string) => {
   );
 };
 
-export function CandidatesManagement() {
+function CandidatesManagement() {
   const renderSkills = (skills: string[]) => (
     <div className="flex flex-wrap gap-1">
       {skills.slice(0, 3).map((skill) => (
@@ -173,3 +173,5 @@ export function CandidatesManagement() {
     </div>
   );
 }
+
+export default CandidatesManagement;

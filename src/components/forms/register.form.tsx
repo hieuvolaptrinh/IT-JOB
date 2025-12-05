@@ -35,7 +35,7 @@ export default function FormRegister() {
     },
   });
 
-  const onSubmit = (values: FormData) => {
+  const onSubmit = (values: RegisterFormData) => {
     console.log("Register data:", values);
   };
 

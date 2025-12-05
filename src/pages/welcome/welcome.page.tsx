@@ -88,7 +88,7 @@ const WelcomePage = () => {
 
           <div className="h-[60px] flex items-center justify-center">
             <span
-              className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto font-normal"
+              className="text-white md:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto font-normal"
               ref={el}
             ></span>
           </div>

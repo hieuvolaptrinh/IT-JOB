@@ -7,7 +7,7 @@ import { hrCandidates, hrPipelineStages } from "@/types/test.type";
 import { Candidate, PipelineStage } from "@/types/test.type";
 import PipelineColumn from "@/components/cards/pipeline.column.card";
 
-export function HRPipeline() {
+function HRPipeline() {
   const [candidates, setCandidates] = React.useState<Candidate[]>(
     hrCandidates as Candidate[]
   );
@@ -115,3 +115,5 @@ export function HRPipeline() {
     </div>
   );
 }
+
+export default HRPipeline;

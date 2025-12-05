@@ -4,9 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import GLOBE from "vanta/dist/vanta.globe.min";
 
+interface VantaEffect {
+  destroy: () => void;
+}
+
 export default function VantaGlobe() {
-  const vantaRef = useRef(null);
-  const [vantaEffect, setVantaEffect] = useState(null);
+  const vantaRef = useRef<HTMLDivElement>(null);
+  const [vantaEffect, setVantaEffect] = useState<VantaEffect | null>(null);
 
   useEffect(() => {
     if (!vantaEffect) {

@@ -1,0 +1,219 @@
+// API Response Types
+export interface ResponseData<T> {
+  page: number;
+  pageSize: number;
+  totalItems: number;
+  totalPages: number;
+  data: T[];
+}
+
+export interface ApiResponse<T> {
+  success: boolean;
+  message: string;
+  data: T;
+}
+
+// Auth Types
+export interface RegisterRequest {
+  fullName: string;
+  email: string;
+  password: string;
+  phone: string;
+  gender?: string;
+  dateOfBirth?: string;
+}
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface RefreshTokenRequest {
+  refreshToken: string;
+}
+
+export interface UserResponse {
+  id: number;
+  fullName: string;
+  email: string;
+  phone: string;
+  gender?: string;
+  dateOfBirth?: string;
+  avatar?: string;
+  coverImage?: string;
+  address?: string;
+  role: string;
+}
+
+export interface LoginResponse {
+  accessToken: string;
+  refreshToken: string;
+  user: UserResponse;
+}
+
+// Job Types
+export interface JobRequest {
+  companyId: number;
+  title: string;
+  description: string;
+  type: string;
+  quantity: number;
+  deadline: string;
+  status: string;
+}
+
+export interface JobResponse {
+  id: number;
+  title: string;
+  type: string;
+  status: string;
+  quantity: number;
+  deadline: string;
+  createdAt: string;
+}
+
+// Company Types
+export interface CompanyRequest {
+  name: string;
+  avatar?: string;
+  coverImage?: string;
+  nationality?: string;
+  website?: string;
+  description?: string;
+  foundedYear?: number;
+}
+
+export interface Company {
+  id: number;
+  name: string;
+  avatar?: string;
+  coverImage?: string;
+  nationality?: string;
+  website?: string;
+  description?: string;
+  foundedYear?: number;
+}
+
+// Application Types
+export interface Application {
+  id: number;
+  userId: number;
+  jobId: number;
+  status: string;
+  appliedAt: string;
+}
+
+// Blog Types
+export interface BlogCategoryResponse {
+  id: number;
+  name: string;
+  slug: string;
+}
+
+export interface BlogRequest {
+  userId: number;
+  categoryId: number;
+  title: string;
+  excerpt: string;
+  content: string;
+  readTime: string;
+  image?: string;
+}
+
+export interface BlogResponse {
+  id: number;
+  title: string;
+  excerpt: string;
+  content: string;
+  readTime: string;
+  image?: string;
+  author: string;
+  category: string;
+  date: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// Follow Types
+export interface FollowRequest {
+  userId: number;
+  companyId: number;
+}
+
+export interface Follow {
+  id: number;
+  userId: number;
+  companyId: number;
+  followedAt: string;
+}
+
+// Post Types
+export interface PostRequest {
+  content: string;
+  userId?: number;
+  companyId?: number;
+}
+
+export interface PostUser {
+  id: number;
+  fullName: string;
+  avatar?: string;
+}
+
+export interface PostCompany {
+  id: number;
+  name: string;
+  avatar?: string;
+  address?: string;
+}
+
+export interface PostInteraction {
+  id: number;
+  totalLikes: number;
+  totalComments: number;
+}
+
+export interface PostResponse {
+  id: number;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  user?: PostUser;
+  company?: PostCompany;
+  interaction: PostInteraction;
+}
+
+// Review Types
+export interface CreateReviewRequest {
+  rating: number;
+  comment: string;
+  companyId: number;
+}
+
+export interface UpdateReviewRequest {
+  rating: number;
+  comment: string;
+}
+
+export interface ReviewResponse {
+  id: number;
+  userId: number;
+  userName: string;
+  userAvatar?: string;
+  companyId: number;
+  companyName: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// Skill Types
+export interface SkillRequest {
+  name: string;
+}
+
+export interface Skill {
+  id: number;
+  name: string;
+}

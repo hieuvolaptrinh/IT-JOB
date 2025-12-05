@@ -2,8 +2,9 @@
 
 import { Heart, MessageCircle, Share2 } from "lucide-react";
 import Image from "next/image";
+import { PostCardProps } from "@/types/post.type";
 
-export default function PostCard({ post, toggleLike, likeState }) {
+export default function PostCard({ post, toggleLike, likeState }: PostCardProps) {
   return (
     <div
       key={post.id}

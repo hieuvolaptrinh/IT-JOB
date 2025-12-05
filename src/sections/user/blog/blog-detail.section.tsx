@@ -10,6 +10,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import rehypeRaw from "rehype-raw";
+import type { Components } from "react-markdown";
 
 // Mock data - thay thế bằng API call thực tế
 const blogPostsData: Record<string, any> = {
@@ -592,52 +593,47 @@ function BlogDetailSection({ id }: BlogDetailSectionProps) {
           remarkPlugins={[remarkGfm]}
           rehypePlugins={[rehypeHighlight, rehypeRaw]}
           components={{
-            h2: ({ node, ...props }) => (
+            h2: ({ ...props }) => (
               <h2 className="text-2xl font-bold mt-8 mb-4 text-foreground" {...props} />
             ),
-            h3: ({ node, ...props }) => (
+            h3: ({ ...props }) => (
               <h3 className="text-xl font-bold mt-6 mb-3 text-foreground" {...props} />
             ),
-            p: ({ node, ...props }) => (
+            p: ({ ...props }) => (
               <p className="text-base leading-7 mb-4 text-foreground/90" {...props} />
             ),
-            ul: ({ node, ...props }) => (
+            ul: ({ ...props }) => (
               <ul className="list-disc list-inside my-4 space-y-2" {...props} />
             ),
-            ol: ({ node, ...props }) => (
+            ol: ({ ...props }) => (
               <ol className="list-decimal list-inside my-4 space-y-2" {...props} />
             ),
-            li: ({ node, ...props }) => (
+            li: ({ ...props }) => (
               <li className="text-base leading-7 text-foreground/90" {...props} />
             ),
-            code: ({ node, inline, className, children, ...props }: any) => {
-              const match = /language-(\w+)/.exec(className || "");
-              return !inline ? (
-                <code className={className} {...props}>
-                  {children}
-                </code>
-              ) : (
+            code: ({ className, children, ...props }) => {
+              return (
                 <code
-                  className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono text-primary"
+                  className={className || "bg-muted px-1.5 py-0.5 rounded text-sm font-mono text-primary"}
                   {...props}
                 >
                   {children}
                 </code>
               );
             },
-            pre: ({ node, ...props }) => (
+            pre: ({ ...props }) => (
               <pre className="bg-muted border border-border rounded-lg p-4 overflow-x-auto my-4" {...props} />
             ),
-            blockquote: ({ node, ...props }) => (
+            blockquote: ({ ...props }) => (
               <blockquote className="border-l-4 border-primary pl-4 italic text-muted-foreground my-4" {...props} />
             ),
-            strong: ({ node, ...props }) => (
+            strong: ({ ...props }) => (
               <strong className="font-semibold text-foreground" {...props} />
             ),
-            a: ({ node, ...props }) => (
+            a: ({ ...props }) => (
               <a className="text-primary hover:underline font-medium" {...props} />
             ),
-          }}
+          } as Components}
         >
           {post.content}
         </ReactMarkdown>

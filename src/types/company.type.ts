@@ -75,6 +75,19 @@ export interface Company {
   // Stats
   rating?: number;
   reviews?: number;
+  reviewList?: Review[];
+}
+
+export interface Review {
+  id: number;
+  userId: number;
+  userName: string; // Joined from User table
+  userAvatar?: string; // Joined from User table
+  companyId: number;
+  rating: number;
+  comment: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface CompanyFilters {

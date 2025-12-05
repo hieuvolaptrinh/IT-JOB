@@ -17,7 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { Company, CompanyFilters } from "@/types/company.type";
-import { companiesMockData } from "@/types/company.mock";
+import { companiesMockData } from "@/mock/company.mock";
 
 const CompaniesPage = () => {
   const [filters, setFilters] = useState<CompanyFilters>({

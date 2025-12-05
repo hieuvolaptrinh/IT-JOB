@@ -1,5 +1,5 @@
 import CompanyDetailPage from "@/pages/company/company-detail.page";
-import { companiesMockData } from "@/types/company.mock";
+import { companiesMockData } from "@/mock/company.mock";
 import { notFound } from "next/navigation";
 
 interface PageProps {

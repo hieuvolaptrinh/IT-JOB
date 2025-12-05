@@ -62,6 +62,80 @@ Với hơn 30,000 nhân viên tại 30 quốc gia, chúng tôi phục vụ hơn 
     isFollowing: false,
     rating: 4.5,
     reviews: 1250,
+    reviewList: [
+      {
+        id: 1,
+        userId: 101,
+        userName: "Nguyễn Văn A",
+        userAvatar: "https://github.com/shadcn.png",
+        companyId: 1,
+        rating: 5,
+        comment:
+          "Môi trường làm việc chuyên nghiệp, cơ hội thăng tiến rõ ràng.",
+        createdAt: "2024-01-15T00:00:00",
+        updatedAt: "2024-01-15T00:00:00",
+      },
+      {
+        id: 2,
+        userId: 102,
+        userName: "Trần Thị B",
+        userAvatar: "https://github.com/shadcn.png",
+        companyId: 1,
+        rating: 4,
+        comment:
+          "Chế độ đãi ngộ tốt, văn phòng đẹp. Tuy nhiên đôi khi phải OT.",
+        createdAt: "2024-02-20T00:00:00",
+        updatedAt: "2024-02-20T00:00:00",
+      },
+      {
+        id: 5,
+        userId: 101,
+        userName: "Nguyễn Văn A",
+        userAvatar: "https://github.com/shadcn.png",
+        companyId: 1,
+        rating: 5,
+        comment:
+          "Môi trường làm việc chuyên nghiệp, cơ hội thăng tiến rõ ràng.",
+        createdAt: "2024-01-15T00:00:00",
+        updatedAt: "2024-01-15T00:00:00",
+      },
+      {
+        id: 6,
+        userId: 102,
+        userName: "Trần Thị B",
+        userAvatar: "https://github.com/shadcn.png",
+        companyId: 1,
+        rating: 4,
+        comment:
+          "Chế độ đãi ngộ tốt, văn phòng đẹp. Tuy nhiên đôi khi phải OT.",
+        createdAt: "2024-02-20T00:00:00",
+        updatedAt: "2024-02-20T00:00:00",
+      },
+      {
+        id: 3,
+        userId: 101,
+        userName: "Nguyễn Văn A",
+        userAvatar: "https://github.com/shadcn.png",
+        companyId: 1,
+        rating: 5,
+        comment:
+          "Môi trường làm việc chuyên nghiệp, cơ hội thăng tiến rõ ràng.",
+        createdAt: "2024-01-15T00:00:00",
+        updatedAt: "2024-01-15T00:00:00",
+      },
+      {
+        id: 4,
+        userId: 102,
+        userName: "Trần Thị B",
+        userAvatar: "https://github.com/shadcn.png",
+        companyId: 1,
+        rating: 4,
+        comment:
+          "Chế độ đãi ngộ tốt, văn phòng đẹp. Tuy nhiên đôi khi phải OT.",
+        createdAt: "2024-02-20T00:00:00",
+        updatedAt: "2024-02-20T00:00:00",
+      },
+    ],
     jobs: [
       {
         id: "j1",

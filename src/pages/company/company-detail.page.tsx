@@ -30,8 +30,9 @@ import {
   Share2,
   Star,
   ChevronRight,
+  MessageSquare,
 } from "lucide-react";
-import { Company, CompanyJob } from "@/types/company.type";
+import { Company, CompanyJob, Review } from "@/types/company.type";
 
 interface CompanyDetailPageProps {
   company: Company;
@@ -40,9 +41,14 @@ interface CompanyDetailPageProps {
 const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
   const [isFollowing, setIsFollowing] = useState(company.isFollowing || false);
   const [selectedJobLevel, setSelectedJobLevel] = useState<string>("all");
+  const [visibleReviews, setVisibleReviews] = useState(3);
 
   const handleFollow = () => {
     setIsFollowing(!isFollowing);
+  };
+
+  const handleLoadMoreReviews = () => {
+    setVisibleReviews((prev) => prev + 3);
   };
 
   const filteredJobs =
@@ -401,6 +407,80 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                     <span className="font-semibold">{company.rating}</span>
                   </div>
                 </div>
+              </CardContent>
+            </Card>
+
+            {/* Reviews */}
+            <Card id="reviews">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <MessageSquare className="h-5 w-5" />
+                  Đánh giá ({company.reviews || 0})
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                {company.reviewList && company.reviewList.length > 0 ? (
+                  <div className="space-y-6">
+                    {company.reviewList
+                      .slice(0, visibleReviews)
+                      .map((review) => (
+                        <div key={review.id} className="flex gap-3">
+                          <div className="relative w-8 h-8 flex-shrink-0 rounded-full overflow-hidden bg-muted">
+                            <Image
+                              src={
+                                review.userAvatar ||
+                                "https://github.com/shadcn.png"
+                              }
+                              alt={review.userName}
+                              fill
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="flex-1">
+                            <div className="flex items-center justify-between mb-1">
+                              <h4 className="font-semibold text-sm">
+                                {review.userName}
+                              </h4>
+                              <span className="text-xs text-muted-foreground">
+                                {new Date(review.createdAt).toLocaleDateString(
+                                  "vi-VN"
+                                )}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-0.5 mb-1">
+                              {Array.from({ length: 5 }).map((_, i) => (
+                                <Star
+                                  key={i}
+                                  className={`h-3 w-3 ${
+                                    i < review.rating
+                                      ? "fill-yellow-400 text-yellow-400"
+                                      : "text-muted-foreground/30"
+                                  }`}
+                                />
+                              ))}
+                            </div>
+                            <p className="text-sm text-muted-foreground line-clamp-3">
+                              {review.comment}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+
+                    {company.reviewList.length > visibleReviews && (
+                      <Button
+                        variant="outline"
+                        className="w-full text-sm"
+                        onClick={handleLoadMoreReviews}
+                      >
+                        Xem thêm đánh giá
+                      </Button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="text-center py-8 text-muted-foreground text-sm">
+                    Chưa có đánh giá nào
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>

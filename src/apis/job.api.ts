@@ -1,0 +1,49 @@
+import { apiGet, apiPost, apiPut, apiDelete, apiGetPaginated, apiGetById } from './api';
+import type { ApiResponse, JobResponse } from '@/types/api.type';
+
+const ENDPOINT = '/api/Job';
+
+export const jobApi = {
+  // Lấy danh sách công việc
+  getAll: (pageNumber: number = 1, pageSize: number = 10, token?: string) => {
+    return apiGetPaginated<JobResponse>(ENDPOINT, pageNumber, pageSize, { token });
+  },
+
+  // Lấy chi tiết công việc
+  getById: (id: number, token?: string) => {
+    return apiGetById<JobResponse>(ENDPOINT, id, { token });
+  },
+
+  // Lấy công việc theo công ty
+  getByCompany: (companyId: number, pageNumber: number = 1, pageSize: number = 10, token?: string) => {
+    return apiGetPaginated<JobResponse>(`${ENDPOINT}/company/${companyId}`, pageNumber, pageSize, { token });
+  },
+
+  // Tạo công việc mới
+  create: (data: Partial<JobResponse>, token: string) => {
+    return apiPost<ApiResponse<JobResponse>>(ENDPOINT, data, { token });
+  },
+
+  // Cập nhật công việc
+  update: (id: number, data: Partial<JobResponse>, token: string) => {
+    return apiPut<ApiResponse<JobResponse>>(`${ENDPOINT}/${id}`, data, { token });
+  },
+
+  // Xóa công việc
+  delete: (id: number, token: string) => {
+    return apiDelete<ApiResponse<void>>(`${ENDPOINT}/${id}`, { token });
+  },
+
+  // Tìm kiếm công việc
+  search: (keyword: string, pageNumber: number = 1, pageSize: number = 10, token?: string) => {
+    return apiGetPaginated<JobResponse>(ENDPOINT, pageNumber, pageSize, {
+      params: { keyword },
+      token,
+    });
+  },
+
+  // Lấy công việc hôm nay
+  getToday: (token?: string) => {
+    return apiGet<JobResponse[]>(`${ENDPOINT}/today`, { token });
+  },
+};

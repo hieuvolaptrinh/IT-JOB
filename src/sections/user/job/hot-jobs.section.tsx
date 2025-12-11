@@ -4,7 +4,7 @@ const HotJob = ({ props }: any) => {
       <div className="border rounded-xl shadow-md p-4 flex flex-col items-center bg-card">
         <img src={props.logo} alt={props.company} className="mb-3 h-14" />
         <h3 className="font-semibold text-center">{props.position}</h3>
-        <p className="text-sm text-gray-500 dark:text-gray-400">
+        <p className="text-xs text-gray-500 dark:text-gray-400">
           {props.company}
         </p>
         <div className="flex gap-2 mt-2 flex-wrap">

@@ -1,82 +1,120 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import CompanyJobInfo from "@/sections/user/job/company-job-info.section";
 import JobDescription from "@/sections/user/job/job-description.section";
 import JobRequirements from "@/sections/user/job/job-requirements.section";
 import JobBenefits from "@/sections/user/job/job-benefits.section";
 import CompanyInfo from "@/sections/user/job/company-info.section";
-
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "@/components/ui/shadcn/tabs";
+import { jobApi } from "@/apis";
+import type { JobResponse } from "@/types/api.type";
 
 type Props = {
   jobId: string;
 };
 
-// Mock API
-const getJobData = async (jobId: string) => {
-  return {
-    id: jobId,
-    title: "Flutter Mobile Apps Developer (Android, iOS, Dart)",
-    company: "CÔNG TY TNHH L.C.S",
-    location: "Đà Nẵng",
-    salary: "15 - 25 triệu VND",
-    type: "Full-time",
-    level: "Middle",
-    postedDate: "2 ngày trước",
-    applications: 24,
-    description: {
-      overview:
-        "Chúng tôi đang tìm kiếm một Flutter Mobile Apps Developer tài năng...",
-      responsibilities: [
-        "Phát triển & duy trì ứng dụng Flutter",
-        "Thiết kế UI/UX",
-      ],
-      teamWork: ["Làm việc với PM", "Tham gia sprint"],
-      impact: ["Ứng dụng hàng triệu người dùng"],
-    },
-    requirements: {
-      technical: ["Flutter/Dart", "Android Studio", "REST API"],
-      experience: ["2 năm kinh nghiệm trở lên"],
-      education: ["Cử nhân CNTT"],
-      soft: ["Giải quyết vấn đề", "Làm việc nhóm"],
-    },
-    benefits: {
-      salary: ["15–25 triệu", "Thưởng quý"],
-      welfare: ["BHYT", "Du lịch"],
-      growth: ["Đào tạo", "Hội thảo công nghệ"],
-      environment: ["Văn phòng hiện đại"],
-    },
-    companyInfo: {
-      name: "CÔNG TY TNHH L.C.S",
-      logo: "/logo-company.jpg",
-      size: "50-100",
-      founded: "2015",
-      industry: "Công nghệ",
-      website: "https://lcs.com.vn",
-      location: "Đà Nẵng",
-      email: "hr@lcs.com.vn",
-      phone: "+84 236 123 4567",
-      description: "Chúng tôi là công ty phát triển mobile/web hàng đầu.",
-    },
-  };
-};
+export default function JobDetailPage({ jobId }: Props) {
+  const [jobData, setJobData] = useState<JobResponse | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-export default async function JobDetailPage({ jobId }: Props) {
-  const jobData = await getJobData(jobId);
+  useEffect(() => {
+    async function fetchJobDetail() {
+      try {
+        setLoading(true);
+        const response = await jobApi.getById(Number(jobId));
+        console.log("📦 Full Response:", response);
+        
+        // Response chính là JobResponse object sau khi transform
+        // Không có .data vì apiGetById đã unwrap rồi
+        setJobData(response as any);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Không thể tải chi tiết công việc");
+        console.error("❌ Error:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchJobDetail();
+  }, [jobId]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-muted-foreground">Đang tải...</div>
+      </div>
+    );
+  }
+
+  if (error || !jobData) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-destructive">
+          {error || "Không tìm thấy công việc"}
+        </div>
+      </div>
+    );
+  }
 
   const jobHeaderData = {
     title: jobData.title,
-    company: jobData.company,
-    logo: jobData.companyInfo.logo,
-    location: jobData.location,
-    salary: jobData.salary,
+    company: jobData.company?.name || "",
+    logo: jobData.company?.avatar || "/logo-company.jpg",
+    location: jobData.company?.city || jobData.company?.address || "",
+    salary: "Thỏa thuận", // API không có field này
     type: jobData.type,
-    level: jobData.level,
-    postedDate: jobData.postedDate,
-    applications: jobData.applications,
+    level: "Middle", // API không có field này
+    postedDate: new Date(jobData.createdAt).toLocaleDateString("vi-VN"),
+    applications: 0, // API không có field này
+  };
+
+  const descriptionData = {
+    overview: jobData.description || "Chưa có mô tả chi tiết",
+    responsibilities: [
+      "Phát triển và duy trì ứng dụng",
+      "Làm việc với team để đảm bảo chất lượng",
+      "Tham gia vào các cuộc họp dự án",
+    ],
+    teamWork: [
+      "Làm việc với Product Manager",
+      "Phối hợp với Designer",
+      "Tham gia sprint planning",
+    ],
+    impact: ["Sản phẩm phục vụ hàng nghìn người dùng"],
+  };
+
+  const requirementsData = {
+    technical: jobData.skills?.map((s: any) => s.name) || [],
+    experience: [`${jobData.quantity} vị trí tuyển dụng`],
+    education: ["Cử nhân Công nghệ thông tin hoặc tương đương"],
+    soft: ["Kỹ năng giải quyết vấn đề", "Làm việc nhóm tốt", "Giao tiếp hiệu quả"],
+  };
+
+  const benefitsData = {
+    salary: ["Mức lương cạnh tranh", "Thưởng theo hiệu suất"],
+    welfare: ["Bảo hiểm y tế", "Bảo hiểm xã hội", "Du lịch hàng năm"],
+    growth: ["Đào tạo nâng cao kỹ năng", "Tham gia hội thảo công nghệ"],
+    environment: ["Văn phòng hiện đại", "Trang thiết bị đầy đủ"],
+  };
+
+  const companyInfoData = {
+    name: jobData.company?.name || "",
+    logo: jobData.company?.avatar || "/logo-company.jpg",
+    size: "50-100",
+    founded: String(jobData.company?.foundedYear || "2015"),
+    industry: "Công nghệ",
+    website: jobData.company?.website || "",
+    location: jobData.company?.city || "",
+    email: "hr@company.com",
+    phone: jobData.company?.phone || "",
+    description: jobData.company?.description || "Chưa có mô tả công ty",
   };
 
   return (
@@ -97,22 +135,22 @@ export default async function JobDetailPage({ jobId }: Props) {
               </TabsList>
 
               <TabsContent value="description">
-                <JobDescription description={jobData.description} />
+                <JobDescription description={descriptionData} />
               </TabsContent>
 
               <TabsContent value="requirements">
-                <JobRequirements requirements={jobData.requirements} />
+                <JobRequirements requirements={requirementsData} />
               </TabsContent>
 
               <TabsContent value="benefits">
-                <JobBenefits benefits={jobData.benefits} />
+                <JobBenefits benefits={benefitsData} />
               </TabsContent>
             </Tabs>
           </div>
 
           {/* Right Content */}
           <div className="lg:col-span-1">
-            <CompanyInfo company={jobData.companyInfo} />
+            <CompanyInfo company={companyInfoData} />
           </div>
         </div>
       </div>

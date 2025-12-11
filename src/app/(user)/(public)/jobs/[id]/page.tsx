@@ -1,11 +1,12 @@
 import JobDetailPage from "@/pages/user/job-detail.page";
 
 type Props = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
-export default function Page({ params }: Props) {
-  return <JobDetailPage jobId={params.id} />;
+export default async function Page({ params }: Props) {
+  const { id } = await params;
+  return <JobDetailPage jobId={id} />;
 }

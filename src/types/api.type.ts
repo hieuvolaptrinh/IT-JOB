@@ -65,11 +65,24 @@ export interface JobRequest {
 export interface JobResponse {
   id: number;
   title: string;
+  description?: string;
   type: string;
   status: string;
   quantity: number;
   deadline: string;
   createdAt: string;
+  company?: {
+    id: number;
+    name: string;
+    avatar?: string;
+    website?: string;
+    address?: string;
+    city?: string;
+  };
+  skills?: Array<{
+    id: number;
+    name: string;
+  }>;
 }
 
 // Company Types

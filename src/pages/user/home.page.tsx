@@ -4,13 +4,11 @@ import FeaturedCompanies from "@/sections/user/home/feature-company.section";
 import FeatureHr from "@/sections/user/home/feature-hr.section";
 import JobToday from "@/sections/user/home/job-today.section";
 import NewestJob from "@/sections/user/home/newest-job.section";
-import PopularCompanies from "@/sections/user/home/popular-company.section";
 import QuickSearchSection from "@/sections/user/home/quick-search.section";
 import SearchBar from "@/components/ui/customs/search-bar";
 import VantaGlobe from "@/components/ui/customs/tech-background";
 import TextRotator from "@/components/ui/customs/text-rotater";
-import { jobToday, popularCompany } from "@/types/test.type";
-import React from "react";
+import { jobToday } from "@/types/test.type";
 
 function HomePage() {
   return (
@@ -40,9 +38,6 @@ function HomePage() {
           </div>
           <div className="mt-20">
             <JobToday jobs={jobToday} slidesPerView={3} />
-          </div>
-          <div className="mt-20">
-            <PopularCompanies popularCompany={popularCompany} />
           </div>
           <div className="mt-20">
             <NewestJob />

@@ -1,0 +1,213 @@
+import type { ApiResponse, ResponseData } from '@/types/api.type';
+
+const BE_ENDPOINT = process.env.NEXT_PUBLIC_BE_ENDPOINT || 'https://localhost:7030';
+
+interface ApiConfig extends RequestInit {
+  params?: Record<string, string | number | boolean>;
+  token?: string;
+}
+
+// Build URL với query params
+function buildURL(endpoint: string, params?: Record<string, string | number | boolean>): string {
+  const url = new URL(endpoint, BE_ENDPOINT);
+  
+  if (params) {
+    Object.entries(params).forEach(([key, value]) => {
+      url.searchParams.append(key, String(value));
+    });
+  }
+  
+  return url.toString();
+}
+
+// Handle response
+async function handleResponse<T>(response: Response): Promise<T> {
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({
+      message: response.statusText,
+    }));
+    throw new Error(error.message || `HTTP Error: ${response.status}`);
+  }
+
+  const data = await response.json();
+  
+  // Xử lý .NET JSON format với $values
+  return transformDotNetResponse(data);
+}
+
+// Transform .NET JSON response (xử lý $values từ ReferenceHandler)
+function transformDotNetResponse(obj: any): any {
+  if (obj === null || obj === undefined) {
+    return obj;
+  }
+
+  // Nếu có $values, lấy array từ đó
+  if (obj.$values && Array.isArray(obj.$values)) {
+    return obj.$values.map((item: any) => transformDotNetResponse(item));
+  }
+
+  // Nếu là array, transform từng phần tử
+  if (Array.isArray(obj)) {
+    return obj.map((item: any) => transformDotNetResponse(item));
+  }
+
+  // Nếu là object, transform từng property
+  if (typeof obj === 'object') {
+    const transformed: any = {};
+    for (const key in obj) {
+      // Skip các property $id, $ref của .NET
+      if (key.startsWith('$') && key !== '$values') {
+        continue;
+      }
+      transformed[key] = transformDotNetResponse(obj[key]);
+    }
+    return transformed;
+  }
+
+  return obj;
+}
+
+// GET request
+export async function apiGet<T>(endpoint: string, config?: ApiConfig): Promise<T> {
+  const url = buildURL(endpoint, config?.params);
+  
+  const headers: HeadersInit = {
+    'Content-Type': 'application/json',
+    ...config?.headers,
+  };
+
+  if (config?.token) {
+    headers['Authorization'] = `Bearer ${config.token}`;
+  }
+
+
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers,
+      ...config,
+    });
+
+    const result = await handleResponse<T>(response);
+    return result;
+  } catch (error) {
+    throw new Error(`Failed to fetch: ${error instanceof Error ? error.message : 'Network error'}`);
+  }
+}
+
+// POST request
+export async function apiPost<T>(endpoint: string, data?: unknown, config?: ApiConfig): Promise<T> {
+  const url = buildURL(endpoint, config?.params);
+  
+  const headers: HeadersInit = {
+    'Content-Type': 'application/json',
+    ...config?.headers,
+  };
+
+  if (config?.token) {
+    headers['Authorization'] = `Bearer ${config.token}`;
+  }
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers,
+    body: data ? JSON.stringify(data) : undefined,
+    ...config,
+  });
+
+  return handleResponse<T>(response);
+}
+
+// PUT request
+export async function apiPut<T>(endpoint: string, data?: unknown, config?: ApiConfig): Promise<T> {
+  const url = buildURL(endpoint, config?.params);
+  
+  const headers: HeadersInit = {
+    'Content-Type': 'application/json',
+    ...config?.headers,
+  };
+
+  if (config?.token) {
+    headers['Authorization'] = `Bearer ${config.token}`;
+  }
+
+  const response = await fetch(url, {
+    method: 'PUT',
+    headers,
+    body: data ? JSON.stringify(data) : undefined,
+    ...config,
+  });
+
+  return handleResponse<T>(response);
+}
+
+// DELETE request
+export async function apiDelete<T>(endpoint: string, config?: ApiConfig): Promise<T> {
+  const url = buildURL(endpoint, config?.params);
+  
+  const headers: HeadersInit = {
+    'Content-Type': 'application/json',
+    ...config?.headers,
+  };
+
+  if (config?.token) {
+    headers['Authorization'] = `Bearer ${config.token}`;
+  }
+
+  const response = await fetch(url, {
+    method: 'DELETE',
+    headers,
+    ...config,
+  });
+
+  return handleResponse<T>(response);
+}
+
+// PATCH request
+export async function apiPatch<T>(endpoint: string, data?: unknown, config?: ApiConfig): Promise<T> {
+  const url = buildURL(endpoint, config?.params);
+  
+  const headers: HeadersInit = {
+    'Content-Type': 'application/json',
+    ...config?.headers,
+  };
+
+  if (config?.token) {
+    headers['Authorization'] = `Bearer ${config.token}`;
+  }
+
+  const response = await fetch(url, {
+    method: 'PATCH',
+    headers,
+    body: data ? JSON.stringify(data) : undefined,
+    ...config,
+  });
+
+  return handleResponse<T>(response);
+}
+
+// Helper: GET với phân trang
+export async function apiGetPaginated<T>(
+  endpoint: string,
+  pageNumber: number = 1,
+  pageSize: number = 10,
+  config?: ApiConfig
+): Promise<ResponseData<T>> {
+  return apiGet<ResponseData<T>>(endpoint, {
+    ...config,
+    params: {
+      PageNumber: pageNumber,
+      PageSize: pageSize,
+      ...config?.params,
+    },
+  });
+}
+
+// Helper: GET by ID
+export async function apiGetById<T>(
+  endpoint: string,
+  id: number,
+  config?: ApiConfig
+): Promise<ApiResponse<T>> {
+  return apiGet<ApiResponse<T>>(`${endpoint}/${id}`, config);
+}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -7,59 +9,71 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import { Bookmark, MoveLeft, MoveRight } from "lucide-react";
 import SectionTitle from "@/components/ui/customs/section-title";
-
-const companies = [
-  {
-    name: "MARKETING METAS GROUP COMPANY LIMITED",
-    logo: "https://salt-2.topdev.vn/GXVal927h_0sjUfxS7Gk4ML-4cUPBXIy_5iCc6W8T7M/rs:fit/w:160/h:112/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDIyLzA3LzI1L1RvcERldi1TY3JlZW5zaG90MjAyMi0wNy0yNTE0MTY0NS0xNjU4NzMzNDM3LnBuZw",
-    cover:
-      "https://salt-2.topdev.vn/IUww93csP7WuEVcS77tODWOoLF7RlosbwReb8sWNkiE/rs:fill/w:832/h:250/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDI1LzA4LzExL1RvcERldi0xNWQ4NWNkNmMzYzllZjZhNDk5YmM3NzZiNDU4MjRiOS0xNzU0OTAzNjE1LnBuZw",
-    desc: "CÔNG TY TNHH MARKETING METAS GROUP tiền thân là Công ty TNHH METAF GROUP...",
-    jobs: 6,
-  },
-  {
-    name: "HI MINH CITY BRANCH",
-    logo: "https://salt-2.topdev.vn/j0HuU2TTgpmqiCsy2CE_8riYX33HLrYumXJRa5uT-gc/rs:fit/w:160/h:112/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDIzLzEwLzA2L1RvcERldi1NQi1Mb2dvLW1haW4tMDEtMTY5NjU2MTU2MS5wbmc",
-    cover:
-      "https://salt-2.topdev.vn/8uVMYW29OiKY-E9CsPeO0W_Gm5w2DmGQ12H_Hj76TrY/rs:fill/w:832/h:250/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDI0LzAyLzAyL1RvcERldi1GOU9SanBxZDM2aDVFOEtaLTE3MDY4NzgzNTUucG5n",
-    desc: "Fully owned subsidiary of Cathay, one of Taiwan's largest financial holding...",
-    jobs: 1,
-  },
-  {
-    name: "Sacombank",
-    logo: "https://salt-2.topdev.vn/LQ3L-ToXE0GVFDPmrDVO6nQnYNa6CV7wqnUoVPkubaA/rs:fit/w:160/h:112/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDI1LzA3LzI4L1RvcERldi1lYTZkOTU5MWEwNDA1ZTcxZmM1NzVjNjkwODVhNTVlYy0xNzUzNjc0NTYyLnBuZw",
-    cover:
-      "https://salt-2.topdev.vn/DsSgxdluGSaklJzew5K0euNrY2i6gXGzJS3o012BU44/rs:fill/w:832/h:250/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDI1LzA4LzIxL1RvcERldi1hODNkZTQyMmU2MTkyY2E1NmY1YmEyZDczNWQ4ZGVkYS0xNzU1NzUxNDI1LmpwZw",
-    desc: "Ngân hàng đồng hành cùng bạn...",
-    jobs: 12,
-  },
-  {
-    name: "MARKETING METAS GROUP COMPANY LIMITED",
-    logo: "https://salt-2.topdev.vn/GXVal927h_0sjUfxS7Gk4ML-4cUPBXIy_5iCc6W8T7M/rs:fit/w:160/h:112/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDIyLzA3LzI1L1RvcERldi1TY3JlZW5zaG90MjAyMi0wNy0yNTE0MTY0NS0xNjU4NzMzNDM3LnBuZw",
-    cover:
-      "https://salt-2.topdev.vn/IUww93csP7WuEVcS77tODWOoLF7RlosbwReb8sWNkiE/rs:fill/w:832/h:250/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDI1LzA4LzExL1RvcERldi0xNWQ4NWNkNmMzYzllZjZhNDk5YmM3NzZiNDU4MjRiOS0xNzU0OTAzNjE1LnBuZw",
-    desc: "CÔNG TY TNHH MARKETING METAS GROUP tiền thân là Công ty TNHH METAF GROUP...",
-    jobs: 6,
-  },
-  {
-    name: "HI MINH CITY BRANCH",
-    logo: "https://salt-2.topdev.vn/j0HuU2TTgpmqiCsy2CE_8riYX33HLrYumXJRa5uT-gc/rs:fit/w:160/h:112/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDIzLzEwLzA2L1RvcERldi1NQi1Mb2dvLW1haW4tMDEtMTY5NjU2MTU2MS5wbmc",
-    cover:
-      "https://salt-2.topdev.vn/8uVMYW29OiKY-E9CsPeO0W_Gm5w2DmGQ12H_Hj76TrY/rs:fill/w:832/h:250/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDI0LzAyLzAyL1RvcERldi1GOU9SanBxZDM2aDVFOEtaLTE3MDY4NzgzNTUucG5n",
-    desc: "Fully owned subsidiary of Cathay, one of Taiwan's largest financial holding...",
-    jobs: 1,
-  },
-  {
-    name: "Sacombank",
-    logo: "https://salt-2.topdev.vn/LQ3L-ToXE0GVFDPmrDVO6nQnYNa6CV7wqnUoVPkubaA/rs:fit/w:160/h:112/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDI1LzA3LzI4L1RvcERldi1lYTZkOTU5MWEwNDA1ZTcxZmM1NzVjNjkwODVhNTVlYy0xNzUzNjc0NTYyLnBuZw",
-    cover:
-      "https://salt-2.topdev.vn/DsSgxdluGSaklJzew5K0euNrY2i6gXGzJS3o012BU44/rs:fill/w:832/h:250/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDI1LzA4LzIxL1RvcERldi1hODNkZTQyMmU2MTkyY2E1NmY1YmEyZDczNWQ4ZGVkYS0xNzU1NzUxNDI1LmpwZw",
-    desc: "Ngân hàng đồng hành cùng bạn...",
-    jobs: 12,
-  },
-];
+import { companyApi } from "@/apis";
+import type { Company } from "@/types/api.type";
 
 function FeaturedCompanies() {
+  const [companies, setCompanies] = useState<Company[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function fetchCompanies() {
+      try {
+        setLoading(true);
+        const response = await companyApi.getAll(1, 10);
+        console.log("📦 API Response:", response);
+        console.log("📊 Companies data:", response.data);
+        
+        // Xử lý data có thể là array hoặc object với $values
+        const companiesData = Array.isArray(response.data) 
+          ? response.data 
+          : response.data;
+          
+        setCompanies(companiesData);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Không thể tải dữ liệu công ty");
+        console.error("Error fetching companies:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchCompanies();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="w-full max-w-6xl mx-auto py-10 md:block hidden">
+        <SectionTitle title="Công Ty Nổi Bật" />
+        <div className="flex items-center justify-center h-64">
+          <div className="text-muted-foreground">Đang tải...</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="w-full max-w-6xl mx-auto py-10 md:block hidden">
+        <SectionTitle title="Công Ty Nổi Bật" />
+        <div className="flex items-center justify-center h-64">
+          <div className="text-destructive">Lỗi: {error}</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (companies.length === 0) {
+    return (
+      <div className="w-full max-w-6xl mx-auto py-10 md:block hidden">
+        <SectionTitle title="Công Ty Nổi Bật" />
+        <div className="flex items-center justify-center h-64">
+          <div className="text-muted-foreground">Không có công ty nào</div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="w-full max-w-6xl mx-auto py-10 relative md:block hidden">
       <SectionTitle title="Công Ty Nổi Bật" />
@@ -89,39 +103,71 @@ function FeaturedCompanies() {
           slideShadows: false,
         }}
       >
-        {companies.map((c, i) => (
-          <SwiperSlide key={i} className="!w-[800px] !h-[350px]">
-            <div className="shadow-lg bg-card transition-all duration-300 hover:scale-105 w-full mb-12 relative ">
-              {/* Cover */}
-              <img
-                src={c.cover}
-                alt={c.name}
-                className="h-full w-full object-contain cursor-target"
-              />
+        {companies.map((company) => (
+          <SwiperSlide key={company.id} className="!w-[800px] !h-[450px]">
+            <div className="shadow-lg bg-card transition-all duration-300 hover:scale-105 w-full mb-12 relative">
+              {/* Cover Image */}
+              <div className="relative w-full h-[350px] overflow-hidden rounded-t-lg">
+                <Image
+                  src={company.coverImage || "/cover.png"}
+                  alt={company.name}
+                  fill
+                  className="object-cover cursor-target"
+                  priority={false}
+                  sizes="800px"
+                  unoptimized={company.coverImage?.includes("picsum.photos")}
+                />
+              </div>
 
-              {/* Info card */}
-              <div className="p-4 absolute rounded-2xl -bottom-15 left-1/2 transform -translate-x-1/2 bg-card w-[720px] shadow cursor-target">
+              {/* Info card - positioned below the image */}
+              <div className="p-4 absolute rounded-2xl -bottom-16 left-1/2 transform -translate-x-1/2 bg-card w-[720px] shadow-xl cursor-target z-10 border">
                 <div className="flex items-center gap-3 mb-3">
-                  <img
-                    src={c.logo}
-                    alt={c.name}
-                    className="w-12 h-12 rounded-full border object-contain"
-                  />
+                  {/* Company Avatar */}
+                  <div className="relative w-12 h-12 rounded-full border overflow-hidden flex-shrink-0 bg-white">
+                    <Image
+                      src={company.avatar || "/logo-company.jpg"}
+                      alt={`${company.name} logo`}
+                      fill
+                      className="object-contain p-1"
+                      priority={false}
+                      sizes="48px"
+                    />
+                  </div>
+
                   <h3 className="font-bold text-base line-clamp-2 flex-1">
-                    {c.name}
+                    {company.name}
                   </h3>
-                  <button className="text-muted-foreground hover:text-primary">
+
+                  <button
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                    aria-label="Bookmark company"
+                  >
                     <Bookmark size={18} />
                   </button>
                 </div>
 
-                <p className="text-sm text-muted-foreground line-clamp-2">{c.desc}</p>
-                <a
-                  href="#"
-                  className="mt-3 inline-block text-primary font-semibold hover:underline"
-                >
-                  {c.jobs} vị trí tuyển dụng →
-                </a>
+                <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
+                  {company.description || "Chưa có mô tả"}
+                </p>
+
+                <div className="flex items-center gap-4 text-sm flex-wrap">
+                  {company.website && (
+                    <a
+                      href={company.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary font-semibold hover:underline"
+                    >
+                      Website →
+                    </a>
+                  )}
+                  {company.nationality && (
+                    <span className="text-muted-foreground">📍 {company.nationality}</span>
+                  )}
+                  {company.foundedYear && (
+                    <span className="text-muted-foreground">🏢 {company.foundedYear}</span>
+                  )}
+                </div>
               </div>
             </div>
           </SwiperSlide>

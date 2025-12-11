@@ -364,7 +364,7 @@ export const jobToday = [
     company: "SUPERCENT VIETNAM",
     logo: "https://salt-2.topdev.vn/OWJqrk-PC_p6Bdjrm80orWhLwa432_hPbIwt2gcSj5o/rs:fit/w:100/h:70/el:1/g:ce/ext:webp/aHR0cHM6Ly9hc3NldHMudG9wZGV2LnZuL2ltYWdlcy8yMDI1LzA4LzE0L1RvcERldi1Mb2dvLUpPWUJJVEA4eC0xNzU1MTYwNzgzLnBuZw",
     position: "Video Editor (Game)",
-    skills: ["Unity", "Game"],
+    skills: ["Unity", "Game"],  
   },
   {
     company: "ZEDER VIỆT NAM",

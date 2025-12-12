@@ -21,20 +21,15 @@ function FeatureHr() {
         setLoading(true);
         const response = await companyApi.getLogos(1, 20);
         
-        console.log("📦 Company Logos Response:", response);
-        
         // Transform API data to LogoLoop format
         const transformedLogos = response.data.map((company: CompanyLogo) => ({
           src: company.avatar || "/logo-company.jpg",
           alt: company.name,
           href: `/companies/${company.id}`,
           title: company.name,
-        }));
-        
-        console.log("✅ Transformed Logos:", transformedLogos);
+        }));  
         setLogos(transformedLogos);
       } catch (error) {
-        console.error("❌ Error fetching company logos:", error);
         // Fallback to empty array on error
         setLogos([]);
       } finally {

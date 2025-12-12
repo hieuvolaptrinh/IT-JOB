@@ -1,7 +1,4 @@
 "use client";
-
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -11,6 +8,7 @@ import SectionTitle from "@/components/ui/customs/section-title";
 import { jobApi } from "@/apis";
 import type { JobResponse } from "@/types/api.type";
 import type { Swiper as SwiperType } from "swiper";
+import Link from "next/link";
 
 
 
@@ -20,7 +18,6 @@ export default function NewestJob() {
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
   const pageSize = 9;
 
   useEffect(() => {
@@ -40,12 +37,6 @@ export default function NewestJob() {
     }
   }
 
-  const handleSlideChange = (swiper: SwiperType) => {
-    const newPage = swiper.realIndex + 1;
-    if (newPage !== currentPage) {
-      setCurrentPage(newPage);
-    }
-  };
 
   if (loading) {
     return (
@@ -106,8 +97,8 @@ export default function NewestJob() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-6">
         {jobs.map((job) => (
+          <Link href={`/jobs/${job.id}`}  key={job.id}>
           <div
-            key={job.id}
             className="p-4 border rounded-xl bg-card flex gap-4 items-start cursor-pointer 
               shadow-sm hover:shadow-xl hover:shadow-primary/30 
               transition-all duration-300 ease-in-out"
@@ -142,6 +133,7 @@ export default function NewestJob() {
               </div>
             </div>
           </div>
+          </Link>
         ))}
       </div>
 

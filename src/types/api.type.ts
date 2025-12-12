@@ -105,6 +105,40 @@ export interface Company {
   website?: string;
   description?: string;
   foundedYear?: number;
+  address?: string;
+  city?: string;
+  country?: string;
+  phone?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  follows?: Array<{
+    userId: number;
+    companyId: number;
+    createdAt: string;
+    updatedAt: string;
+  }>;
+  jobs?: Array<{
+    id: number;
+    companyId: number;
+    title: string;
+    description: string;
+    type: string;
+    quantity: number;
+    deadline: string;
+    status: string;
+    createdAt: string;
+    updatedAt: string;
+  }>;
+  posts?: any[];
+  reviews?: Array<{
+    id: number;
+    userId: number;
+    companyId: number;
+    rating: number;
+    comment: string;
+    createdAt: string;
+    updatedAt: string;
+  }>;
 }
 
 // Application Types

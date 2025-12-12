@@ -29,7 +29,6 @@ export default function JobDetailPage({ jobId }: Props) {
       try {
         setLoading(true);
         const response = await jobApi.getById(Number(jobId));
-        console.log("📦 Full Response:", response);
         
         // Response chính là JobResponse object sau khi transform
         // Không có .data vì apiGetById đã unwrap rồi

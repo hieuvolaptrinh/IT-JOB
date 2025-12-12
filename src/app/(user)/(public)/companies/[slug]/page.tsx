@@ -1,26 +1,35 @@
 import CompanyDetailPage from "@/pages/company/company-detail.page";
-import { companiesMockData } from "@/mock/company.mock";
+import { companyApi } from "@/apis";
 import { notFound } from "next/navigation";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
-export default function Page({ params }: PageProps) {
-  const company = companiesMockData.find((c) => c.slug === params.slug);
-
-  if (!company) {
+export default async function Page({ params }: PageProps) {
+  const { slug } = await params;
+  
+  // Convert slug to ID (assuming slug is the company ID)
+  const companyId = parseInt(slug);
+  
+  if (isNaN(companyId)) {
     notFound();
   }
 
-  return <CompanyDetailPage company={company} />;
+  try {
+    const company = await companyApi.getById(companyId);
+    
+    if (!company) {
+      notFound();
+    }
+
+    return <CompanyDetailPage company={company} />;
+  } catch (error) {
+    console.error("Error fetching company:", error);
+    notFound();
+  }
 }
 
-// Generate static params for all companies
-export async function generateStaticParams() {
-  return companiesMockData.map((company) => ({
-    slug: company.slug,
-  }));
-}
+export const dynamic = 'force-dynamic';

@@ -78,19 +78,6 @@ export interface Post {
 
 // ============== MOCK DATA FROM FAKE.DATA.TS ==============
 
-// Blog/Home page data
-export const jobs = [
-  { id: 1, title: "Frontend Intern (ReactJS)", company: "Tech Startup VN" },
-  { id: 2, title: "Java Backend Fresher", company: "Enterprise JSC" },
-  { id: 3, title: "DevOps Engineer", company: "Cloud Services VN" },
-  { id: 4, title: "Frontend Intern (ReactJS)", company: "Tech Startup VN" },
-  { id: 5, title: "Java Backend Fresher", company: "Enterprise JSC" },
-  { id: 6, title: "DevOps Engineer", company: "Cloud Services VN" },
-  { id: 7, title: "Frontend Intern (ReactJS)", company: "Tech Startup VN" },
-  { id: 8, title: "Java Backend Fresher", company: "Enterprise JSC" },
-  { id: 9, title: "DevOps Engineer", company: "Cloud Services VN" },
-];
-
 export const followList = [
   { id: 1, name: "Tech Startup VN", logo: "/logo-company.jpg" },
   { id: 2, name: "Enterprise JSC", logo: "/logo-company.jpg" },
@@ -533,68 +520,3 @@ export const hrTeamMembers = [
   },
 ];
 
-export const popularCompany = [
-  {
-    icon: "https://www.itjobs.com.vn/Upload/Employer/CyberLogitec-Vietnam-logo.jpg",
-    company: "CyberLogitec Vietnam Co., Ltd.",
-    title: "Business Analyst (Senior)",
-    location: "Quận Tân Bình, Hồ Chí Minh",
-    tags: ["Agile", "Business Analyst"],
-  },
-  {
-    icon: "https://www.itjobs.com.vn/Upload/Employer/CyberLogitec-Vietnam-logo.jpg",
-    company: "CÔNG TY TNHH XT SOLUTION",
-    title: "Senior Back-end Developer",
-    location: "Quận Bình Thạnh, Hồ Chí Minh",
-    tags: ["NodeJS", "NoSQL", "Restful Api", "TypeScript"],
-  },
-  {
-    icon: "https://www.itjobs.com.vn/Upload/Employer/CyberLogitec-Vietnam-logo.jpg",
-    company: "CÔNG TY TNHH AIRQUAY VINA",
-    title: "[Ha Noi] Full-Stack Developer (IT FIELD)",
-    location: "Quận Nam Từ Liêm, Hà Nội",
-    tags: ["JavaScript", "Full-Stack", "ReactJS"],
-  },
-  {
-    icon: "https://www.itjobs.com.vn/Upload/Employer/CyberLogitec-Vietnam-logo.jpg",
-    company: "Trung tâm Công nghệ thông tin BIDV",
-    title: "Chuyên viên Quản trị mạng truyền thông",
-    location: "Quận Cầu Giấy, Hà Nội",
-    tags: ["Cisco", "Network", "IT Security"],
-  },
-  {
-    icon: "https://www.itjobs.com.vn/Upload/Employer/CyberLogitec-Vietnam-logo.jpg",
-    company: "BIDV - Trung tâm Phát triển ngân hàng số",
-    title: "Chuyên viên Kiểm soát chất lượng phần mềm",
-    location: "Quận Hai Bà Trưng, Hà Nội",
-    tags: ["QC", "Tester", "Automation Tester", "Manual Test"],
-  },
-  {
-    icon: "https://www.itjobs.com.vn/Upload/Employer/CyberLogitec-Vietnam-logo.jpg",
-    company: "DTS Software Viet Nam",
-    title: "BUSINESS ANALYST (BA)",
-    location: "Quận Ba Đình, Hà Nội",
-    tags: ["Business Analyst"],
-  },
-  {
-    icon: "https://www.itjobs.com.vn/Upload/Employer/CyberLogitec-Vietnam-logo.jpg",
-    company: "BIDV - Ban Quản lý & Phát triển Corebanking",
-    title: "Chuyên viên Phát triển API và Tích hợp",
-    location: "Quận Hai Bà Trưng, Hà Nội",
-    tags: ["Java", "SQL", "Git", "Java EE", "API"],
-  },
-  {
-    icon: "https://www.itjobs.com.vn/Upload/Employer/CyberLogitec-Vietnam-logo.jpg",
-    company: "LG CNS Việt Nam",
-    title: "Back-End Developer (Java, SQL)",
-    location: "Quận Nam Từ Liêm, Hà Nội",
-    tags: ["Java", "SQL", "Back-End", "Spring", "API"],
-  },
-  {
-    icon: "https://www.itjobs.com.vn/Upload/Employer/CyberLogitec-Vietnam-logo.jpg",
-    company: "Ngân hàng TMCP An Bình (ABBANK)",
-    title: "Data analyst (Python, SQL)",
-    location: "Quận Đống Đa, Hà Nội",
-    tags: ["SQL", "Data Analytics", "Data Warehouse"],
-  },
-];

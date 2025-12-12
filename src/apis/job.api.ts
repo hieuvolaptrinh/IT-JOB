@@ -46,4 +46,12 @@ export const jobApi = {
   getToday: (token?: string) => {
     return apiGet<JobResponse[]>(`${ENDPOINT}/today`, { token });
   },
+
+  // Lấy công việc theo skill
+  getBySkill: (skillId: number, pageNumber: number = 1, pageSize: number = 10, token?: string) => {
+    return apiGetPaginated<JobResponse>(`${ENDPOINT}/by-skill`, pageNumber, pageSize, {
+      params: { skillId },
+      token,
+    });
+  },
 };

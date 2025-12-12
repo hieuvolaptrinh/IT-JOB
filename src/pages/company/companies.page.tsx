@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/shadcn/card";
@@ -16,10 +16,25 @@ import {
   Filter,
   X,
 } from "lucide-react";
-import { Company, CompanyFilters } from "@/types/company.type";
-import { companiesMockData } from "@/mock/company.mock";
+import { companyApi } from "@/apis";
+import type { Company } from "@/types/api.type";
+import { CompanyCard } from "@/components/cards/company.card";
+
+interface CompanyFilters {
+  search: string;
+  location: string;
+  size: string;
+  type: string;
+}
 
 const CompaniesPage = () => {
+  const [companies, setCompanies] = useState<Company[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalItems, setTotalItems] = useState(0);
+  const pageSize = 6;
+  
   const [filters, setFilters] = useState<CompanyFilters>({
     search: "",
     location: "",
@@ -28,32 +43,44 @@ const CompaniesPage = () => {
   });
   const [showFilters, setShowFilters] = useState(false);
 
-  // Filter companies based on criteria
+  // Fetch companies from API
+  useEffect(() => {
+    async function fetchCompanies() {
+      try {
+        setLoading(true);
+        const response = await companyApi.getAll(currentPage, pageSize);
+        setCompanies(response.data);
+        setTotalPages(response.totalPages);
+        setTotalItems(response.totalItems);
+      } catch (err) {
+        console.error("❌ Error fetching companies:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchCompanies();
+  }, [currentPage]);
+
+  // Filter companies based on criteria (client-side filtering)
   const filteredCompanies = useMemo(() => {
-    return companiesMockData.filter((company) => {
+    return companies.filter((company) => {
       const searchLower = filters.search?.toLowerCase() || "";
       const matchSearch =
         !filters.search ||
         company.name.toLowerCase().includes(searchLower) ||
-        company.shortDescription.toLowerCase().includes(searchLower) ||
-        company.techStack.some((tech) =>
-          tech.toLowerCase().includes(searchLower)
-        );
+        company.description?.toLowerCase().includes(searchLower);
 
       const matchLocation =
         !filters.location ||
-        company.location.includes(filters.location) ||
-        company.locations?.some((loc) =>
-          loc.city.includes(filters.location || "")
-        );
+        company.city?.includes(filters.location) ||
+        company.address?.includes(filters.location);
 
-      const matchSize = !filters.size || company.size === filters.size;
+      // Note: Size and type filtering would need additional fields from API
+      // For now, we'll skip these filters or you can add them to the Company type
 
-      const matchType = !filters.type || company.type === filters.type;
-
-      return matchSearch && matchLocation && matchSize && matchType;
+      return matchSearch && matchLocation;
     });
-  }, [filters]);
+  }, [companies, filters]);
 
   const handleSearchChange = (value: string) => {
     setFilters((prev) => ({ ...prev, search: value }));
@@ -108,12 +135,12 @@ const CompaniesPage = () => {
           <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
             <div className="flex items-center gap-2">
               <Building2 className="h-4 w-4" />
-              <span>{companiesMockData.length} công ty</span>
+              <span>{totalItems} công ty</span>
             </div>
             <div className="flex items-center gap-2">
               <Briefcase className="h-4 w-4" />
               <span>
-                {companiesMockData.reduce((acc, c) => acc + c.openJobsCount, 0)}{" "}
+                {companies.reduce((acc, c) => acc + (c.jobs?.length || 0), 0)}{" "}
                 việc làm
               </span>
             </div>
@@ -276,14 +303,88 @@ const CompaniesPage = () => {
           {hasActiveFilters && " phù hợp với bộ lọc"}
         </div>
 
-        {/* Companies Grid */}
-        {filteredCompanies.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCompanies.map((company) => (
-              <CompanyCard key={company.id} company={company} />
-            ))}
+        {/* Loading State */}
+        {loading && (
+          <div className="flex items-center justify-center h-64">
+            <div className="text-muted-foreground">Đang tải...</div>
           </div>
-        ) : (
+        )}
+
+        {/* Companies Grid */}
+        {!loading && filteredCompanies.length > 0 ? (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredCompanies.map((company) => (
+                <CompanyCard key={company.id} company={company}  />
+              ))}
+            </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-center gap-2 mt-12">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                  className="cursor-target"
+                >
+                  Trước
+                </Button>
+                
+                <div className="flex gap-1">
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+                    const showPage = 
+                      page === 1 || 
+                      page === totalPages || 
+                      (page >= currentPage - 1 && page <= currentPage + 1);
+                    
+                    const showEllipsis = 
+                      (page === currentPage - 2 && currentPage > 3) ||
+                      (page === currentPage + 2 && currentPage < totalPages - 2);
+
+                    if (showEllipsis) {
+                      return (
+                        <span key={page} className="px-3 py-2 text-muted-foreground">
+                          ...
+                        </span>
+                      );
+                    }
+
+                    if (!showPage) return null;
+
+                    return (
+                      <Button
+                        key={page}
+                        variant={currentPage === page ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setCurrentPage(page)}
+                        className="min-w-[40px] cursor-target"
+                      >
+                        {page}
+                      </Button>
+                    );
+                  })}
+                </div>
+
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  disabled={currentPage === totalPages}
+                  className="cursor-target"
+                >
+                  Sau
+                </Button>
+              </div>
+            )}
+
+            {/* Results Info */}
+            <div className="text-center mt-6 text-sm text-muted-foreground">
+              Trang {currentPage} / {totalPages} - Tổng số {totalItems} công ty
+            </div>
+          </>
+        ) : !loading ? (
           <div className="text-center py-16">
             <Building2 className="h-16 w-16 mx-auto text-muted-foreground/50 mb-4" />
             <h3 className="text-xl font-semibold mb-2">
@@ -300,90 +401,11 @@ const CompaniesPage = () => {
               Xóa bộ lọc
             </Button>
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );
 };
 
-// Company Card Component
-const CompanyCard = ({ company }: { company: Company }) => {
-  return (
-    <Link href={`/companies/${company.slug}`} className="block group">
-      <Card className="h-full hover:shadow-lg transition-all duration-300 cursor-target hover:border-primary/50">
-        <CardContent className="p-6">
-          {/* Logo & Name */}
-          <div className="flex items-start gap-4 mb-4">
-            <div className="relative w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden bg-muted">
-              <Image
-                src={company.logoUrl}
-                alt={company.name}
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-lg mb-1 group-hover:text-primary transition-colors line-clamp-1">
-                {company.name}
-              </h3>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Badge variant="outline" className="text-xs">
-                  {company.type}
-                </Badge>
-              </div>
-            </div>
-          </div>
-
-          {/* Description */}
-          <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
-            {company.shortDescription}
-          </p>
-
-          {/* Info */}
-          <div className="space-y-2 mb-4">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <MapPin className="h-4 w-4 flex-shrink-0" />
-              <span className="line-clamp-1">{company.location}</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Users className="h-4 w-4 flex-shrink-0" />
-              <span>{company.size} nhân sự</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-primary font-medium">
-              <Briefcase className="h-4 w-4 flex-shrink-0" />
-              <span>Đang tuyển {company.openJobsCount} vị trí</span>
-            </div>
-          </div>
-
-          {/* Tech Stack */}
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            {company.techStack.slice(0, 4).map((tech, index) => (
-              <Badge
-                key={index}
-                variant="secondary"
-                className="text-xs cursor-target"
-              >
-                {tech}
-              </Badge>
-            ))}
-            {company.techStack.length > 4 && (
-              <Badge variant="secondary" className="text-xs">
-                +{company.techStack.length - 4}
-              </Badge>
-            )}
-          </div>
-
-          {/* CTA */}
-          <Button
-            variant="outline"
-            className="w-full cursor-target group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-          >
-            Xem chi tiết
-          </Button>
-        </CardContent>
-      </Card>
-    </Link>
-  );
-};
 
 export default CompaniesPage;

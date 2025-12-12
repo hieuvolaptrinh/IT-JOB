@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -22,8 +23,6 @@ function FeaturedCompanies() {
       try {
         setLoading(true);
         const response = await companyApi.getAll(1, 10);
-        console.log("📦 API Response:", response);
-        console.log("📊 Companies data:", response.data);
         
         // Xử lý data có thể là array hoặc object với $values
         const companiesData = Array.isArray(response.data) 
@@ -33,7 +32,6 @@ function FeaturedCompanies() {
         setCompanies(companiesData);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Không thể tải dữ liệu công ty");
-        console.error("Error fetching companies:", err);
       } finally {
         setLoading(false);
       }
@@ -105,71 +103,73 @@ function FeaturedCompanies() {
       >
         {companies.map((company) => (
           <SwiperSlide key={company.id} className="!w-[800px] !h-[450px]">
-            <div className="shadow-lg bg-card transition-all duration-300 hover:scale-105 w-full mb-12 relative">
-              {/* Cover Image */}
-              <div className="relative w-full h-[350px] overflow-hidden rounded-t-lg">
-                <Image
-                  src={company.coverImage || "/cover.png"}
-                  alt={company.name}
-                  fill
-                  className="object-cover cursor-target"
-                  priority={false}
-                  sizes="800px"
-                  unoptimized={company.coverImage?.includes("picsum.photos")}
-                />
-              </div>
+            <Link href={`/companies/${company.id}`} className="block group">
+              <div className="shadow-lg bg-card transition-all duration-300 group-hover:scale-105 w-full mb-12 relative">
+                {/* Cover Image */}
+                <div className="relative w-full h-[350px] overflow-hidden rounded-t-lg">
+                  <Image
+                    src={company.coverImage || "/cover.png"}
+                    alt={company.name}
+                    fill
+                    className="object-cover cursor-pointer"
+                    priority={false}
+                    sizes="800px"
+                    unoptimized={company.coverImage?.includes("picsum.photos")}
+                  />
+                </div>
 
-              {/* Info card - positioned below the image */}
-              <div className="p-4 absolute rounded-2xl -bottom-16 left-1/2 transform -translate-x-1/2 bg-card w-[720px] shadow-xl cursor-target z-10 border">
-                <div className="flex items-center gap-3 mb-3">
-                  {/* Company Avatar */}
-                  <div className="relative w-12 h-12 rounded-full border overflow-hidden flex-shrink-0 bg-white">
-                    <Image
-                      src={company.avatar || "/logo-company.jpg"}
-                      alt={`${company.name} logo`}
-                      fill
-                      className="object-contain p-1"
-                      priority={false}
-                      sizes="48px"
-                    />
+                {/* Info card - positioned below the image */}
+                <div className="p-4 absolute rounded-2xl -bottom-16 left-1/2 transform -translate-x-1/2 bg-card w-[720px] shadow-xl cursor-pointer z-10 border group-hover:border-primary/50 transition-colors">
+                  <div className="flex items-center gap-3 mb-3">
+                    {/* Company Avatar */}
+                    <div className="relative w-12 h-12 rounded-full border overflow-hidden flex-shrink-0 bg-white">
+                      <Image
+                        src={company.avatar || "/logo-company.jpg"}
+                        alt={`${company.name} logo`}
+                        fill
+                        className="object-contain p-1"
+                        priority={false}
+                        sizes="48px"
+                      />
+                    </div>
+
+                    <h3 className="font-bold text-base line-clamp-2 flex-1 group-hover:text-primary transition-colors">
+                      {company.name}
+                    </h3>
+
+                    <button
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                      aria-label="Bookmark company"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        // TODO: Implement bookmark functionality
+                      }}
+                    >
+                      <Bookmark size={18} />
+                    </button>
                   </div>
 
-                  <h3 className="font-bold text-base line-clamp-2 flex-1">
-                    {company.name}
-                  </h3>
+                  <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
+                    {company.description || "Chưa có mô tả"}
+                  </p>
 
-                  <button
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                    aria-label="Bookmark company"
-                  >
-                    <Bookmark size={18} />
-                  </button>
-                </div>
-
-                <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-                  {company.description || "Chưa có mô tả"}
-                </p>
-
-                <div className="flex items-center gap-4 text-sm flex-wrap">
-                  {company.website && (
-                    <a
-                      href={company.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary font-semibold hover:underline"
-                    >
-                      Website →
-                    </a>
-                  )}
-                  {company.nationality && (
-                    <span className="text-muted-foreground">📍 {company.nationality}</span>
-                  )}
-                  {company.foundedYear && (
-                    <span className="text-muted-foreground">🏢 {company.foundedYear}</span>
-                  )}
+                  <div className="flex items-center gap-4 text-sm flex-wrap">
+                    {company.website && (
+                      <span className="text-primary font-semibold">
+                        Website →
+                      </span>
+                    )}
+                    {company.nationality && (
+                      <span className="text-muted-foreground">📍 {company.nationality}</span>
+                    )}
+                    {company.foundedYear && (
+                      <span className="text-muted-foreground">🏢 {company.foundedYear}</span>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
+            </Link>
           </SwiperSlide>
         ))}
       </Swiper>

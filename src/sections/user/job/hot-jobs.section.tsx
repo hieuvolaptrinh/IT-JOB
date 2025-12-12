@@ -1,8 +1,10 @@
+import Image from "next/image";
+
 const HotJob = ({ props }: any) => {
   return (
     <div>
       <div className="border rounded-xl shadow-md p-4 flex flex-col items-center bg-card">
-        <img src={props.logo} alt={props.company} className="mb-3 h-14" />
+        <Image src={props.logo} alt={props.company} width={100} height={60} className="mb-3" />
         <h3 className="font-semibold text-center">{props.position}</h3>
         <p className="text-xs text-gray-500 dark:text-gray-400">
           {props.company}

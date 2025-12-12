@@ -9,6 +9,7 @@ import HotJob from "@/sections/user/job/hot-jobs.section";
 import SectionTitle from "@/components/ui/customs/section-title";
 import { jobApi } from "@/apis";
 import type { JobResponse } from "@/types/api.type";
+import Link from "next/link";
 
 function JobToday() {
   const [jobs, setJobs] = useState<JobResponse[]>([]);
@@ -20,11 +21,11 @@ function JobToday() {
       try {
         setLoading(true);
         const response = await jobApi.getToday();
-        console.log("📦 Today Jobs Response:", response);
         setJobs(response);
+        
+        
       } catch (err) {
         setError(err instanceof Error ? err.message : "Không thể tải công việc");
-        console.error("❌ Error fetching today jobs:", err);
       } finally {
         setLoading(false);
       }
@@ -32,7 +33,6 @@ function JobToday() {
 
     fetchTodayJobs();
   }, []);
-
   if (loading) {
     return (
       <div className="w-full mt-10">
@@ -103,7 +103,9 @@ function JobToday() {
         >
           {jobs.map((job, index) => (
             <SwiperSlide key={job.id || index}>
+              <Link href={`/jobs/${job.id}`}>
               <HotJob props={job} />
+              </Link>
             </SwiperSlide>
           ))}
         </Swiper>

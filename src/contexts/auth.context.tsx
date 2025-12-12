@@ -2,11 +2,20 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { authApi } from "@/apis/auth.api";
+import type { UserResponse } from "@/types/api.type";
 
 interface User {
+  id: number;
   email: string;
-  name: string;
+  fullName: string;
+  phone: string;
+  gender?: string;
+  dateOfBirth?: string;
   avatar?: string;
+  coverImage?: string;
+  address?: string;
+  role: string;
 }
 
 interface AuthContextType {
@@ -28,9 +37,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Check localStorage for existing session (only in browser)
     if (typeof window !== "undefined") {
       const storedUser = localStorage.getItem("user");
-      const token = localStorage.getItem("token");
+      const accessToken = localStorage.getItem("accessToken");
 
-      if (storedUser && token) {
+      if (storedUser && accessToken) {
         setUser(JSON.parse(storedUser));
       }
     }
@@ -38,31 +47,35 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string): Promise<boolean> => {
-    // Hardcoded login check
-    if (email === "user@gmail.com" && password === "123456") {
-      const userData: User = {
-        email: "user@gmail.com",
-        name: "Hiếu Võ Lập Trình",
-        avatar: "https://github.com/shadcn.png",
-      };
+    try {
+      const response = await authApi.login({ email, password });
 
-      // Save to localStorage (only in browser)
-      if (typeof window !== "undefined") {
-        localStorage.setItem("user", JSON.stringify(userData));
-        localStorage.setItem("token", "demo-token-123456");
+      if (response.success && response.data) {
+        const { accessToken, refreshToken, user: userData } = response.data;
+
+        // Save to localStorage (only in browser)
+        if (typeof window !== "undefined") {
+          localStorage.setItem("accessToken", accessToken);
+          localStorage.setItem("refreshToken", refreshToken);
+          localStorage.setItem("user", JSON.stringify(userData));
+        }
+
+        setUser(userData);
+        return true;
       }
-
-      setUser(userData);
-      return true;
+      return false;
+    } catch (error) {
+      console.error("Login error:", error);
+      return false;
     }
-    return false;
   };
 
   const logout = () => {
     // Remove from localStorage (only in browser)
     if (typeof window !== "undefined") {
       localStorage.removeItem("user");
-      localStorage.removeItem("token");
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
     }
     setUser(null);
     router.push("/");

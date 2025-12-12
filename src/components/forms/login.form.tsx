@@ -47,9 +47,10 @@ export default function FormLogin() {
     const success = await login(values.email, values.password);
 
     if (success) {
+      alert("Đăng nhập thành công!")
       router.push(Routes.home);
     } else {
-      setError("Email hoặc mật khẩu không đúng. Thử: user@gmail.com / 123456");
+      setError("Email hoặc mật khẩu không đúng");
     }
 
     setIsLoading(false);
@@ -61,25 +62,32 @@ export default function FormLogin() {
   };
 
   return (
-    <Card className="w-full  max-w-md p-6 bg-white/70 dark:bg-gray-900/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700 shadow-xl rounded-2xl">
-      <CardHeader>
-        <CardTitle className="text-2xl font-bold text-center text-gray-900 dark:text-gray-100">
+    <Card className="w-full max-w-md p-4 bg-white/70 dark:bg-gray-900/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700 shadow-xl rounded-2xl">
+      <CardHeader className="pb-3">
+        <CardTitle className="text-xl font-bold text-center text-gray-900 dark:text-gray-100">
           Đăng nhập
         </CardTitle>
       </CardHeader>
 
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            {/* Error Message */}
+            {error && (
+              <div className="p-2 text-sm text-red-600 bg-red-50 dark:bg-red-900/20 dark:text-red-400 rounded-lg">
+                {error}
+              </div>
+            )}
+
             {/* Email */}
             <FormField
               control={form.control}
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel className="text-sm">Email</FormLabel>
                   <FormControl>
-                    <Input placeholder="you@example.com" {...field} />
+                    <Input placeholder="you@example.com" className="h-9" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -92,35 +100,28 @@ export default function FormLogin() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Mật khẩu</FormLabel>
+                  <FormLabel className="text-sm">Mật khẩu</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="••••••••" {...field} />
+                    <Input type="password" placeholder="••••••••" className="h-9" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
 
-            {/* Error Message */}
-            {error && (
-              <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/20">
-                <p className="text-sm text-destructive">{error}</p>
-              </div>
-            )}
-
             {/* Submit */}
             <Button
               type="submit"
               disabled={isLoading}
-              className="cursor-target w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold disabled:opacity-50"
+              className="cursor-target w-full h-9 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
             </Button>
 
             {/* Divider */}
-            <div className="flex items-center my-4">
+            <div className="flex items-center my-3">
               <div className="flex-grow h-px bg-gray-300 dark:bg-gray-700"></div>
-              <span className="px-2 text-sm text-gray-500 dark:text-gray-400">
+              <span className="px-2 text-xs text-gray-500 dark:text-gray-400">
                 hoặc
               </span>
               <div className="flex-grow h-px bg-gray-300 dark:bg-gray-700"></div>
@@ -131,14 +132,14 @@ export default function FormLogin() {
               type="button"
               onClick={handleGoogleLogin}
               variant="outline"
-              className="cursor-target w-full flex items-center justify-center gap-2 border-gray-300 dark:border-gray-700"
+              className="cursor-target w-full h-9 flex items-center justify-center gap-2 border-gray-300 dark:border-gray-700"
             >
-              <FcGoogle className="cursor-target text-xl" />
-              Đăng nhập bằng Google
+              <FcGoogle className="cursor-target text-lg" />
+              <span className="text-sm">Đăng nhập bằng Google</span>
             </Button>
 
             {/* Link phụ */}
-            <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-2">
+            <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-2">
               Chưa có tài khoản?{" "}
               <a
                 href="/register"

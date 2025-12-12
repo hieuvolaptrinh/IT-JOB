@@ -43,7 +43,7 @@ export default function ProfilePage() {
   const [userPosts, setUserPosts] = useState<Post[]>(
     mockPosts.map((p) => ({
       ...p,
-      author: user?.name || p.author,
+      author: user?.fullName || p.author,
       avatar: user?.avatar || p.avatar,
     }))
   );
@@ -92,7 +92,7 @@ export default function ProfilePage() {
 
     const newCommentObj: Comment = {
       id: Date.now(),
-      author: user.name,
+      author: user.fullName,
       avatar:
         user.avatar || "https://api.dicebear.com/7.x/avataaars/svg?seed=User",
       content: commentText,
@@ -173,9 +173,9 @@ export default function ProfilePage() {
                 {/* Avatar */}
                 <div className="relative group">
                   <Avatar className="h-48 w-48 border-4 border-background shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105">
-                    <AvatarImage src={user.avatar} alt={user.name} />
+                    <AvatarImage src={user.avatar} alt={user.fullName} />
                     <AvatarFallback className="text-5xl bg-primary text-primary-foreground">
-                      {user.name.charAt(0).toUpperCase()}
+                      {user.fullName.charAt(0).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                   <div className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -193,7 +193,7 @@ export default function ProfilePage() {
                 {/* Name & Title */}
                 <div className="text-center md:text-left mb-4">
                   <h1 className="text-3xl font-bold hover:text-primary transition-colors duration-300">
-                    {user.name}
+                    {user.fullName}
                   </h1>
                   <p className="text-muted-foreground">Full Stack Developer</p>
                   <p className="text-sm text-muted-foreground flex items-center justify-center md:justify-start gap-1 mt-1 cursor-target hover:text-primary transition-colors duration-300">
@@ -305,7 +305,7 @@ export default function ProfilePage() {
                 <div className="flex gap-3">
                   <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
                     <AvatarImage src={user.avatar} />
-                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                    <AvatarFallback>{user.fullName.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <textarea
                     placeholder="Bạn đang nghĩ gì?"
@@ -361,7 +361,7 @@ export default function ProfilePage() {
                 post={post}
                 index={index}
                 currentUserAvatar={user.avatar}
-                currentUserName={user.name}
+                currentUserName={user.fullName}
                 onLikePost={handleLikePost}
                 onToggleComments={handleToggleComments}
                 onAddComment={handleAddComment}

@@ -12,7 +12,7 @@ const ENDPOINT = '/api/Auth';
 export const authApi = {
   // Đăng ký
   register: (data: RegisterRequest) => {
-    return apiPost<ApiResponse<UserResponse>>(`${ENDPOINT}/register`, data);
+    return apiPost<ApiResponse<LoginResponse>>(`${ENDPOINT}/register`, data);
   },
 
   // Đăng nhập

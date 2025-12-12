@@ -4,6 +4,7 @@ import Link from "next/link";
 import {  Briefcase, Building2, MapPin } from "lucide-react";
 import { Button } from "../ui/shadcn/button";
 import { Badge } from "../ui/shadcn/badge";
+import { Company } from "@/types";
 
 export const CompanyCard = ({ company}: { company: Company  }) => {
   const location = company.city || company.address || 'Chưa cập nhật';
@@ -63,7 +64,7 @@ export const CompanyCard = ({ company}: { company: Company  }) => {
             <div className="flex items-center gap-2 mb-4 text-sm">
               <span className="text-yellow-500">★</span>
               <span className="font-medium">
-                {(company.reviews.reduce((acc, r) => acc + r.rating, 0) / company.reviews.length).toFixed(1)}
+                {(company.reviews.reduce((acc : any, r: any) => acc + r.rating, 0) / company.reviews.length).toFixed(1)}
               </span>
               <span className="text-muted-foreground">
                 ({company.reviews.length} đánh giá)

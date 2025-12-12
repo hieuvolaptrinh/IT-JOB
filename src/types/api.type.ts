@@ -23,6 +23,31 @@ export interface RegisterRequest {
   dateOfBirth?: string;
 }
 
+// Register HR Request (Nhà tuyển dụng)
+export interface RegisterHRRequest {
+  // User Info
+  fullName: string;
+  email: string;
+  password: string;
+  phone: string;
+  gender?: string;
+  dateOfBirth?: string;
+  avatar?: string;
+  coverImage?: string;
+  
+  // Company Info
+  companyName: string;
+  companyAvatar?: string;
+  companyCoverImage?: string;
+  companyNationality?: string;
+  companyWebsite?: string;
+  companyDescription?: string;
+  companyFoundedYear?: number;
+  companyAddress?: string;
+  provinceId: number;
+  wardId: number;
+}
+
 export interface LoginRequest {
   email: string;
   password: string;
@@ -49,6 +74,45 @@ export interface LoginResponse {
   accessToken: string;
   refreshToken: string;
   user: UserResponse;
+}
+
+// Company Response
+export interface CompanyResponse {
+  id: number;
+  name: string;
+  avatar?: string;
+  coverImage?: string;
+  nationality?: string;
+  website?: string;
+  description?: string;
+  foundedYear?: number;
+  address?: string;
+  wardId?: number;
+  wardName?: string;
+  provinceName?: string;
+  createdByUserId?: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// Register HR Response
+export interface RegisterHRResponse {
+  accessToken: string;
+  refreshToken: string;
+  user: UserResponse;
+  company: CompanyResponse;
+}
+
+// Location Types
+export interface ProvinceResponse {
+  id: number;
+  name: string;
+}
+
+export interface WardResponse {
+  id: number;
+  provinceId: number;
+  name: string;
 }
 
 // Job Types

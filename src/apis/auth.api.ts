@@ -4,15 +4,27 @@ import type {
   LoginRequest, 
   LoginResponse, 
   RegisterRequest, 
+  RegisterHRRequest,
+  RegisterHRResponse,
   UserResponse 
 } from '@/types/api.type';
 
 const ENDPOINT = '/api/Auth';
 
 export const authApi = {
-  // Đăng ký
+  // Đăng ký ứng viên (role = user)
+  registerUser: (data: RegisterRequest) => {
+    return apiPost<ApiResponse<LoginResponse>>(`${ENDPOINT}/register-user`, data);
+  },
+
+  // Đăng ký nhà tuyển dụng (role = hr)
+  registerHR: (data: RegisterHRRequest) => {
+    return apiPost<ApiResponse<RegisterHRResponse>>(`${ENDPOINT}/register-hr`, data);
+  },
+
+  // Đăng ký (legacy)
   register: (data: RegisterRequest) => {
-    return apiPost<ApiResponse<UserResponse>>(`${ENDPOINT}/register`, data);
+    return apiPost<ApiResponse<LoginResponse>>(`${ENDPOINT}/register`, data);
   },
 
   // Đăng nhập

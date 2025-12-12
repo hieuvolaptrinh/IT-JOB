@@ -2,6 +2,8 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Form,
   FormField,
@@ -23,8 +25,15 @@ import {
   RegisterFormData,
   RegisterFormSchema,
 } from "@/validations/register.validation";
+import { useAuth } from "@/providers/auth.provider";
+import Routes from "@/routes";
 
 export default function FormRegister() {
+  const { registerUser } = useAuth();
+  const router = useRouter();
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
   const form = useForm<RegisterFormData>({
     resolver: zodResolver(RegisterFormSchema),
     defaultValues: {
@@ -32,11 +41,24 @@ export default function FormRegister() {
       email: "",
       phone: "",
       password: "",
+      gender: "",
+      dateOfBirth: "",
     },
   });
 
-  const onSubmit = (values: RegisterFormData) => {
-    console.log("Register data:", values);
+  const onSubmit = async (values: RegisterFormData) => {
+    setError("");
+    setIsLoading(true);
+
+    const result = await registerUser(values);
+
+    if (result.success) {
+      router.push(Routes.home);
+    } else {
+      setError(result.error || "Đăng ký thất bại. Vui lòng thử lại.");
+    }
+
+    setIsLoading(false);
   };
 
   const handleGoogleRegister = () => {
@@ -48,13 +70,13 @@ export default function FormRegister() {
     <Card className="w-full max-w-md p-6 bg-white/70 dark:bg-gray-900/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700 shadow-xl rounded-2xl">
       <CardHeader>
         <CardTitle className="text-2xl font-bold text-center text-gray-900 dark:text-gray-100">
-          Đăng ký
+          Đăng ký Ứng viên
         </CardTitle>
       </CardHeader>
 
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             {/* Full Name */}
             <FormField
               control={form.control}
@@ -115,12 +137,20 @@ export default function FormRegister() {
               )}
             />
 
+            {/* Error Message */}
+            {error && (
+              <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/20">
+                <p className="text-sm text-destructive">{error}</p>
+              </div>
+            )}
+
             {/* Submit */}
             <Button
               type="submit"
-              className="cursor-target w-full bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-500 hover:to-teal-500 text-white font-semibold"
+              disabled={isLoading}
+              className="cursor-target w-full bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-500 hover:to-teal-500 text-white font-semibold disabled:opacity-50"
             >
-              Đăng ký
+              {isLoading ? "Đang đăng ký..." : "Đăng ký"}
             </Button>
 
             {/* Divider */}
@@ -142,6 +172,17 @@ export default function FormRegister() {
               <FcGoogle className="cursor-target text-xl" />
               Đăng ký bằng Google
             </Button>
+
+            {/* Link to HR register */}
+            <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-2">
+              Bạn là nhà tuyển dụng?{" "}
+              <a
+                href="/register/hr"
+                className="cursor-target text-green-600 dark:text-green-400 hover:underline"
+              >
+                Đăng ký tài khoản HR
+              </a>
+            </p>
 
             {/* Link phụ */}
             <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-2">

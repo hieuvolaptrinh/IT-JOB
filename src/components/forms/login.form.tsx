@@ -24,11 +24,10 @@ import { LoginFormData, loginFormSchema } from "@/validations/login.validation";
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import Routes from "@/routes";
 import { useAuth } from "@/providers/auth.provider";
 
 export default function FormLogin() {
-  const { login } = useAuth();
+  const { login, getRedirectPath } = useAuth();
   const router = useRouter();
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -45,12 +44,14 @@ export default function FormLogin() {
     setError("");
     setIsLoading(true);
 
-    const success = await login(values.email, values.password);
+    const result = await login(values.email, values.password);
 
-    if (success) {
-      router.push(Routes.home);
+    if (result.success && result.role) {
+      // Redirect based on role
+      const redirectPath = getRedirectPath(result.role);
+      router.push(redirectPath);
     } else {
-      setError("Email hoặc mật khẩu không đúng. Thử: user@gmail.com / 123456");
+      setError(result.error || "Email hoặc mật khẩu không đúng");
     }
 
     setIsLoading(false);

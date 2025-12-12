@@ -2,25 +2,32 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-
-interface User {
-  email: string;
-  name: string;
-  avatar?: string;
-}
+import { authApi } from "@/apis/auth.api";
+import type { 
+  UserResponse, 
+  RegisterRequest, 
+  RegisterHRRequest,
+  CompanyResponse 
+} from "@/types/api.type";
+import Routes from "@/routes";
 
 interface AuthContextType {
-  user: User | null;
+  user: UserResponse | null;
+  company: CompanyResponse | null;
   isAuthenticated: boolean;
-  login: (email: string, password: string) => Promise<boolean>;
+  login: (email: string, password: string) => Promise<{ success: boolean; role?: string; error?: string }>;
+  registerUser: (data: RegisterRequest) => Promise<{ success: boolean; error?: string }>;
+  registerHR: (data: RegisterHRRequest) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
   loading: boolean;
+  getRedirectPath: (role: string) => string;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<UserResponse | null>(null);
+  const [company, setCompany] = useState<CompanyResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
@@ -28,43 +35,128 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Check localStorage for existing session (only in browser)
     if (typeof window !== "undefined") {
       const storedUser = localStorage.getItem("user");
+      const storedCompany = localStorage.getItem("company");
       const token = localStorage.getItem("token");
 
       if (storedUser && token) {
         setUser(JSON.parse(storedUser));
       }
+      if (storedCompany) {
+        setCompany(JSON.parse(storedCompany));
+      }
     }
     setLoading(false);
   }, []);
 
-  const login = async (email: string, password: string): Promise<boolean> => {
-    // Hardcoded login check
-    if (email === "user@gmail.com" && password === "123456") {
-      const userData: User = {
-        email: "user@gmail.com",
-        name: "Hiếu Võ Lập Trình",
-        avatar: "https://github.com/shadcn.png",
-      };
-
-      // Save to localStorage (only in browser)
-      if (typeof window !== "undefined") {
-        localStorage.setItem("user", JSON.stringify(userData));
-        localStorage.setItem("token", "demo-token-123456");
-      }
-
-      setUser(userData);
-      return true;
+  // Helper function to get redirect path based on role
+  const getRedirectPath = (role: string): string => {
+    switch (role) {
+      case "admin":
+        return "/admin";
+      case "hr":
+        return "/hr";
+      case "user":
+      default:
+        return Routes.home;
     }
-    return false;
+  };
+
+  const login = async (email: string, password: string): Promise<{ success: boolean; role?: string; error?: string }> => {
+    try {
+      const response = await authApi.login({ email, password });
+      
+      if (response.success && response.data) {
+        const { accessToken, refreshToken, user: userData } = response.data;
+
+        // Save to localStorage
+        if (typeof window !== "undefined") {
+          localStorage.setItem("user", JSON.stringify(userData));
+          localStorage.setItem("token", accessToken);
+          localStorage.setItem("refreshToken", refreshToken);
+        }
+
+        setUser(userData);
+        return { success: true, role: userData.role };
+      }
+      
+      return { success: false, error: response.message || "Đăng nhập thất bại" };
+    } catch (error: any) {
+      console.error("Login error:", error);
+      return { 
+        success: false, 
+        error: error.message || "Email hoặc mật khẩu không đúng" 
+      };
+    }
+  };
+
+  const registerUser = async (data: RegisterRequest): Promise<{ success: boolean; error?: string }> => {
+    try {
+      const response = await authApi.registerUser(data);
+      
+      if (response.success && response.data) {
+        const { accessToken, refreshToken, user: userData } = response.data;
+
+        // Save to localStorage
+        if (typeof window !== "undefined") {
+          localStorage.setItem("user", JSON.stringify(userData));
+          localStorage.setItem("token", accessToken);
+          localStorage.setItem("refreshToken", refreshToken);
+        }
+
+        setUser(userData);
+        return { success: true };
+      }
+      
+      return { success: false, error: response.message || "Đăng ký thất bại" };
+    } catch (error: any) {
+      console.error("Register user error:", error);
+      return { 
+        success: false, 
+        error: error.message || "Đăng ký thất bại. Vui lòng thử lại." 
+      };
+    }
+  };
+
+  const registerHR = async (data: RegisterHRRequest): Promise<{ success: boolean; error?: string }> => {
+    try {
+      const response = await authApi.registerHR(data);
+      
+      if (response.success && response.data) {
+        const { accessToken, refreshToken, user: userData, company: companyData } = response.data;
+
+        // Save to localStorage
+        if (typeof window !== "undefined") {
+          localStorage.setItem("user", JSON.stringify(userData));
+          localStorage.setItem("company", JSON.stringify(companyData));
+          localStorage.setItem("token", accessToken);
+          localStorage.setItem("refreshToken", refreshToken);
+        }
+
+        setUser(userData);
+        setCompany(companyData);
+        return { success: true };
+      }
+      
+      return { success: false, error: response.message || "Đăng ký thất bại" };
+    } catch (error: any) {
+      console.error("Register HR error:", error);
+      return { 
+        success: false, 
+        error: error.message || "Đăng ký thất bại. Vui lòng thử lại." 
+      };
+    }
   };
 
   const logout = () => {
     // Remove from localStorage (only in browser)
     if (typeof window !== "undefined") {
       localStorage.removeItem("user");
+      localStorage.removeItem("company");
       localStorage.removeItem("token");
+      localStorage.removeItem("refreshToken");
     }
     setUser(null);
+    setCompany(null);
     router.push("/");
   };
 
@@ -72,10 +164,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
+        company,
         isAuthenticated: !!user,
         login,
+        registerUser,
+        registerHR,
         logout,
         loading,
+        getRedirectPath,
       }}
     >
       {children}

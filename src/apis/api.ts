@@ -1,4 +1,4 @@
-import type { ApiResponse, ResponseData } from '@/types/api.type';
+import type { ApiResponse, ResponseData } from "@/types/api.type";
 
 const BE_ENDPOINT = process.env.NEXT_PUBLIC_BE_ENDPOINT;
 
@@ -8,15 +8,18 @@ interface ApiConfig extends RequestInit {
 }
 
 // Build URL với query params
-function buildURL(endpoint: string, params?: Record<string, string | number | boolean>): string {
+function buildURL(
+  endpoint: string,
+  params?: Record<string, string | number | boolean>
+): string {
   const url = new URL(endpoint, BE_ENDPOINT);
-  
+
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
       url.searchParams.append(key, String(value));
     });
   }
-  
+
   return url.toString();
 }
 
@@ -30,7 +33,7 @@ async function handleResponse<T>(response: Response): Promise<T> {
   }
 
   const data = await response.json();
-  
+
   // Xử lý .NET JSON format với $values
   return transformDotNetResponse(data);
 }
@@ -52,11 +55,11 @@ function transformDotNetResponse(obj: any): any {
   }
 
   // Nếu là object, transform từng property
-  if (typeof obj === 'object') {
+  if (typeof obj === "object") {
     const transformed: any = {};
     for (const key in obj) {
       // Skip các property $id, $ref của .NET
-      if (key.startsWith('$') && key !== '$values') {
+      if (key.startsWith("$") && key !== "$values") {
         continue;
       }
       transformed[key] = transformDotNetResponse(obj[key]);
@@ -68,23 +71,24 @@ function transformDotNetResponse(obj: any): any {
 }
 
 // GET request
-export async function apiGet<T>(endpoint: string, config?: ApiConfig): Promise<T> {
+export async function apiGet<T>(
+  endpoint: string,
+  config?: ApiConfig
+): Promise<T> {
   const url = buildURL(endpoint, config?.params);
-  
-  
-  const headers: HeadersInit = {
-    'Content-Type': 'application/json',
+
+  const headers: HeadersInit | any = {
+    "Content-Type": "application/json",
     ...config?.headers,
   };
 
   if (config?.token) {
-    headers['Authorization'] = `Bearer ${config.token}`;
+    headers["Authorization"] = `Bearer ${config.token}`;
   }
-
 
   try {
     const response = await fetch(url, {
-      method: 'GET',
+      method: "GET",
       headers,
       ...config,
     });
@@ -92,26 +96,34 @@ export async function apiGet<T>(endpoint: string, config?: ApiConfig): Promise<T
     const result = await handleResponse<T>(response);
     return result;
   } catch (error) {
-    console.error('❌ API GET Error:', error);
-    throw new Error(`Failed to fetch: ${error instanceof Error ? error.message : 'Network error'}`);
+    console.error("❌ API GET Error:", error);
+    throw new Error(
+      `Failed to fetch: ${
+        error instanceof Error ? error.message : "Network error"
+      }`
+    );
   }
 }
 
 // POST request
-export async function apiPost<T>(endpoint: string, data?: unknown, config?: ApiConfig): Promise<T> {
+export async function apiPost<T>(
+  endpoint: string,
+  data?: unknown,
+  config?: ApiConfig
+): Promise<T> {
   const url = buildURL(endpoint, config?.params);
-  
-  const headers: HeadersInit = {
-    'Content-Type': 'application/json',
+
+  const headers: HeadersInit | any = {
+    "Content-Type": "application/json",
     ...config?.headers,
   };
 
   if (config?.token) {
-    headers['Authorization'] = `Bearer ${config.token}`;
+    headers["Authorization"] = `Bearer ${config.token}`;
   }
 
   const response = await fetch(url, {
-    method: 'POST',
+    method: "POST",
     headers,
     body: data ? JSON.stringify(data) : undefined,
     ...config,
@@ -121,20 +133,24 @@ export async function apiPost<T>(endpoint: string, data?: unknown, config?: ApiC
 }
 
 // PUT request
-export async function apiPut<T>(endpoint: string, data?: unknown, config?: ApiConfig): Promise<T> {
+export async function apiPut<T>(
+  endpoint: string,
+  data?: unknown,
+  config?: ApiConfig
+): Promise<T> {
   const url = buildURL(endpoint, config?.params);
-  
+
   const headers: HeadersInit = {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
     ...config?.headers,
   };
 
   if (config?.token) {
-    headers['Authorization'] = `Bearer ${config.token}`;
+    headers["Authorization"] = `Bearer ${config.token}`;
   }
 
   const response = await fetch(url, {
-    method: 'PUT',
+    method: "PUT",
     headers,
     body: data ? JSON.stringify(data) : undefined,
     ...config,
@@ -144,20 +160,23 @@ export async function apiPut<T>(endpoint: string, data?: unknown, config?: ApiCo
 }
 
 // DELETE request
-export async function apiDelete<T>(endpoint: string, config?: ApiConfig): Promise<T> {
+export async function apiDelete<T>(
+  endpoint: string,
+  config?: ApiConfig
+): Promise<T> {
   const url = buildURL(endpoint, config?.params);
-  
+
   const headers: HeadersInit = {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
     ...config?.headers,
   };
 
   if (config?.token) {
-    headers['Authorization'] = `Bearer ${config.token}`;
+    headers["Authorization"] = `Bearer ${config.token}`;
   }
 
   const response = await fetch(url, {
-    method: 'DELETE',
+    method: "DELETE",
     headers,
     ...config,
   });
@@ -166,20 +185,24 @@ export async function apiDelete<T>(endpoint: string, config?: ApiConfig): Promis
 }
 
 // PATCH request
-export async function apiPatch<T>(endpoint: string, data?: unknown, config?: ApiConfig): Promise<T> {
+export async function apiPatch<T>(
+  endpoint: string,
+  data?: unknown,
+  config?: ApiConfig
+): Promise<T> {
   const url = buildURL(endpoint, config?.params);
-  
-  const headers: HeadersInit = {
-    'Content-Type': 'application/json',
+
+  const headers: HeadersInit | any = {
+    "Content-Type": "application/json",
     ...config?.headers,
   };
 
   if (config?.token) {
-    headers['Authorization'] = `Bearer ${config.token}`;
+    headers["Authorization"] = `Bearer ${config.token}`;
   }
 
   const response = await fetch(url, {
-    method: 'PATCH',
+    method: "PATCH",
     headers,
     body: data ? JSON.stringify(data) : undefined,
     ...config,

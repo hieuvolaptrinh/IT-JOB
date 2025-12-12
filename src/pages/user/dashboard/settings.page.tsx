@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/shadcn/button";
 import { Input } from "@/components/ui/shadcn/input";
 import { Label } from "@/components/ui/shadcn/label";
-import { useAuth } from "@/contexts/auth.context";
+import { useAuth } from "@/providers/auth.provider";
 
 export default function SettingsPage() {
   const { user } = useAuth();

@@ -1,12 +1,21 @@
-import { apiGet, apiPost, apiPut, apiDelete, apiGetPaginated, apiGetById } from './api';
-import type { ApiResponse, BlogResponse } from '@/types/api.type';
+import {
+  apiGet,
+  apiPost,
+  apiPut,
+  apiDelete,
+  apiGetPaginated,
+  apiGetById,
+} from "./api";
+import type { ApiResponse, BlogResponse } from "@/types/api.type";
 
-const ENDPOINT = '/api/Blog';
+const ENDPOINT = "/api/Blog";
 
 export const blogApi = {
   // Lấy danh sách blog
   getAll: (pageNumber: number = 1, pageSize: number = 10, token?: string) => {
-    return apiGetPaginated<BlogResponse>(ENDPOINT, pageNumber, pageSize, { token });
+    return apiGetPaginated<BlogResponse>(ENDPOINT, pageNumber, pageSize, {
+      token,
+    });
   },
 
   // Lấy chi tiết blog
@@ -15,8 +24,18 @@ export const blogApi = {
   },
 
   // Lấy blog theo category
-  getByCategory: (categoryId: number, pageNumber: number = 1, pageSize: number = 10, token?: string) => {
-    return apiGetPaginated<BlogResponse>(`${ENDPOINT}/category/${categoryId}`, pageNumber, pageSize, { token });
+  getByCategory: (
+    categoryId: number,
+    pageNumber: number = 1,
+    pageSize: number = 10,
+    token?: string
+  ) => {
+    return apiGetPaginated<BlogResponse>(
+      `${ENDPOINT}/category/${categoryId}`,
+      pageNumber,
+      pageSize,
+      { token }
+    );
   },
 
   // Tạo blog mới
@@ -26,7 +45,9 @@ export const blogApi = {
 
   // Cập nhật blog
   update: (id: number, data: Partial<BlogResponse>, token: string) => {
-    return apiPut<ApiResponse<BlogResponse>>(`${ENDPOINT}/${id}`, data, { token });
+    return apiPut<ApiResponse<BlogResponse>>(`${ENDPOINT}/${id}`, data, {
+      token,
+    });
   },
 
   // Xóa blog
@@ -35,23 +56,22 @@ export const blogApi = {
   },
 
   // Tìm kiếm blog
-  search: (keyword: string, pageNumber: number = 1, pageSize: number = 10, token?: string) => {
+  search: (
+    keyword: string,
+    pageNumber: number = 1,
+    pageSize: number = 10,
+    token?: string
+  ) => {
     return apiGetPaginated<BlogResponse>(ENDPOINT, pageNumber, pageSize, {
       params: { keyword },
       token,
     });
   },
 
-  // Lấy blog theo category
-  getByCategory: (categoryId: number, pageNumber: number = 1, pageSize: number = 6, token?: string) => {
-    return apiGetPaginated<BlogResponse>(ENDPOINT, pageNumber, pageSize, {
-      params: { categoryId },
-      token,
-    });
-  },
-
   // Lấy danh sách categories
   getCategories: (token?: string) => {
-    return apiGet<Array<{ id: number; name: string }>>('/api/BlogCategory', { token });
+    return apiGet<Array<{ id: number; name: string }>>("/api/BlogCategory", {
+      token,
+    });
   },
 };

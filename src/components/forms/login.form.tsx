@@ -21,10 +21,11 @@ import {
 } from "@/components/ui/shadcn/card";
 import { FcGoogle } from "react-icons/fc";
 import { LoginFormData, loginFormSchema } from "@/validations/login.validation";
-import { useAuth } from "@/contexts/auth.context";
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Routes from "@/routes";
+import { useAuth } from "@/providers/auth.provider";
 
 export default function FormLogin() {
   const { login } = useAuth();

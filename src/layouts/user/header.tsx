@@ -43,9 +43,9 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/shadcn/avatar";
-import { useAuth } from "@/contexts/auth.context";
 
 import Routes from "@/routes";
+import { useAuth } from "@/providers/auth.provider";
 
 const UserHeader = () => {
   const [scrolled, setScrolled] = useState(false);

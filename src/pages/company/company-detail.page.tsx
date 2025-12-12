@@ -32,15 +32,15 @@ import {
   ChevronRight,
   MessageSquare,
 } from "lucide-react";
-import { Company, CompanyJob, Review } from "@/types/company.type";
+import type { Company } from "@/types/api.type";
 
 interface CompanyDetailPageProps {
   company: Company;
 }
 
 const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
-  const [isFollowing, setIsFollowing] = useState(company.isFollowing || false);
-  const [selectedJobLevel, setSelectedJobLevel] = useState<string>("all");
+  const [isFollowing, setIsFollowing] = useState(false);
+  const [selectedJobType, setSelectedJobType] = useState<string>("all");
   const [visibleReviews, setVisibleReviews] = useState(3);
 
   const handleFollow = () => {
@@ -51,10 +51,18 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
     setVisibleReviews((prev) => prev + 3);
   };
 
+  // Calculate stats
+  const openJobsCount = company.jobs?.filter(job => job.status === 'open').length || 0;
+  const followersCount = company.follows?.length || 0;
+  const reviewsCount = company.reviews?.length || 0;
+  const averageRating = reviewsCount > 0 
+    ? (company.reviews!.reduce((acc, r) => acc + r.rating, 0) / reviewsCount).toFixed(1)
+    : '0';
+
   const filteredJobs =
-    selectedJobLevel === "all"
-      ? company.jobs
-      : company.jobs?.filter((job) => job.level === selectedJobLevel);
+    selectedJobType === "all"
+      ? company.jobs?.filter(job => job.status === 'open')
+      : company.jobs?.filter((job) => job.status === 'open' && job.type === selectedJobType);
 
   return (
     <div className="min-h-screen bg-background">
@@ -62,12 +70,13 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
       <div className="relative">
         {/* Cover Image */}
         <div className="relative w-full h-64 md:h-80 bg-gradient-to-br from-primary/20 via-primary/10 to-background">
-          {company.coverUrl && (
+          {company.coverImage && (
             <Image
-              src={company.coverUrl}
+              src={company.coverImage}
               alt={`${company.name} cover`}
               fill
               className="object-cover"
+              sizes="100vw"
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
@@ -78,12 +87,13 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
           <Card className="p-6 md:p-8">
             <div className="flex flex-col md:flex-row gap-6">
               {/* Logo */}
-              <div className="relative w-32 h-32 flex-shrink-0 rounded-xl overflow-hidden bg-background border-4 border-background shadow-lg">
+              <div className="relative w-32 h-32 flex-shrink-0 rounded-xl overflow-hidden bg-white border-4 border-background shadow-lg">
                 <Image
-                  src={company.logoUrl}
+                  src={company.avatar || "/logo-company.jpg"}
                   alt={company.name}
                   fill
-                  className="object-cover"
+                  className="object-contain p-3"
+                  sizes="128px"
                 />
               </div>
 
@@ -96,22 +106,22 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                     </h1>
                     <div className="flex flex-wrap items-center gap-3">
                       <Badge variant="default" className="cursor-target">
-                        {company.type}
+                        {company.nationality || 'Việt Nam'}
                       </Badge>
-                      {company.rating && (
+                      {reviewsCount > 0 && (
                         <div className="flex items-center gap-1 text-sm">
                           <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                           <span className="font-semibold">
-                            {company.rating}
+                            {averageRating}
                           </span>
                           <span className="text-muted-foreground">
-                            ({company.reviews} đánh giá)
+                            ({reviewsCount} đánh giá)
                           </span>
                         </div>
                       )}
-                      {company.followers && (
+                      {followersCount > 0 && (
                         <div className="text-sm text-muted-foreground">
-                          {company.followers.toLocaleString()} người theo dõi
+                          {followersCount.toLocaleString()} người theo dõi
                         </div>
                       )}
                     </div>
@@ -141,21 +151,21 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="flex items-center gap-2 text-sm">
                     <MapPin className="h-4 w-4 text-muted-foreground" />
-                    <span>{company.location}</span>
+                    <span>{company.city || company.address || 'Chưa cập nhật'}</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
-                    <Users className="h-4 w-4 text-muted-foreground" />
-                    <span>{company.size} nhân sự</span>
+                    <Building2 className="h-4 w-4 text-muted-foreground" />
+                    <span>{company.country || 'Việt Nam'}</span>
                   </div>
-                  {company.foundedAt && (
+                  {company.foundedYear && (
                     <div className="flex items-center gap-2 text-sm">
                       <Calendar className="h-4 w-4 text-muted-foreground" />
-                      <span>Thành lập {company.foundedAt}</span>
+                      <span>Thành lập {company.foundedYear}</span>
                     </div>
                   )}
                   <div className="flex items-center gap-2 text-sm font-medium text-primary">
                     <Briefcase className="h-4 w-4" />
-                    <span>{company.openJobsCount} vị trí tuyển dụng</span>
+                    <span>{openJobsCount} vị trí tuyển dụng</span>
                   </div>
                 </div>
               </div>
@@ -184,28 +194,8 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
               </CardContent>
             </Card>
 
-            {/* Tech Stack */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Công nghệ sử dụng</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
-                  {company.techStack.map((tech, index) => (
-                    <Badge
-                      key={index}
-                      variant="secondary"
-                      className="text-sm py-1.5 px-3 cursor-target"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Locations */}
-            {company.locations && company.locations.length > 0 && (
+            {/* Location */}
+            {(company.address || company.city) && (
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -214,28 +204,18 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {company.locations.map((location) => (
-                      <div
-                        key={location.id}
-                        className="flex items-start gap-3 p-3 rounded-lg bg-muted/50 hover:bg-muted transition-colors cursor-target"
-                      >
-                        <MapPin className="h-5 w-5 text-primary mt-0.5" />
-                        <div>
-                          <div className="font-medium flex items-center gap-2">
-                            {location.city}
-                            {location.isPrimary && (
-                              <Badge variant="default" className="text-xs">
-                                Văn phòng chính
-                              </Badge>
-                            )}
-                          </div>
-                          <div className="text-sm text-muted-foreground mt-1">
-                            {location.address}
-                          </div>
-                        </div>
+                  <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
+                    <MapPin className="h-5 w-5 text-primary mt-0.5" />
+                    <div>
+                      <div className="font-medium">
+                        {company.city || 'Văn phòng chính'}
                       </div>
-                    ))}
+                      {company.address && (
+                        <div className="text-sm text-muted-foreground mt-1">
+                          {company.address}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -247,26 +227,26 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center gap-2">
                     <Briefcase className="h-5 w-5" />
-                    Vị trí đang tuyển dụng ({company.openJobsCount})
+                    Vị trí đang tuyển dụng ({openJobsCount})
                   </CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
                 {/* Job Filter */}
                 <div className="mb-6">
-                  <Tabs defaultValue="all" onValueChange={setSelectedJobLevel}>
+                  <Tabs defaultValue="all" onValueChange={setSelectedJobType}>
                     <TabsList>
                       <TabsTrigger value="all" className="cursor-target">
                         Tất cả
                       </TabsTrigger>
-                      <TabsTrigger value="Junior" className="cursor-target">
-                        Junior
+                      <TabsTrigger value="full-time" className="cursor-target">
+                        Full-time
                       </TabsTrigger>
-                      <TabsTrigger value="Mid" className="cursor-target">
-                        Middle
+                      <TabsTrigger value="part-time" className="cursor-target">
+                        Part-time
                       </TabsTrigger>
-                      <TabsTrigger value="Senior" className="cursor-target">
-                        Senior
+                      <TabsTrigger value="contract" className="cursor-target">
+                        Contract
                       </TabsTrigger>
                     </TabsList>
                   </Tabs>
@@ -280,7 +260,7 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                         key={job.id}
                         job={job}
                         companyName={company.name}
-                        companyLogo={company.logoUrl}
+                        companyLogo={company.avatar || "/logo-company.jpg"}
                       />
                     ))}
                   </div>
@@ -312,15 +292,6 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                     <span className="line-clamp-1">{company.website}</span>
                   </a>
                 )}
-                {company.email && (
-                  <a
-                    href={`mailto:${company.email}`}
-                    className="flex items-center gap-3 text-sm hover:text-primary transition-colors cursor-target group"
-                  >
-                    <Mail className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
-                    <span>{company.email}</span>
-                  </a>
-                )}
                 {company.phone && (
                   <a
                     href={`tel:${company.phone}`}
@@ -330,27 +301,11 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                     <span>{company.phone}</span>
                   </a>
                 )}
-                {company.facebook && (
-                  <a
-                    href={company.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm hover:text-primary transition-colors cursor-target group"
-                  >
-                    <Facebook className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
-                    <span>Facebook</span>
-                  </a>
-                )}
-                {company.linkedin && (
-                  <a
-                    href={company.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm hover:text-primary transition-colors cursor-target group"
-                  >
-                    <Linkedin className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
-                    <span>LinkedIn</span>
-                  </a>
+                {company.address && (
+                  <div className="flex items-start gap-3 text-sm">
+                    <MapPin className="h-4 w-4 text-muted-foreground mt-0.5" />
+                    <span className="line-clamp-2">{company.address}</span>
+                  </div>
                 )}
               </CardContent>
             </Card>
@@ -386,7 +341,7 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                   <span className="text-sm text-muted-foreground">
                     Vị trí tuyển dụng
                   </span>
-                  <span className="font-semibold">{company.openJobsCount}</span>
+                  <span className="font-semibold">{openJobsCount}</span>
                 </div>
                 <Separator />
                 <div className="flex items-center justify-between">
@@ -394,7 +349,7 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                     Người theo dõi
                   </span>
                   <span className="font-semibold">
-                    {company.followers?.toLocaleString()}
+                    {followersCount.toLocaleString()}
                   </span>
                 </div>
                 <Separator />
@@ -404,7 +359,7 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                   </span>
                   <div className="flex items-center gap-1">
                     <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                    <span className="font-semibold">{company.rating}</span>
+                    <span className="font-semibold">{averageRating}</span>
                   </div>
                 </div>
               </CardContent>
@@ -415,31 +370,25 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <MessageSquare className="h-5 w-5" />
-                  Đánh giá ({company.reviews || 0})
+                  Đánh giá ({reviewsCount})
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {company.reviewList && company.reviewList.length > 0 ? (
+                {company.reviews && company.reviews.length > 0 ? (
                   <div className="space-y-6">
-                    {company.reviewList
+                    {company.reviews
                       .slice(0, visibleReviews)
                       .map((review) => (
                         <div key={review.id} className="flex gap-3">
                           <div className="relative w-8 h-8 flex-shrink-0 rounded-full overflow-hidden bg-muted">
-                            <Image
-                              src={
-                                review.userAvatar ||
-                                "https://github.com/shadcn.png"
-                              }
-                              alt={review.userName}
-                              fill
-                              className="object-cover"
-                            />
+                            <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary font-semibold">
+                              {review.userId.toString().charAt(0)}
+                            </div>
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center justify-between mb-1">
                               <h4 className="font-semibold text-sm">
-                                {review.userName}
+                                User #{review.userId}
                               </h4>
                               <span className="text-xs text-muted-foreground">
                                 {new Date(review.createdAt).toLocaleDateString(
@@ -466,10 +415,10 @@ const CompanyDetailPage = ({ company }: CompanyDetailPageProps) => {
                         </div>
                       ))}
 
-                    {company.reviewList.length > visibleReviews && (
+                    {company.reviews.length > visibleReviews && (
                       <Button
                         variant="outline"
-                        className="w-full text-sm"
+                        className="w-full text-sm cursor-target"
                         onClick={handleLoadMoreReviews}
                       >
                         Xem thêm đánh giá
@@ -496,22 +445,36 @@ const JobCard = ({
   companyName,
   companyLogo,
 }: {
-  job: CompanyJob;
+  job: {
+    id: number;
+    companyId: number;
+    title: string;
+    description: string;
+    type: string;
+    quantity: number;
+    deadline: string;
+    status: string;
+    createdAt: string;
+    updatedAt: string;
+  };
   companyName: string;
   companyLogo: string;
 }) => {
+  const daysLeft = Math.ceil((new Date(job.deadline).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+  
   return (
-    <Link href={`/jobs/${job.slug}`} className="block group cursor-target">
+    <Link href={`/jobs/${job.id}`} className="block group cursor-target">
       <Card className="hover:shadow-md hover:border-primary/50 transition-all duration-300">
         <CardContent className="p-4">
           <div className="flex items-start gap-4">
             {/* Company Logo */}
-            <div className="relative w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-muted">
+            <div className="relative w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-white border">
               <Image
                 src={companyLogo}
                 alt={companyName}
                 fill
-                className="object-cover"
+                className="object-contain p-1"
+                sizes="48px"
               />
             </div>
 
@@ -523,41 +486,29 @@ const JobCard = ({
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground mb-3">
                 <div className="flex items-center gap-1">
-                  <DollarSign className="h-3.5 w-3.5" />
-                  <span>{job.salary}</span>
+                  <Briefcase className="h-3.5 w-3.5" />
+                  <span>{job.type}</span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5" />
-                  <span>{job.location}</span>
+                  <Users className="h-3.5 w-3.5" />
+                  <span>{job.quantity} vị trí</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <Clock className="h-3.5 w-3.5" />
-                  <span>{job.workType}</span>
+                  <span className={daysLeft < 7 ? 'text-red-500 font-medium' : ''}>
+                    {daysLeft > 0 ? `Còn ${daysLeft} ngày` : 'Hết hạn'}
+                  </span>
                 </div>
-                {job.applications && (
-                  <div className="flex items-center gap-1">
-                    <Users className="h-3.5 w-3.5" />
-                    <span>{job.applications} ứng viên</span>
-                  </div>
-                )}
               </div>
 
+              <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
+                {job.description}
+              </p>
+
               <div className="flex items-center justify-between">
-                <div className="flex flex-wrap gap-1.5">
-                  <Badge variant="outline" className="text-xs">
-                    {job.level}
-                  </Badge>
-                  {job.techStack.slice(0, 3).map((tech, index) => (
-                    <Badge key={index} variant="secondary" className="text-xs">
-                      {tech}
-                    </Badge>
-                  ))}
-                  {job.techStack.length > 3 && (
-                    <Badge variant="secondary" className="text-xs">
-                      +{job.techStack.length - 3}
-                    </Badge>
-                  )}
-                </div>
+                <Badge variant="outline" className="text-xs">
+                  {job.status === 'open' ? 'Đang tuyển' : 'Đã đóng'}
+                </Badge>
 
                 <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
               </div>

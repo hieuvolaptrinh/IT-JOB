@@ -40,7 +40,6 @@ const JobsPage = () => {
   async function fetchSkills() {
     try {
       const response = await skillApi.getAll(1, 20);
-      console.log("📦 Skills Response:", response);
       setSkills(response.data);
     } catch (err) {
       console.error("❌ Error fetching skills:", err);
@@ -50,7 +49,16 @@ const JobsPage = () => {
   async function fetchJobs(page: number) {
     try {
       setLoading(true);
-      const response = await jobApi.getAll(page, pageSize);
+      
+      let response;
+      if (selectedSkill === null) {
+        // Lấy tất cả jobs
+        response = await jobApi.getAll(page, pageSize);
+      } else {
+        // Lấy jobs theo skill
+        response = await jobApi.getBySkill(selectedSkill, page, pageSize);
+      }
+      
       setJobs(response.data);
       setTotalPages(response.totalPages);
     } catch (err) {

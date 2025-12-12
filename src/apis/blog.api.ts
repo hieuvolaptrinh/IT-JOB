@@ -1,7 +1,7 @@
-import { apiPost, apiPut, apiDelete, apiGetPaginated, apiGetById } from './api';
+import { apiGet, apiPost, apiPut, apiDelete, apiGetPaginated, apiGetById } from './api';
 import type { ApiResponse, BlogResponse } from '@/types/api.type';
 
-const ENDPOINT = '/api/Blogs';
+const ENDPOINT = '/api/Blog';
 
 export const blogApi = {
   // Lấy danh sách blog
@@ -40,5 +40,18 @@ export const blogApi = {
       params: { keyword },
       token,
     });
+  },
+
+  // Lấy blog theo category
+  getByCategory: (categoryId: number, pageNumber: number = 1, pageSize: number = 6, token?: string) => {
+    return apiGetPaginated<BlogResponse>(ENDPOINT, pageNumber, pageSize, {
+      params: { categoryId },
+      token,
+    });
+  },
+
+  // Lấy danh sách categories
+  getCategories: (token?: string) => {
+    return apiGet<Array<{ id: number; name: string }>>('/api/BlogCategory', { token });
   },
 };

@@ -20,11 +20,9 @@ function JobToday() {
       try {
         setLoading(true);
         const response = await jobApi.getToday();
-        console.log("📦 Today Jobs Response:", response);
         setJobs(response);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Không thể tải công việc");
-        console.error("❌ Error fetching today jobs:", err);
       } finally {
         setLoading(false);
       }

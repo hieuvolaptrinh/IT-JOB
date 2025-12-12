@@ -29,14 +29,12 @@ export default function JobDetailPage({ jobId }: Props) {
       try {
         setLoading(true);
         const response = await jobApi.getById(Number(jobId));
-        console.log("📦 Full Response:", response);
         
         // Response chính là JobResponse object sau khi transform
         // Không có .data vì apiGetById đã unwrap rồi
         setJobData(response as any);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Không thể tải chi tiết công việc");
-        console.error("❌ Error:", err);
       } finally {
         setLoading(false);
       }

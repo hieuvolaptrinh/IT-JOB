@@ -22,8 +22,6 @@ function FeaturedCompanies() {
       try {
         setLoading(true);
         const response = await companyApi.getAll(1, 10);
-        console.log("📦 API Response:", response);
-        console.log("📊 Companies data:", response.data);
         
         // Xử lý data có thể là array hoặc object với $values
         const companiesData = Array.isArray(response.data) 
@@ -33,7 +31,6 @@ function FeaturedCompanies() {
         setCompanies(companiesData);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Không thể tải dữ liệu công ty");
-        console.error("Error fetching companies:", err);
       } finally {
         setLoading(false);
       }

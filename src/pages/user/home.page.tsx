@@ -8,7 +8,6 @@ import QuickSearchSection from "@/sections/user/home/quick-search.section";
 import SearchBar from "@/components/ui/customs/search-bar";
 import VantaGlobe from "@/components/ui/customs/tech-background";
 import TextRotator from "@/components/ui/customs/text-rotater";
-import { jobToday } from "@/types/test.type";
 
 function HomePage() {
   return (
@@ -37,7 +36,7 @@ function HomePage() {
             <FeatureHr />
           </div>
           <div className="mt-20">
-            <JobToday jobs={jobToday} slidesPerView={3} />
+            <JobToday />
           </div>
           <div className="mt-20">
             <NewestJob />

@@ -1,6 +1,6 @@
 import type { ApiResponse, ResponseData } from '@/types/api.type';
 
-const BE_ENDPOINT = process.env.NEXT_PUBLIC_BE_ENDPOINT || 'https://localhost:7030';
+const BE_ENDPOINT = process.env.NEXT_PUBLIC_BE_ENDPOINT;
 
 interface ApiConfig extends RequestInit {
   params?: Record<string, string | number | boolean>;
@@ -71,6 +71,7 @@ function transformDotNetResponse(obj: any): any {
 export async function apiGet<T>(endpoint: string, config?: ApiConfig): Promise<T> {
   const url = buildURL(endpoint, config?.params);
   
+  
   const headers: HeadersInit = {
     'Content-Type': 'application/json',
     ...config?.headers,
@@ -91,6 +92,7 @@ export async function apiGet<T>(endpoint: string, config?: ApiConfig): Promise<T
     const result = await handleResponse<T>(response);
     return result;
   } catch (error) {
+    console.error('❌ API GET Error:', error);
     throw new Error(`Failed to fetch: ${error instanceof Error ? error.message : 'Network error'}`);
   }
 }
@@ -208,6 +210,6 @@ export async function apiGetById<T>(
   endpoint: string,
   id: number,
   config?: ApiConfig
-): Promise<ApiResponse<T>> {
-  return apiGet<ApiResponse<T>>(`${endpoint}/${id}`, config);
+): Promise<T> {
+  return apiGet<T>(`${endpoint}/${id}`, config);
 }

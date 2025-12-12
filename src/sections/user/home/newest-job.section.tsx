@@ -1,7 +1,4 @@
 "use client";
-
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -20,7 +17,6 @@ export default function NewestJob() {
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
   const pageSize = 9;
 
   useEffect(() => {
@@ -31,23 +27,15 @@ export default function NewestJob() {
     try {
       setLoading(true);
       const response = await jobApi.getAll(page, pageSize);
-      console.log("📦 Jobs Response:", response);
       setJobs(response.data);
       setTotalPages(response.totalPages);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể tải công việc");
-      console.error("❌ Error fetching jobs:", err);
     } finally {
       setLoading(false);
     }
   }
 
-  const handleSlideChange = (swiper: SwiperType) => {
-    const newPage = swiper.realIndex + 1;
-    if (newPage !== currentPage) {
-      setCurrentPage(newPage);
-    }
-  };
 
   if (loading) {
     return (

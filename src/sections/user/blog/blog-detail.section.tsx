@@ -38,11 +38,9 @@ function BlogDetailSection({ id }: BlogDetailSectionProps) {
         setLoading(true);
         setError(null);
         const response = await blogApi.getById(Number(id));
-        console.log("📦 Blog Detail Response:", response);
         setPost(response);
       } catch (err) {
         console.error("❌ Error fetching blog detail:", err);
-        setError("Không thể tải bài viết. Vui lòng thử lại sau.");
       } finally {
         setLoading(false);
       }

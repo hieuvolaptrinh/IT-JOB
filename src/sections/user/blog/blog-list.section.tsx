@@ -28,7 +28,6 @@ function BlogListSection() {
     async function fetchCategories() {
       try {
         const response = await blogApi.getCategories();
-        console.log("📦 Categories Response:", response);
         setCategories(response);
       } catch (err) {
         console.error("❌ Error fetching categories:", err);
@@ -50,7 +49,6 @@ function BlogListSection() {
           response = await blogApi.getByCategory(selectedCategoryId, currentPage, postsPerPage);
         }
         
-        console.log("📦 Blogs Response:", response);
         setBlogs(response.data);
         setTotalPages(response.totalPages);
       } catch (err) {

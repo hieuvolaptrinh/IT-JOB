@@ -36,7 +36,6 @@ export default function JobDetailPage({ jobId }: Props) {
         setJobData(response as any);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Không thể tải chi tiết công việc");
-        console.error("❌ Error:", err);
       } finally {
         setLoading(false);
       }

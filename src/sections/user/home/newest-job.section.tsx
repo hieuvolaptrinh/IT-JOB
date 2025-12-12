@@ -31,12 +31,10 @@ export default function NewestJob() {
     try {
       setLoading(true);
       const response = await jobApi.getAll(page, pageSize);
-      console.log("📦 Jobs Response:", response);
       setJobs(response.data);
       setTotalPages(response.totalPages);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể tải công việc");
-      console.error("❌ Error fetching jobs:", err);
     } finally {
       setLoading(false);
     }

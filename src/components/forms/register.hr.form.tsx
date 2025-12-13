@@ -35,7 +35,7 @@ import {
 import { useAuth } from "@/providers/auth.provider";
 import { locationApi } from "@/apis/location.api";
 import type { ProvinceResponse, WardResponse } from "@/types/api.type";
-import { Textarea } from "../ui/textarea";
+import { Textarea } from "../ui/shadcn/textarea";
 
 export default function FormRegisterHR() {
   const { registerHR } = useAuth();

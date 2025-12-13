@@ -2,11 +2,6 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-<<<<<<< HEAD
-=======
-import { useState } from "react";
->>>>>>> b44be44dc5adfe217d24cc69d6457d6b4753f4f9
 import { useRouter } from "next/navigation";
 import {
   Form,
@@ -39,6 +34,7 @@ import {
 } from "@/validations/register.validation";
 import { useAuth } from "@/providers/auth.provider";
 import Routes from "@/routes";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 export default function FormRegister() {
   const { registerUser } = useAuth();
@@ -65,7 +61,7 @@ export default function FormRegister() {
     const result = await registerUser(values);
 
     if (result.success) {
-      router.push(Routes.home);
+      router.push(Routes.login);
     } else {
       setError(result.error || "Đăng ký thất bại. Vui lòng thử lại.");
     }
@@ -149,14 +145,12 @@ export default function FormRegister() {
                 </FormItem>
               )}
             />
-
             {/* Error Message */}
             {error && (
               <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/20">
                 <p className="text-sm text-destructive">{error}</p>
               </div>
             )}
-
             {/* Submit */}
             <Button
               type="submit"

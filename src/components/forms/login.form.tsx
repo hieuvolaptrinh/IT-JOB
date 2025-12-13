@@ -46,20 +46,12 @@ export default function FormLogin() {
 
     const result = await login(values.email, values.password);
 
-<<<<<<< HEAD
-    if (success) {
-      alert("Đăng nhập thành công!")
-      router.push(Routes.home);
-    } else {
-      setError("Email hoặc mật khẩu không đúng");
-=======
     if (result.success && result.role) {
       // Redirect based on role
       const redirectPath = getRedirectPath(result.role);
       router.push(redirectPath);
     } else {
       setError(result.error || "Email hoặc mật khẩu không đúng");
->>>>>>> b44be44dc5adfe217d24cc69d6457d6b4753f4f9
     }
 
     setIsLoading(false);

@@ -62,6 +62,7 @@ export default function JobDetailPage({ jobId }: Props) {
   }
 
   const jobHeaderData = {
+    id: jobData.id,
     title: jobData.title,
     company: jobData.company?.name || "",
     logo: jobData.company?.avatar || "/logo-company.jpg",
@@ -148,7 +149,11 @@ export default function JobDetailPage({ jobId }: Props) {
 
           {/* Right Content */}
           <div className="lg:col-span-1">
-            <CompanyInfo company={companyInfoData} />
+            <CompanyInfo 
+              jobId={jobData.id}
+              jobTitle={jobData.title}
+              company={companyInfoData} 
+            />
           </div>
         </div>
       </div>

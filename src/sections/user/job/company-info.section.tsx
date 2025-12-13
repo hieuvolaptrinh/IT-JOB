@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Card,
   CardContent,
@@ -17,8 +19,11 @@ import {
   ExternalLink,
 } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 interface CompanyInfoProps {
+  jobId?: number;
+  jobTitle?: string;
   company?: {
     name: string;
     logo: string;
@@ -33,7 +38,9 @@ interface CompanyInfoProps {
   };
 }
 
-const CompanyInfo = ({ company }: CompanyInfoProps) => {
+const CompanyInfo = ({ jobId, jobTitle, company }: CompanyInfoProps) => {
+  const router = useRouter();
+  
   const defaultCompany = {
     name: "CÔNG TY TNHH L.C.S",
     logo: "/logo-company.jpg",
@@ -49,6 +56,17 @@ const CompanyInfo = ({ company }: CompanyInfoProps) => {
   };
 
   const comp = company || defaultCompany;
+
+  const handleApply = () => {
+    if (jobId) {
+      const params = new URLSearchParams({
+        jobId: jobId.toString(),
+        jobTitle: jobTitle || "Vị trí tuyển dụng",
+        companyName: comp.name,
+      });
+      router.push(`/jobs/apply?${params.toString()}`);
+    }
+  };
 
   return (
     <Card className="sticky top-6">
@@ -138,7 +156,12 @@ const CompanyInfo = ({ company }: CompanyInfoProps) => {
           </div>
         </div>
 
-        <Button className="cursor-target w-full" size="lg">
+        <Button 
+          className="cursor-target w-full" 
+          size="lg"
+          onClick={handleApply}
+          disabled={!jobId}
+        >
           Ứng tuyển ngay
         </Button>
 

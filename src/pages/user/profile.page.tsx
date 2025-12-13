@@ -57,16 +57,6 @@ export default function ProfilePage() {
 
   // State for lightbox
   const [lightboxOpen, setLightboxOpen] = useState(false);
-<<<<<<< HEAD
-  const [lightboxImages, setLightboxImages] = useState<string[]>([]);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [userPosts, setUserPosts] = useState<Post[]>(
-    mockPosts.map((p) => ({
-      ...p,
-      author: user?.fullName || p.author,
-      avatar: user?.avatar || p.avatar,
-    }))
-=======
   const [lightboxMedia, setLightboxMedia] = useState<AttachmentResponse[]>([]);
   const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
 
@@ -105,7 +95,6 @@ export default function ProfilePage() {
     loadMorePosts,
     hasMorePosts,
     postsLoading
->>>>>>> b44be44dc5adfe217d24cc69d6457d6b4753f4f9
   );
 
   // Handle avatar upload
@@ -330,89 +319,7 @@ export default function ProfilePage() {
     );
   }
 
-<<<<<<< HEAD
-  const handleLikePost = (postId: number) => {
-    setUserPosts(
-      userPosts.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              liked: !post.liked,
-              likes: post.liked ? post.likes - 1 : post.likes + 1,
-            }
-          : post
-      )
-    );
-  };
-
-  const handleToggleComments = (postId: number) => {
-    setUserPosts(
-      userPosts.map((post) =>
-        post.id === postId
-          ? { ...post, showComments: !post.showComments }
-          : post
-      )
-    );
-  };
-
-  const handleAddComment = (postId: number, content: string) => {
-    const commentText = content.trim();
-    if (!commentText) return;
-
-    const newCommentObj: Comment = {
-      id: Date.now(),
-      author: user.fullName,
-      avatar:
-        user.avatar || "https://api.dicebear.com/7.x/avataaars/svg?seed=User",
-      content: commentText,
-      timestamp: "Vừa xong",
-      likes: 0,
-    };
-
-    setUserPosts(
-      userPosts.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              comments: [...post.comments, newCommentObj],
-              showComments: true,
-            }
-          : post
-      )
-    );
-  };
-
-  const openLightbox = (images: string[], startIndex: number = 0) => {
-    setLightboxImages(images);
-    setCurrentImageIndex(startIndex);
-    setLightboxOpen(true);
-  };
-
-  const closeLightbox = () => {
-    setLightboxOpen(false);
-  };
-
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % lightboxImages.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex(
-      (prev) => (prev - 1 + lightboxImages.length) % lightboxImages.length
-    );
-  };
-
-  const photos = [
-    "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400",
-    "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400",
-    "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=400",
-    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400",
-    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400",
-    "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400",
-  ];
-=======
   const displayMedia = showAllMedia ? media : media.slice(0, 6);
->>>>>>> b44be44dc5adfe217d24cc69d6457d6b4753f4f9
 
   return (
     <div className="min-h-screen bg-background">
@@ -484,11 +391,7 @@ export default function ProfilePage() {
                   <Avatar className="h-48 w-48 border-4 border-background shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105">
                     <AvatarImage src={user.avatar} alt={user.fullName} />
                     <AvatarFallback className="text-5xl bg-primary text-primary-foreground">
-<<<<<<< HEAD
-                      {user.fullName.charAt(0).toUpperCase()}
-=======
                       {user.fullName?.charAt(0)}
->>>>>>> b44be44dc5adfe217d24cc69d6457d6b4753f4f9
                     </AvatarFallback>
                   </Avatar>
                   <div
@@ -677,11 +580,7 @@ export default function ProfilePage() {
                 <div className="flex gap-3">
                   <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
                     <AvatarImage src={user.avatar} />
-<<<<<<< HEAD
-                    <AvatarFallback>{user.fullName.charAt(0)}</AvatarFallback>
-=======
                     <AvatarFallback>{user.fullName?.charAt(0)}</AvatarFallback>
->>>>>>> b44be44dc5adfe217d24cc69d6457d6b4753f4f9
                   </Avatar>
                   <textarea
                     placeholder="Bạn đang nghĩ gì?"
@@ -784,21 +683,6 @@ export default function ProfilePage() {
             </Card>
 
             {/* Posts List */}
-<<<<<<< HEAD
-            {userPosts.map((post, index) => (
-              <PostCard
-                key={post.id}
-                post={post}
-                index={index}
-                currentUserAvatar={user.avatar}
-                currentUserName={user.fullName}
-                onLikePost={handleLikePost}
-                onToggleComments={handleToggleComments}
-                onAddComment={handleAddComment}
-                onOpenLightbox={openLightbox}
-              />
-            ))}
-=======
             {postsLoading && posts.length === 0 ? (
               <div className="flex justify-center py-8">
                 <Loader2 className="h-8 w-8 animate-spin" />
@@ -830,7 +714,6 @@ export default function ProfilePage() {
                 </div>
               </>
             )}
->>>>>>> b44be44dc5adfe217d24cc69d6457d6b4753f4f9
           </div>
         </div>
       </div>

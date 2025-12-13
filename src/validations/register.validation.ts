@@ -9,15 +9,8 @@ export const RegisterFormSchema = z.object({
     .min(10, { message: "Số điện thoại không hợp lệ" })
     .max(15, { message: "Số điện thoại quá dài" }),
   password: z.string().min(6, { message: "Mật khẩu ít nhất 6 ký tự" }),
-<<<<<<< HEAD
-  gender: z.enum(["male", "female", "other"], { 
-    message: "Vui lòng chọn giới tính" 
-  }),
-  dateOfBirth: z.string().min(1, { message: "Vui lòng chọn ngày sinh" }),
-=======
   gender: z.string().optional(),
   dateOfBirth: z.string().optional(),
->>>>>>> b44be44dc5adfe217d24cc69d6457d6b4753f4f9
 });
 
 export type RegisterFormData = z.infer<typeof RegisterFormSchema>;

@@ -1,3 +1,5 @@
+"use client";
+
 import { Badge } from "@/components/ui/shadcn/badge";
 import { Button } from "@/components/ui/shadcn/button";
 import { Card, CardContent } from "@/components/ui/shadcn/card";
@@ -11,9 +13,11 @@ import {
   Share2,
 } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 interface JobHeaderProps {
   job?: {
+    id?: number;
     title: string;
     company: string;
     logo: string;
@@ -27,6 +31,8 @@ interface JobHeaderProps {
 }
 
 const CompanyJobInfo = ({ job }: JobHeaderProps) => {
+  const router = useRouter();
+  
   const defaultJob = {
     title: "Flutter Mobile Apps Developer (Android, iOS, Dart)",
     company: "CÔNG TY TNHH L.C.S",
@@ -40,6 +46,17 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
   };
 
   const jobInfo = job || defaultJob;
+
+  const handleApply = () => {
+    if (jobInfo.id) {
+      const params = new URLSearchParams({
+        jobId: jobInfo.id.toString(),
+        jobTitle: jobInfo.title,
+        companyName: jobInfo.company,
+      });
+      router.push(`/jobs/apply?${params.toString()}`);
+    }
+  };
 
   return (
     <Card className="mb-8 overflow-hidden border-0 shadow-lg bg-gradient-to-r from-background via-background to-accent/10">
@@ -116,7 +133,11 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
 
           {/* Action Buttons */}
           <div className="flex flex-col lg:flex-row gap-3 lg:items-start">
-            <Button size="lg" className="cursor-target lg:min-w-[140px]">
+            <Button 
+              size="lg" 
+              className="cursor-target lg:min-w-[140px]"
+              onClick={handleApply}
+            >
               Ứng tuyển ngay
             </Button>
             <div className="flex gap-2">

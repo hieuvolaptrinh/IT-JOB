@@ -3,7 +3,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authApi } from "@/apis/auth.api";
-import type { UserResponse } from "@/types/api.type";
 
 interface User {
   id: number;

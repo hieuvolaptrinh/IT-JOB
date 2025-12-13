@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   ThumbsUp,
   MessageCircle,
@@ -9,6 +9,11 @@ import {
   Heart,
   Send,
   Loader2,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ImageIcon,
+  Play,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/shadcn/card";
 import {
@@ -18,6 +23,7 @@ import {
 } from "@/components/ui/shadcn/avatar";
 import { Button } from "@/components/ui/shadcn/button";
 import { Separator } from "@/components/ui/shadcn/separator";
+import { Dialog, DialogContent } from "@/components/ui/shadcn/dialog";
 import type {
   FullPostResponse,
   CommentResponse,
@@ -62,7 +68,6 @@ interface PostCardProps {
   onLikePost: (postId: number) => void;
   onToggleComments: (postId: number) => void;
   onAddComment: (postId: number, content: string) => void;
-  onOpenLightbox?: (images: string[], startIndex: number) => void;
   onLoadMoreComments?: (postId: number) => Promise<void>;
   loadingComments?: boolean;
 }
@@ -75,12 +80,55 @@ export default function PostCard({
   onLikePost,
   onToggleComments,
   onAddComment,
-  onOpenLightbox,
   onLoadMoreComments,
   loadingComments = false,
 }: PostCardProps) {
   const [commentInput, setCommentInput] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Lightbox state
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxMedia, setLightboxMedia] = useState<
+    { url: string; type: "image" | "video" }[]
+  >([]);
+  const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
+
+  // Comment attachment state
+  const [commentAttachments, setCommentAttachments] = useState<File[]>([]);
+  const attachmentInputRef = useRef<HTMLInputElement>(null);
+
+  // Open lightbox
+  const openLightbox = (
+    media: { url: string; type: "image" | "video" }[],
+    startIndex: number = 0
+  ) => {
+    setLightboxMedia(media);
+    setCurrentMediaIndex(startIndex);
+    setLightboxOpen(true);
+  };
+
+  // Navigate lightbox
+  const nextMedia = () => {
+    setCurrentMediaIndex((prev) => (prev + 1) % lightboxMedia.length);
+  };
+
+  const prevMedia = () => {
+    setCurrentMediaIndex(
+      (prev) => (prev - 1 + lightboxMedia.length) % lightboxMedia.length
+    );
+  };
+
+  // Handle attachment selection
+  const handleAttachmentSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length > 0) {
+      setCommentAttachments((prev) => [...prev, ...files].slice(0, 4));
+    }
+  };
+
+  const removeAttachment = (index: number) => {
+    setCommentAttachments((prev) => prev.filter((_, i) => i !== index));
+  };
 
   // Helper function to check if post is API format
   const isApiPost = (
@@ -224,12 +272,19 @@ export default function PostCard({
 
         {/* Video */}
         {normalizedPost.video && (
-          <div className="rounded-lg overflow-hidden mb-4 group cursor-target max-h-[400px] relative">
+          <div
+            className="rounded-lg overflow-hidden mb-4 group cursor-target max-h-[400px] relative"
+            onClick={() =>
+              openLightbox([{ url: normalizedPost.video!, type: "video" }], 0)
+            }
+          >
             <video
               src={normalizedPost.video}
-              controls
               className="w-full h-full object-cover"
             />
+            <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <Play className="h-16 w-16 text-white" />
+            </div>
           </div>
         )}
 
@@ -253,10 +308,13 @@ export default function PostCard({
               {normalizedPost.images.slice(0, 5).map((img, imgIdx) => (
                 <div
                   key={imgIdx}
-                  onClick={() =>
-                    onOpenLightbox &&
-                    onOpenLightbox(normalizedPost.images!, imgIdx)
-                  }
+                  onClick={() => {
+                    const allMedia = normalizedPost.images!.map((url) => ({
+                      url,
+                      type: "image" as const,
+                    }));
+                    openLightbox(allMedia, imgIdx);
+                  }}
                   className={`relative rounded-lg overflow-hidden group cursor-target max-h-[300px] ${
                     normalizedPost.images!.length === 3 && imgIdx === 0
                       ? "col-span-2"
@@ -272,12 +330,14 @@ export default function PostCard({
                   />
                   {normalizedPost.images!.length > 3 && imgIdx === 2 && (
                     <div
-                      className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white hover:bg-black/70 transition-colors duration-300"
+                      className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white hover:bg-black/70 transition-colors duration-300 cursor-target"
                       onClick={(e) => {
                         e.stopPropagation();
-                        if (onOpenLightbox) {
-                          onOpenLightbox(normalizedPost.images!, 0);
-                        }
+                        const allMedia = normalizedPost.images!.map((url) => ({
+                          url,
+                          type: "image" as const,
+                        }));
+                        openLightbox(allMedia, 0);
                       }}
                     >
                       <span className="text-4xl font-bold">
@@ -463,39 +523,172 @@ export default function PostCard({
                 <AvatarImage src={currentUserAvatar} />
                 <AvatarFallback>{currentUserName.charAt(0)}</AvatarFallback>
               </Avatar>
-              <div className="flex-1 flex gap-2">
-                <input
-                  type="text"
-                  placeholder="Viết bình luận..."
-                  value={commentInput}
-                  onChange={(e) => setCommentInput(e.target.value)}
-                  onKeyPress={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault();
-                      handleAddComment();
-                    }
-                  }}
-                  disabled={isSubmitting}
-                  className="cursor-target flex-1 rounded-full border border-input bg-muted px-4 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:border-primary/50 transition-all duration-300 disabled:opacity-50"
-                />
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={handleAddComment}
-                  disabled={isSubmitting || !commentInput.trim()}
-                  className="cursor-target rounded-full hover:bg-primary hover:text-primary-foreground hover:scale-110 transition-all duration-300"
-                >
-                  {isSubmitting ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Send className="h-4 w-4" />
-                  )}
-                </Button>
+              <div className="flex-1 space-y-2">
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Viết bình luận..."
+                    value={commentInput}
+                    onChange={(e) => setCommentInput(e.target.value)}
+                    onKeyPress={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        handleAddComment();
+                      }
+                    }}
+                    disabled={isSubmitting}
+                    className="cursor-target flex-1 rounded-full border border-input bg-muted px-4 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:border-primary/50 transition-all duration-300 disabled:opacity-50"
+                  />
+                  <input
+                    ref={attachmentInputRef}
+                    type="file"
+                    accept="image/*,video/*"
+                    multiple
+                    onChange={handleAttachmentSelect}
+                    className="hidden"
+                  />
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => attachmentInputRef.current?.click()}
+                    disabled={isSubmitting}
+                    className="cursor-target rounded-full hover:bg-accent hover:scale-110 transition-all duration-300"
+                    title="Đính kèm ảnh/video"
+                  >
+                    <ImageIcon className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={handleAddComment}
+                    disabled={isSubmitting || !commentInput.trim()}
+                    className="cursor-target rounded-full hover:bg-primary hover:text-primary-foreground hover:scale-110 transition-all duration-300"
+                  >
+                    {isSubmitting ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Send className="h-4 w-4" />
+                    )}
+                  </Button>
+                </div>
+                {/* Selected Attachments Preview */}
+                {commentAttachments.length > 0 && (
+                  <div className="flex gap-2 flex-wrap">
+                    {commentAttachments.map((file, idx) => (
+                      <div key={idx} className="relative group">
+                        <img
+                          src={URL.createObjectURL(file)}
+                          alt={`Attachment ${idx + 1}`}
+                          className="w-16 h-16 object-cover rounded-lg"
+                        />
+                        <button
+                          onClick={() => removeAttachment(idx)}
+                          className="cursor-target absolute -top-2 -right-2 bg-destructive text-destructive-foreground rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>
         )}
       </CardContent>
+
+      {/* Lightbox Dialog */}
+      <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
+        <DialogContent className="max-w-[90vw] max-h-[90vh] p-0 bg-black/95 border-none">
+          <div className="relative flex items-center justify-center min-h-[60vh]">
+            {/* Close button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setLightboxOpen(false)}
+              className="cursor-target absolute top-4 right-4 z-50 text-white hover:bg-white/20 rounded-full"
+            >
+              <X className="h-6 w-6" />
+            </Button>
+
+            {/* Navigation arrows */}
+            {lightboxMedia.length > 1 && (
+              <>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={prevMedia}
+                  className="cursor-target absolute left-4 z-50 text-white hover:bg-white/20 rounded-full"
+                >
+                  <ChevronLeft className="h-8 w-8" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={nextMedia}
+                  className="cursor-target absolute right-4 z-50 text-white hover:bg-white/20 rounded-full"
+                >
+                  <ChevronRight className="h-8 w-8" />
+                </Button>
+              </>
+            )}
+
+            {/* Media content */}
+            <div className="flex items-center justify-center p-8">
+              {lightboxMedia[currentMediaIndex]?.type === "video" ? (
+                <video
+                  src={lightboxMedia[currentMediaIndex]?.url}
+                  controls
+                  autoPlay
+                  className="max-w-full max-h-[80vh] rounded-lg"
+                />
+              ) : (
+                <img
+                  src={lightboxMedia[currentMediaIndex]?.url}
+                  alt={`Media ${currentMediaIndex + 1}`}
+                  className="max-w-full max-h-[80vh] object-contain rounded-lg"
+                />
+              )}
+            </div>
+
+            {/* Thumbnails */}
+            {lightboxMedia.length > 1 && (
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                {lightboxMedia.map((media, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setCurrentMediaIndex(idx)}
+                    className={`cursor-target w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${
+                      idx === currentMediaIndex
+                        ? "border-primary scale-110"
+                        : "border-transparent opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    {media.type === "video" ? (
+                      <div className="w-full h-full bg-muted flex items-center justify-center">
+                        <Play className="h-6 w-6" />
+                      </div>
+                    ) : (
+                      <img
+                        src={media.url}
+                        alt={`Thumbnail ${idx + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Counter */}
+            {lightboxMedia.length > 1 && (
+              <div className="absolute top-4 left-1/2 -translate-x-1/2 text-white text-sm bg-black/50 px-3 py-1 rounded-full">
+                {currentMediaIndex + 1} / {lightboxMedia.length}
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </Card>
   );
 }

@@ -691,14 +691,6 @@ export default function ProfilePage() {
                     onLikePost={handleLikePost}
                     onToggleComments={handleToggleComments}
                     onAddComment={handleAddComment}
-                    onOpenLightbox={(images, startIndex) => {
-                      const mediaItems = images.map((url, i) => ({
-                        id: i,
-                        fileUrl: url,
-                        fileType: "image",
-                      }));
-                      openLightbox(mediaItems, startIndex);
-                    }}
                   />
                 ))}
                 <div ref={loadMoreRef} className="py-4 flex justify-center">

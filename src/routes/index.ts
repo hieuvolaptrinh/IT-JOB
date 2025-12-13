@@ -4,6 +4,7 @@ const Routes = {
   contact: "/contact",
   login: "/login",
   register: "/register",
+  registerHR: "/register/hr",
 
   // User routes
   profile: "/profile",
@@ -16,6 +17,23 @@ const Routes = {
   dashboardSavedJobs: "/dashboard/saved-jobs",
   dashboardMessages: "/dashboard/messages",
   dashboardSettings: "/dashboard/settings",
+
+  // HR routes (employer)
+  hr: "/hr",
+  hrDashboard: "/hr/dashboard",
+  hrJobs: "/hr/jobs",
+  hrJobCreate: "/hr/jobs/create",
+  hrCandidates: "/hr/candidates",
+  hrCompany: "/hr/company",
+  hrSettings: "/hr/settings",
+
+  // Admin routes
+  admin: "/admin",
+  adminDashboard: "/admin/dashboard",
+  adminUsers: "/admin/users",
+  adminCompanies: "/admin/companies",
+  adminJobs: "/admin/jobs",
+  adminSettings: "/admin/settings",
 
   // Job routes
   jobs: "/jobs",

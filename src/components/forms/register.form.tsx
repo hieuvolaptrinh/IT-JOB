@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+<<<<<<< HEAD
+=======
+import { useState } from "react";
+>>>>>>> b44be44dc5adfe217d24cc69d6457d6b4753f4f9
 import { useRouter } from "next/navigation";
 import {
   Form,
@@ -33,11 +37,14 @@ import {
   RegisterFormData,
   RegisterFormSchema,
 } from "@/validations/register.validation";
+import { useAuth } from "@/providers/auth.provider";
+import Routes from "@/routes";
 
 export default function FormRegister() {
+  const { registerUser } = useAuth();
   const router = useRouter();
+  const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const form = useForm<RegisterFormData>({
     resolver: zodResolver(RegisterFormSchema),
@@ -46,27 +53,24 @@ export default function FormRegister() {
       email: "",
       phone: "",
       password: "",
-      gender: "male",
+      gender: "",
       dateOfBirth: "",
     },
   });
 
   const onSubmit = async (values: RegisterFormData) => {
-    try {
-      setIsLoading(true);
-      setError(null);
+    setError("");
+    setIsLoading(true);
 
-      const response = await authApi.register(values);
+    const result = await registerUser(values);
 
-      if (response.success) {
-        alert("Đăng kí thành công! Vui lòng đăng nhập")
-        router.push("/login");
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Đăng ký thất bại");
-    } finally {
-      setIsLoading(false);
+    if (result.success) {
+      router.push(Routes.home);
+    } else {
+      setError(result.error || "Đăng ký thất bại. Vui lòng thử lại.");
     }
+
+    setIsLoading(false);
   };
 
   const handleGoogleRegister = () => {
@@ -75,23 +79,16 @@ export default function FormRegister() {
   };
 
   return (
-    <Card className="w-full max-w-md p-4 bg-white/70 dark:bg-gray-900/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700 shadow-xl rounded-2xl">
-      <CardHeader className="pb-3">
-        <CardTitle className="text-xl font-bold text-center text-gray-900 dark:text-gray-100">
-          Đăng ký
+    <Card className="w-full max-w-md p-6 bg-white/70 dark:bg-gray-900/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700 shadow-xl rounded-2xl">
+      <CardHeader>
+        <CardTitle className="text-2xl font-bold text-center text-gray-900 dark:text-gray-100">
+          Đăng ký Ứng viên
         </CardTitle>
       </CardHeader>
 
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            {/* Error Message */}
-            {error && (
-              <div className="p-2 text-sm text-red-600 bg-red-50 dark:bg-red-900/20 dark:text-red-400 rounded-lg">
-                {error}
-              </div>
-            )}
-
             {/* Full Name */}
             <FormField
               control={form.control}
@@ -153,51 +150,18 @@ export default function FormRegister() {
               )}
             />
 
-            {/* Gender & Date of Birth - Grid 2 columns */}
-            <div className="grid grid-cols-2 gap-3">
-              <FormField
-                control={form.control}
-                name="gender"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-sm">Giới tính</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger className="h-9">
-                          <SelectValue placeholder="Chọn" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="male">Nam</SelectItem>
-                        <SelectItem value="female">Nữ</SelectItem>
-                        <SelectItem value="other">Khác</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="dateOfBirth"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-sm">Ngày sinh</FormLabel>
-                    <FormControl>
-                      <Input type="date" className="h-9" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
+            {/* Error Message */}
+            {error && (
+              <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/20">
+                <p className="text-sm text-destructive">{error}</p>
+              </div>
+            )}
 
             {/* Submit */}
             <Button
               type="submit"
               disabled={isLoading}
-              className="cursor-target w-full h-9 bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-500 hover:to-teal-500 text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+              className="cursor-target w-full bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-500 hover:to-teal-500 text-white font-semibold disabled:opacity-50"
             >
               {isLoading ? "Đang đăng ký..." : "Đăng ký"}
             </Button>
@@ -221,6 +185,17 @@ export default function FormRegister() {
               <FcGoogle className="cursor-target text-lg" />
               <span className="text-sm">Đăng ký bằng Google</span>
             </Button>
+
+            {/* Link to HR register */}
+            <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-2">
+              Bạn là nhà tuyển dụng?{" "}
+              <a
+                href="/register/hr"
+                className="cursor-target text-green-600 dark:text-green-400 hover:underline"
+              >
+                Đăng ký tài khoản HR
+              </a>
+            </p>
 
             {/* Link phụ */}
             <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-2">

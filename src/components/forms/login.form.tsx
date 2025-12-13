@@ -21,13 +21,13 @@ import {
 } from "@/components/ui/shadcn/card";
 import { FcGoogle } from "react-icons/fc";
 import { LoginFormData, loginFormSchema } from "@/validations/login.validation";
-import { useAuth } from "@/contexts/auth.context";
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import Routes from "@/routes";
+import { useAuth } from "@/providers/auth.provider";
 
 export default function FormLogin() {
-  const { login } = useAuth();
+  const { login, getRedirectPath } = useAuth();
   const router = useRouter();
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -44,13 +44,22 @@ export default function FormLogin() {
     setError("");
     setIsLoading(true);
 
-    const success = await login(values.email, values.password);
+    const result = await login(values.email, values.password);
 
+<<<<<<< HEAD
     if (success) {
       alert("Đăng nhập thành công!")
       router.push(Routes.home);
     } else {
       setError("Email hoặc mật khẩu không đúng");
+=======
+    if (result.success && result.role) {
+      // Redirect based on role
+      const redirectPath = getRedirectPath(result.role);
+      router.push(redirectPath);
+    } else {
+      setError(result.error || "Email hoặc mật khẩu không đúng");
+>>>>>>> b44be44dc5adfe217d24cc69d6457d6b4753f4f9
     }
 
     setIsLoading(false);

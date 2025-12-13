@@ -1,4 +1,4 @@
-import { ImageIcon, Video, Smile } from "lucide-react";
+import { ImageIcon, Video, Smile, Loader2, X } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/shadcn/card";
 import {
   Avatar,
@@ -7,105 +7,142 @@ import {
 } from "@/components/ui/shadcn/avatar";
 import { Button } from "@/components/ui/shadcn/button";
 import { Separator } from "@/components/ui/shadcn/separator";
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import PostCard from "@/components/post/post-card";
-import { Post, Comment } from "@/types/test.type";
+import type { FullPostResponse } from "@/types/api.type";
+import { postApi } from "@/apis/post.api";
+import { useAuth } from "@/providers/auth.provider";
+import { useRouter } from "next/navigation";
 
-function MainContent({ posts }: { posts: any[] }) {
+interface MainContentProps {
+  posts: FullPostResponse[];
+  loading: boolean;
+  onLikePost: (postId: number) => void;
+  onToggleComments: (postId: number) => void;
+  onAddComment: (postId: number, content: string) => void;
+  onLoadMoreComments?: (postId: number) => Promise<void>;
+  loadingCommentsForPost?: number | null;
+  currentUserAvatar?: string;
+  currentUserName?: string;
+}
+
+function MainContent({
+  posts,
+  loading,
+  onLikePost,
+  onToggleComments,
+  onAddComment,
+  onLoadMoreComments,
+  loadingCommentsForPost,
+  currentUserAvatar,
+  currentUserName = "Bạn",
+}: MainContentProps) {
+  const { user, token, isAuthenticated } = useAuth();
+  const router = useRouter();
+
+  // Auth check helper
+  const checkAuth = () => {
+    if (!isAuthenticated) {
+      router.push("/login");
+      return false;
+    }
+    return true;
+  };
+
   const [newPost, setNewPost] = useState("");
-  const [allPosts, setAllPosts] = useState<Post[]>(
-    posts.map((p: any) => ({
-      ...p,
-      comments: p.comments || [],
-      timestamp: p.timestamp || "Vừa xong",
-      liked: false,
-      showComments: false,
-    }))
-  );
+  const [selectedImages, setSelectedImages] = useState<File[]>([]);
+  const [selectedVideo, setSelectedVideo] = useState<File | null>(null);
+  const [isCreatingPost, setIsCreatingPost] = useState(false);
 
-  const handleLikePost = (postId: number) => {
-    setAllPosts(
-      allPosts.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              liked: !post.liked,
-              likes: post.liked ? post.likes - 1 : post.likes + 1,
-            }
-          : post
-      )
-    );
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
+
+  // Handle image selection for post
+  const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length > 0) {
+      setSelectedImages((prev) => [...prev, ...files].slice(0, 10));
+      setSelectedVideo(null);
+    }
   };
 
-  const handleToggleComments = (postId: number) => {
-    setAllPosts(
-      allPosts.map((post) =>
-        post.id === postId
-          ? { ...post, showComments: !post.showComments }
-          : post
-      )
-    );
+  // Handle video selection for post
+  const handleVideoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setSelectedVideo(file);
+      setSelectedImages([]);
+    }
   };
 
-  const handleAddComment = (postId: number, content: string) => {
-    const commentText = content.trim();
-    if (!commentText) return;
-
-    const newCommentObj: Comment = {
-      id: Date.now(),
-      author: "Bạn",
-      avatar:
-        "https://ui-avatars.com/api/?name=User&background=random&color=fff",
-      content: commentText,
-      timestamp: "Vừa xong",
-      likes: 0,
-    };
-
-    setAllPosts(
-      allPosts.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              comments: [...post.comments, newCommentObj],
-              showComments: true,
-            }
-          : post
-      )
-    );
+  // Remove selected image
+  const removeSelectedImage = (index: number) => {
+    setSelectedImages((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handlePostSubmit = () => {
-    if (!newPost.trim()) return;
-    const post: Post = {
-      id: allPosts.length + 1,
-      author: "Bạn",
-      role: "Thành viên",
-      avatar:
-        "https://ui-avatars.com/api/?name=User&background=random&color=fff",
-      title: "Bài viết mới",
-      content: newPost,
-      image: "",
-      likes: 0,
-      comments: [],
-      company: "",
-      timestamp: "Vừa xong",
-      liked: false,
-      showComments: false,
-    };
-    setAllPosts([post, ...allPosts]);
-    setNewPost("");
+  const handlePostSubmit = async () => {
+    if (!newPost.trim() && selectedImages.length === 0 && !selectedVideo)
+      return;
+    if (!checkAuth()) return;
+    if (!user || !token) return;
+
+    setIsCreatingPost(true);
+    try {
+      await postApi.create(
+        { content: newPost, userId: user.id },
+        selectedImages.length > 0 ? selectedImages : undefined,
+        selectedVideo || undefined,
+        token
+      );
+
+      setNewPost("");
+      setSelectedImages([]);
+      setSelectedVideo(null);
+      // Refresh page to show new post
+      window.location.reload();
+    } catch (error) {
+      console.error("Failed to create post:", error);
+      alert("Đăng bài thất bại");
+    } finally {
+      setIsCreatingPost(false);
+    }
   };
 
   return (
     <div>
+      {/* Hidden file inputs */}
+      <input
+        type="file"
+        ref={imageInputRef}
+        className="hidden"
+        accept="image/*"
+        multiple
+        onChange={handleImageSelect}
+      />
+      <input
+        type="file"
+        ref={videoInputRef}
+        className="hidden"
+        accept="video/*"
+        onChange={handleVideoSelect}
+      />
+
       <main className="md:col-span-2 space-y-6">
         {/* FORM ĐĂNG BÀI */}
         <Card className="hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-bottom-4">
           <CardContent className="pt-6">
             <div className="flex gap-3">
               <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
-                <AvatarImage src="https://ui-avatars.com/api/?name=User&background=random&color=fff" />
-                <AvatarFallback>U</AvatarFallback>
+                <AvatarImage
+                  src={
+                    currentUserAvatar ||
+                    user?.avatar ||
+                    "https://ui-avatars.com/api/?name=User&background=random&color=fff"
+                  }
+                />
+                <AvatarFallback>
+                  {(currentUserName || user?.fullName || "U").charAt(0)}
+                </AvatarFallback>
               </Avatar>
               <textarea
                 placeholder="Chia sẻ kiến thức hoặc kinh nghiệm của bạn..."
@@ -116,6 +153,48 @@ function MainContent({ posts }: { posts: any[] }) {
                 className="cursor-target flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:border-primary/50 transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50"
               />
             </div>
+
+            {/* Selected images preview */}
+            {selectedImages.length > 0 && (
+              <div className="flex gap-2 mt-4 flex-wrap">
+                {selectedImages.map((img, index) => (
+                  <div key={index} className="relative">
+                    <img
+                      src={URL.createObjectURL(img)}
+                      alt={`Selected ${index + 1}`}
+                      className="w-20 h-20 object-cover rounded-lg"
+                    />
+                    <Button
+                      variant="destructive"
+                      size="icon"
+                      className="absolute -top-2 -right-2 h-5 w-5 rounded-full"
+                      onClick={() => removeSelectedImage(index)}
+                    >
+                      <X className="h-3 w-3" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Selected video preview */}
+            {selectedVideo && (
+              <div className="relative mt-4 inline-block">
+                <video
+                  src={URL.createObjectURL(selectedVideo)}
+                  className="w-40 h-24 object-cover rounded-lg"
+                />
+                <Button
+                  variant="destructive"
+                  size="icon"
+                  className="absolute -top-2 -right-2 h-5 w-5 rounded-full"
+                  onClick={() => setSelectedVideo(null)}
+                >
+                  <X className="h-3 w-3" />
+                </Button>
+              </div>
+            )}
+
             <Separator className="my-4" />
             <div className="flex justify-between items-center">
               <div className="flex gap-2">
@@ -123,6 +202,7 @@ function MainContent({ posts }: { posts: any[] }) {
                   variant="ghost"
                   size="sm"
                   className="cursor-target hover:bg-green-50 dark:hover:bg-green-950 hover:scale-105 transition-all duration-300"
+                  onClick={() => imageInputRef.current?.click()}
                 >
                   <ImageIcon className="h-4 w-4 mr-2 text-green-600" />
                   Ảnh
@@ -131,6 +211,7 @@ function MainContent({ posts }: { posts: any[] }) {
                   variant="ghost"
                   size="sm"
                   className="cursor-target hover:bg-red-50 dark:hover:bg-red-950 hover:scale-105 transition-all duration-300"
+                  onClick={() => videoInputRef.current?.click()}
                 >
                   <Video className="h-4 w-4 mr-2 text-red-600" />
                   Video
@@ -147,27 +228,55 @@ function MainContent({ posts }: { posts: any[] }) {
               <Button
                 size="sm"
                 onClick={handlePostSubmit}
+                disabled={
+                  isCreatingPost ||
+                  (!newPost.trim() &&
+                    selectedImages.length === 0 &&
+                    !selectedVideo)
+                }
                 className="cursor-target hover:scale-105 transition-transform duration-300"
               >
-                Đăng bài
+                {isCreatingPost ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  "Đăng bài"
+                )}
               </Button>
             </div>
           </CardContent>
         </Card>
 
         {/* DANH SÁCH BÀI POST */}
-        {allPosts.map((post, index) => (
-          <PostCard
-            key={post.id}
-            post={post}
-            index={index}
-            currentUserAvatar="https://ui-avatars.com/api/?name=User&background=random&color=fff"
-            currentUserName="Bạn"
-            onLikePost={handleLikePost}
-            onToggleComments={handleToggleComments}
-            onAddComment={handleAddComment}
-          />
-        ))}
+        {posts.length === 0 && !loading ? (
+          <Card>
+            <CardContent className="py-8">
+              <p className="text-center text-muted-foreground">
+                Chưa có bài đăng nào
+              </p>
+            </CardContent>
+          </Card>
+        ) : (
+          posts.map((post, index) => (
+            <PostCard
+              key={post.id}
+              post={post}
+              index={index}
+              currentUserAvatar={currentUserAvatar || user?.avatar}
+              currentUserName={currentUserName || user?.fullName || "Bạn"}
+              onLikePost={onLikePost}
+              onToggleComments={onToggleComments}
+              onAddComment={onAddComment}
+              onLoadMoreComments={onLoadMoreComments}
+              loadingComments={loadingCommentsForPost === post.id}
+            />
+          ))
+        )}
+
+        {loading && (
+          <div className="flex justify-center py-8">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          </div>
+        )}
       </main>
     </div>
   );

@@ -1,4 +1,3 @@
-// ============== COMPANY TYPES ==============
 
 export interface CompanyJob {
   id: string;

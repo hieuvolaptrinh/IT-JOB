@@ -27,6 +27,7 @@ interface AuthContextType {
     data: RegisterHRRequest
   ) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
+  updateUser: (userData: Partial<UserResponse>) => void;
   loading: boolean;
   getRedirectPath: (role: string) => string;
 }
@@ -190,6 +191,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     router.push("/");
   };
 
+  // Update user data (for avatar, cover image, etc.)
+  const updateUser = (userData: Partial<UserResponse>) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const updatedUser = { ...prev, ...userData };
+      // Also update localStorage
+      if (typeof window !== "undefined") {
+        localStorage.setItem("user", JSON.stringify(updatedUser));
+      }
+      return updatedUser;
+    });
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -201,6 +215,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         registerUser,
         registerHR,
         logout,
+        updateUser,
         loading,
         getRedirectPath,
       }}

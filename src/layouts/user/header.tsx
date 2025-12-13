@@ -181,9 +181,9 @@ const UserHeader = () => {
                     className="cursor-target relative h-9 w-9 rounded-full"
                   >
                     <Avatar className="h-9 w-9">
-                      <AvatarImage src={user?.avatar} alt={user?.name} />
+                      <AvatarImage src={user?.avatar} alt={user?.fullName} />
                       <AvatarFallback className="bg-primary text-primary-foreground">
-                        {user?.name?.charAt(0).toUpperCase()}
+                        {user?.fullName?.charAt(0).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
                   </Button>
@@ -192,7 +192,7 @@ const UserHeader = () => {
                   <DropdownMenuLabel className="font-normal">
                     <div className="flex flex-col space-y-1">
                       <p className="text-sm font-medium leading-none">
-                        {user?.name}
+                        {user?.fullName}
                       </p>
                       <p className="text-xs leading-none text-muted-foreground">
                         {user?.email}

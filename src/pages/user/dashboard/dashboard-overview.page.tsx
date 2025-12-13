@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/shadcn/card";
-import { useAuth } from "@/contexts/auth.context";
+
 import {
   Briefcase,
   Bookmark,
@@ -19,6 +19,7 @@ import {
 import Link from "next/link";
 import Routes from "@/routes";
 import { Button } from "@/components/ui/shadcn/button";
+import { useAuth } from "@/providers/auth.provider";
 
 export default function DashboardOverviewPage() {
   const { user, loading } = useAuth();

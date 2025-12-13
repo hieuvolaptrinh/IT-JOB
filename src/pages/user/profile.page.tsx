@@ -36,15 +36,17 @@ import { useState, useRef } from "react";
 import { Dialog, DialogContent } from "@/components/ui/shadcn/dialog";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import PostCard from "@/components/post/post-card";
-import { useUserPosts, useUserMedia, useInfiniteScroll } from "@/hooks/usePost";
+
 import { userApi } from "@/apis/user.api";
 import { postApi } from "@/apis/post.api";
 import { interactionApi } from "@/apis/interaction.api";
+
 import type { FullPostResponse, AttachmentResponse } from "@/types/api.type";
 import { useRouter } from "next/navigation";
+import { useInfiniteScroll, useUserMedia, useUserPosts } from "@/hooks/usePost";
 
 export default function ProfilePage() {
-  const { user, token } = useAuth();
+  const { user, token, updateUser } = useAuth();
   const router = useRouter();
 
   // State for creating posts
@@ -102,8 +104,15 @@ export default function ProfilePage() {
 
     setIsUploadingAvatar(true);
     try {
-      await userApi.updateAvatar(user.id, file, token);
-      window.location.reload();
+      const response = await userApi.updateAvatar(user.id, file, token);
+      // Update user state instead of reloading
+      if (response.data?.avatar) {
+        // Thêm timestamp để tránh browser cache
+        const avatarUrl = response.data.avatar.includes("?")
+          ? `${response.data.avatar}&t=${Date.now()}`
+          : `${response.data.avatar}?t=${Date.now()}`;
+        updateUser({ avatar: avatarUrl });
+      }
     } catch (error) {
       console.error("Failed to update avatar:", error);
       alert("Cập nhật avatar thất bại");
@@ -119,8 +128,15 @@ export default function ProfilePage() {
 
     setIsUploadingCover(true);
     try {
-      await userApi.updateCoverImage(user.id, file, token);
-      window.location.reload();
+      const response = await userApi.updateCoverImage(user.id, file, token);
+      // Update user state instead of reloading
+      if (response.data?.coverImage) {
+        // Thêm timestamp để tránh browser cache
+        const coverImageUrl = response.data.coverImage.includes("?")
+          ? `${response.data.coverImage}&t=${Date.now()}`
+          : `${response.data.coverImage}?t=${Date.now()}`;
+        updateUser({ coverImage: coverImageUrl });
+      }
     } catch (error) {
       console.error("Failed to update cover image:", error);
       alert("Cập nhật ảnh bìa thất bại");

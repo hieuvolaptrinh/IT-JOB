@@ -175,7 +175,7 @@ export default function ProfilePage() {
                   <Avatar className="h-48 w-48 border-4 border-background shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105">
                     <AvatarImage src={user.avatar} alt={user.name} />
                     <AvatarFallback className="text-5xl bg-primary text-primary-foreground">
-                      {user.name.charAt(0).toUpperCase()}
+                      {user.name}
                     </AvatarFallback>
                   </Avatar>
                   <div className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -305,7 +305,7 @@ export default function ProfilePage() {
                 <div className="flex gap-3">
                   <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
                     <AvatarImage src={user.avatar} />
-                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                    <AvatarFallback>{user.name}</AvatarFallback>
                   </Avatar>
                   <textarea
                     placeholder="Bạn đang nghĩ gì?"

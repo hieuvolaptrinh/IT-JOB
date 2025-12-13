@@ -1,10 +1,11 @@
 "use client";
 
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import FormRegisterHR from "@/components/forms/register.hr.form";
 import { Button } from "@/components/ui/shadcn/button";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
+
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 
 export default function RegisterHRPage() {
   const router = useRouter();
@@ -29,7 +30,7 @@ export default function RegisterHRPage() {
           {/* Left Side - Illustration */}
           <div className="hidden lg:flex flex-col items-center justify-center space-y-6 animate-in fade-in slide-in-from-left duration-1000">
             <div className="w-full max-w-md">
-              <DotLottieReact src="actionImage.lottie" loop autoplay />
+              <DotLottieReact src="/actionImage.lottie" loop autoplay />
             </div>
 
             <div className="text-center space-y-4">

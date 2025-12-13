@@ -373,7 +373,7 @@ export default function FormRegisterHR() {
                                 loadingWards
                                   ? "Đang tải..."
                                   : wards.length === 0
-                                  ? "Vui lòng chọn tỉnh/thành phố trước"
+                                  ? "Vui lòng chọn tỉnh/thành phố"
                                   : "Chọn quận/huyện"
                               }
                             />

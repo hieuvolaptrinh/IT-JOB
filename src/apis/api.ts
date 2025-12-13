@@ -140,9 +140,9 @@ export async function apiPut<T>(
 ): Promise<T> {
   const url = buildURL(endpoint, config?.params);
 
-  const headers: HeadersInit = {
+  const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    ...config?.headers,
+    ...(config?.headers as Record<string, string>),
   };
 
   if (config?.token) {
@@ -166,9 +166,9 @@ export async function apiDelete<T>(
 ): Promise<T> {
   const url = buildURL(endpoint, config?.params);
 
-  const headers: HeadersInit = {
+  const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    ...config?.headers,
+    ...(config?.headers as Record<string, string>),
   };
 
   if (config?.token) {

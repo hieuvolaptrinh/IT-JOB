@@ -14,6 +14,7 @@ import Routes from "@/routes";
 interface AuthContextType {
   user: UserResponse | null;
   company: CompanyResponse | null;
+  token: string | null;
   isAuthenticated: boolean;
   login: (
     email: string,
@@ -35,6 +36,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserResponse | null>(null);
   const [company, setCompany] = useState<CompanyResponse | null>(null);
+  const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
@@ -43,10 +45,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (typeof window !== "undefined") {
       const storedUser = localStorage.getItem("user");
       const storedCompany = localStorage.getItem("company");
-      const token = localStorage.getItem("token");
+      const storedToken = localStorage.getItem("accessToken");
 
-      if (storedUser && token) {
+      if (storedUser && storedToken) {
         setUser(JSON.parse(storedUser));
+        setToken(storedToken);
       }
       if (storedCompany) {
         setCompany(JSON.parse(storedCompany));
@@ -82,11 +85,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // Save to localStorage
         if (typeof window !== "undefined") {
           localStorage.setItem("user", JSON.stringify(userData));
-          localStorage.setItem("token", accessToken);
+          localStorage.setItem("accessToken", accessToken);
           localStorage.setItem("refreshToken", refreshToken);
         }
 
         setUser(userData);
+        setToken(accessToken);
         return { success: true, role: userData.role };
       }
 
@@ -115,11 +119,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // Save to localStorage
         if (typeof window !== "undefined") {
           localStorage.setItem("user", JSON.stringify(userData));
-          localStorage.setItem("token", accessToken);
+          localStorage.setItem("accessToken", accessToken);
           localStorage.setItem("refreshToken", refreshToken);
         }
 
         setUser(userData);
+        setToken(accessToken);
         return { success: true };
       }
 
@@ -151,12 +156,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (typeof window !== "undefined") {
           localStorage.setItem("user", JSON.stringify(userData));
           localStorage.setItem("company", JSON.stringify(companyData));
-          localStorage.setItem("token", accessToken);
+          localStorage.setItem("accessToken", accessToken);
           localStorage.setItem("refreshToken", refreshToken);
         }
 
         setUser(userData);
         setCompany(companyData);
+        setToken(accessToken);
         return { success: true };
       }
 
@@ -175,11 +181,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (typeof window !== "undefined") {
       localStorage.removeItem("user");
       localStorage.removeItem("company");
-      localStorage.removeItem("token");
+      localStorage.removeItem("accessToken");
       localStorage.removeItem("refreshToken");
     }
     setUser(null);
     setCompany(null);
+    setToken(null);
     router.push("/");
   };
 
@@ -188,7 +195,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       value={{
         user,
         company,
-        isAuthenticated: !!user,
+        token,
+        isAuthenticated: !!user && !!token,
         login,
         registerUser,
         registerHR,

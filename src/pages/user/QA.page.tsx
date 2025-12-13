@@ -1,10 +1,151 @@
 "use client";
+
+import { useState, useCallback } from "react";
 import MainContent from "@/sections/user/QA/main-content/mainContent";
 import RightSidebar from "@/sections/user/QA/right-sidebar/rightSidebar";
 import LeftSidebar from "@/sections/user/QA/left-sidebar/leftSidebar";
-import { companyPosts, followList, posts } from "@/types/test.type";
+import { companyPosts, followList } from "@/types/test.type";
+import { usePosts, useInfiniteScroll } from "@/hooks/usePost";
+import { interactionApi } from "@/apis/interaction.api";
+import { postApi } from "@/apis/post.api";
+import { useAuth } from "@/providers/auth.provider";
+import { useRouter } from "next/navigation";
+import type { FullPostResponse, CommentResponse } from "@/types/api.type";
 
 export default function QAPage() {
+  const { user, token, isAuthenticated } = useAuth();
+  const router = useRouter();
+
+  // Auth check helper
+  const checkAuth = () => {
+    if (!isAuthenticated) {
+      router.push("/login");
+      return false;
+    }
+    return true;
+  };
+
+  const { posts, loading, hasMore, loadMore, setPosts } = usePosts(
+    user?.id || undefined,
+    token
+  );
+
+  // Loading more comments state
+  const [loadingCommentsForPost, setLoadingCommentsForPost] = useState<
+    number | null
+  >(null);
+
+  // Handle like post with auth check
+  const handleLikePost = async (postId: number) => {
+    if (!checkAuth()) return;
+    if (!user || !token) return;
+
+    try {
+      const result = await interactionApi.toggleLike(postId, user.id, token);
+
+      setPosts((prev) =>
+        prev.map((post) =>
+          post.id === postId
+            ? {
+                ...post,
+                interaction: {
+                  ...post.interaction,
+                  isLikedByCurrentUser: result.isLiked,
+                  totalLikes: result.totalLikes,
+                },
+              }
+            : post
+        )
+      );
+    } catch (error) {
+      console.error("Failed to toggle like:", error);
+    }
+  };
+
+  // Handle toggle comments
+  const handleToggleComments = (postId: number) => {
+    setPosts((prev: FullPostResponse[]) =>
+      prev.map((post: FullPostResponse) =>
+        post.id === postId
+          ? { ...post, showComments: !(post as any).showComments }
+          : post
+      )
+    );
+  };
+
+  // Handle add comment with auth check
+  const handleAddComment = async (postId: number, content: string) => {
+    if (!checkAuth()) return;
+    if (!user || !token) return;
+
+    try {
+      const newComment = await interactionApi.addComment(
+        postId,
+        user.id,
+        content,
+        token
+      );
+
+      setPosts((prev: FullPostResponse[]) =>
+        prev.map((post: FullPostResponse) =>
+          post.id === postId
+            ? {
+                ...post,
+                interaction: {
+                  ...post.interaction,
+                  totalComments: post.interaction.totalComments + 1,
+                  comments: [newComment, ...post.interaction.comments],
+                },
+                showComments: true,
+              }
+            : post
+        )
+      );
+    } catch (error) {
+      console.error("Failed to add comment:", error);
+    }
+  };
+
+  // Handle load more comments for a specific post
+  const handleLoadMoreComments = async (postId: number) => {
+    if (!token) return;
+
+    setLoadingCommentsForPost(postId);
+    try {
+      const post = posts.find((p: FullPostResponse) => p.id === postId);
+      if (!post) return;
+
+      const currentPage = Math.ceil(post.interaction.comments.length / 10);
+      const response = await interactionApi.getComments(
+        postId,
+        currentPage + 1,
+        10,
+        token
+      );
+
+      setPosts((prev: FullPostResponse[]) =>
+        prev.map((p: FullPostResponse) =>
+          p.id === postId
+            ? {
+                ...p,
+                interaction: {
+                  ...p.interaction,
+                  comments: [...p.interaction.comments, ...response.data],
+                },
+              }
+            : p
+        )
+      );
+    } catch (error) {
+      console.error("Failed to load more comments:", error);
+    } finally {
+      setLoadingCommentsForPost(null);
+    }
+  };
+
+  // Infinite scroll ref
+  const loadMoreRef = useInfiniteScroll(loadMore, hasMore, loading);
+
   return (
     <div className="min-h-screen bg-background mt-20">
       <div className="max-w-7xl mx-auto flex">
@@ -18,7 +159,19 @@ export default function QAPage() {
         {/* MAIN CONTENT - Scrollable */}
         <main className="flex-1 min-w-0 px-6">
           <div className="max-w-2xl mx-auto">
-            <MainContent posts={posts} />
+            <MainContent
+              posts={posts}
+              loading={loading}
+              onLikePost={handleLikePost}
+              onToggleComments={handleToggleComments}
+              onAddComment={handleAddComment}
+              onLoadMoreComments={handleLoadMoreComments}
+              loadingCommentsForPost={loadingCommentsForPost}
+              currentUserAvatar={user?.avatar}
+              currentUserName={user?.fullName}
+            />
+            {/* Infinite scroll trigger */}
+            <div ref={loadMoreRef} className="h-10" />
           </div>
         </main>
 

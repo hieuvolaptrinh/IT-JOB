@@ -26,27 +26,265 @@ import {
   Users,
   MessageCircle,
   MoreHorizontal,
+  Loader2,
+  Camera,
+  X,
+  Play,
 } from "lucide-react";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Dialog, DialogContent } from "@/components/ui/shadcn/dialog";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import PostCard from "@/components/post/post-card";
-import { Post, Comment, posts as mockPosts } from "@/types/test.type";
+import { useUserPosts, useUserMedia, useInfiniteScroll } from "@/hooks/usePost";
+import { userApi } from "@/apis/user.api";
+import { postApi } from "@/apis/post.api";
+import { interactionApi } from "@/apis/interaction.api";
+import type { FullPostResponse, AttachmentResponse } from "@/types/api.type";
+import { useRouter } from "next/navigation";
 
 export default function ProfilePage() {
-  const { user } = useAuth();
+  const { user, token } = useAuth();
+  const router = useRouter();
+
+  // State for creating posts
   const [newPost, setNewPost] = useState("");
+  const [selectedImages, setSelectedImages] = useState<File[]>([]);
+  const [selectedVideo, setSelectedVideo] = useState<File | null>(null);
+  const [isCreatingPost, setIsCreatingPost] = useState(false);
+
+  // State for lightbox
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxImages, setLightboxImages] = useState<string[]>([]);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [userPosts, setUserPosts] = useState<Post[]>(
-    mockPosts.map((p) => ({
-      ...p,
-      author: user?.name || p.author,
-      avatar: user?.avatar || p.avatar,
-    }))
+  const [lightboxMedia, setLightboxMedia] = useState<AttachmentResponse[]>([]);
+  const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
+
+  // State for uploading avatar/cover
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const [isUploadingCover, setIsUploadingCover] = useState(false);
+
+  // Refs for file inputs
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+  const coverInputRef = useRef<HTMLInputElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
+
+  // Media gallery state
+  const [showAllMedia, setShowAllMedia] = useState(false);
+
+  // Hooks for data
+  const {
+    posts,
+    loading: postsLoading,
+    hasMore: hasMorePosts,
+    loadMore: loadMorePosts,
+    setPosts,
+  } = useUserPosts(user?.id || 0, user?.id, token);
+
+  const {
+    media,
+    loading: mediaLoading,
+    hasMore: hasMoreMedia,
+    totalItems: totalMedia,
+    loadMore: loadMoreMedia,
+  } = useUserMedia(user?.id || 0, token);
+
+  // Infinite scroll ref
+  const loadMoreRef = useInfiniteScroll(
+    loadMorePosts,
+    hasMorePosts,
+    postsLoading
   );
+
+  // Handle avatar upload
+  const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !user || !token) return;
+
+    setIsUploadingAvatar(true);
+    try {
+      await userApi.updateAvatar(user.id, file, token);
+      window.location.reload();
+    } catch (error) {
+      console.error("Failed to update avatar:", error);
+      alert("Cập nhật avatar thất bại");
+    } finally {
+      setIsUploadingAvatar(false);
+    }
+  };
+
+  // Handle cover image upload
+  const handleCoverChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !user || !token) return;
+
+    setIsUploadingCover(true);
+    try {
+      await userApi.updateCoverImage(user.id, file, token);
+      window.location.reload();
+    } catch (error) {
+      console.error("Failed to update cover image:", error);
+      alert("Cập nhật ảnh bìa thất bại");
+    } finally {
+      setIsUploadingCover(false);
+    }
+  };
+
+  // Handle image selection for post
+  const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length > 0) {
+      setSelectedImages((prev) => [...prev, ...files].slice(0, 10));
+      setSelectedVideo(null);
+    }
+  };
+
+  // Handle video selection for post
+  const handleVideoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setSelectedVideo(file);
+      setSelectedImages([]);
+    }
+  };
+
+  // Remove selected image
+  const removeSelectedImage = (index: number) => {
+    setSelectedImages((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  // Create new post
+  const handleCreatePost = async () => {
+    if (!newPost.trim() && selectedImages.length === 0 && !selectedVideo)
+      return;
+    if (!user || !token) {
+      router.push("/login");
+      return;
+    }
+
+    setIsCreatingPost(true);
+    try {
+      const newPostResponse = await postApi.create(
+        { content: newPost, userId: user.id },
+        selectedImages.length > 0 ? selectedImages : undefined,
+        selectedVideo || undefined,
+        token
+      );
+
+      setPosts((prev: FullPostResponse[]) => [
+        newPostResponse as unknown as FullPostResponse,
+        ...prev,
+      ]);
+      setNewPost("");
+      setSelectedImages([]);
+      setSelectedVideo(null);
+    } catch (error) {
+      console.error("Failed to create post:", error);
+      alert("Đăng bài thất bại");
+    } finally {
+      setIsCreatingPost(false);
+    }
+  };
+
+  // Handle like post
+  const handleLikePost = async (postId: number) => {
+    if (!user || !token) {
+      router.push("/login");
+      return;
+    }
+
+    try {
+      const result = await interactionApi.toggleLike(postId, user.id, token);
+
+      setPosts((prev: FullPostResponse[]) =>
+        prev.map((post: FullPostResponse) =>
+          post.id === postId
+            ? {
+                ...post,
+                interaction: {
+                  ...post.interaction,
+                  isLikedByCurrentUser: result.isLiked,
+                  totalLikes: result.totalLikes,
+                },
+              }
+            : post
+        )
+      );
+    } catch (error) {
+      console.error("Failed to toggle like:", error);
+    }
+  };
+
+  // Handle toggle comments
+  const handleToggleComments = (postId: number) => {
+    setPosts((prev: FullPostResponse[]) =>
+      prev.map((post: FullPostResponse) =>
+        post.id === postId
+          ? { ...post, showComments: !(post as any).showComments }
+          : post
+      )
+    );
+  };
+
+  // Handle add comment
+  const handleAddComment = async (postId: number, content: string) => {
+    if (!user || !token) {
+      router.push("/login");
+      return;
+    }
+
+    try {
+      const newComment = await interactionApi.addComment(
+        postId,
+        user.id,
+        content,
+        token
+      );
+
+      setPosts((prev: FullPostResponse[]) =>
+        prev.map((post: FullPostResponse) =>
+          post.id === postId
+            ? {
+                ...post,
+                interaction: {
+                  ...post.interaction,
+                  totalComments: post.interaction.totalComments + 1,
+                  comments: [newComment, ...post.interaction.comments],
+                },
+                showComments: true,
+              }
+            : post
+        )
+      );
+    } catch (error) {
+      console.error("Failed to add comment:", error);
+    }
+  };
+
+  // Open lightbox
+  const openLightbox = (
+    mediaList: AttachmentResponse[],
+    startIndex: number = 0
+  ) => {
+    setLightboxMedia(mediaList);
+    setCurrentMediaIndex(startIndex);
+    setLightboxOpen(true);
+  };
+
+  // Close lightbox
+  const closeLightbox = () => {
+    setLightboxOpen(false);
+  };
+
+  // Navigate lightbox
+  const nextMedia = () => {
+    setCurrentMediaIndex((prev) => (prev + 1) % lightboxMedia.length);
+  };
+
+  const prevMedia = () => {
+    setCurrentMediaIndex(
+      (prev) => (prev - 1 + lightboxMedia.length) % lightboxMedia.length
+    );
+  };
 
   if (!user) {
     return (
@@ -56,98 +294,54 @@ export default function ProfilePage() {
             <p className="text-center text-muted-foreground">
               Vui lòng đăng nhập để xem trang cá nhân
             </p>
+            <div className="flex justify-center mt-4">
+              <Button onClick={() => router.push("/login")}>Đăng nhập</Button>
+            </div>
           </CardContent>
         </Card>
       </div>
     );
   }
 
-  const handleLikePost = (postId: number) => {
-    setUserPosts(
-      userPosts.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              liked: !post.liked,
-              likes: post.liked ? post.likes - 1 : post.likes + 1,
-            }
-          : post
-      )
-    );
-  };
-
-  const handleToggleComments = (postId: number) => {
-    setUserPosts(
-      userPosts.map((post) =>
-        post.id === postId
-          ? { ...post, showComments: !post.showComments }
-          : post
-      )
-    );
-  };
-
-  const handleAddComment = (postId: number, content: string) => {
-    const commentText = content.trim();
-    if (!commentText) return;
-
-    const newCommentObj: Comment = {
-      id: Date.now(),
-      author: user.name,
-      avatar:
-        user.avatar || "https://api.dicebear.com/7.x/avataaars/svg?seed=User",
-      content: commentText,
-      timestamp: "Vừa xong",
-      likes: 0,
-    };
-
-    setUserPosts(
-      userPosts.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              comments: [...post.comments, newCommentObj],
-              showComments: true,
-            }
-          : post
-      )
-    );
-  };
-
-  const openLightbox = (images: string[], startIndex: number = 0) => {
-    setLightboxImages(images);
-    setCurrentImageIndex(startIndex);
-    setLightboxOpen(true);
-  };
-
-  const closeLightbox = () => {
-    setLightboxOpen(false);
-  };
-
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % lightboxImages.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex(
-      (prev) => (prev - 1 + lightboxImages.length) % lightboxImages.length
-    );
-  };
-
-  const photos = [
-    "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400",
-    "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400",
-    "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=400",
-    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400",
-    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400",
-    "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400",
-  ];
+  const displayMedia = showAllMedia ? media : media.slice(0, 6);
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Hidden file inputs */}
+      <input
+        type="file"
+        ref={avatarInputRef}
+        className="hidden"
+        accept="image/*"
+        onChange={handleAvatarChange}
+      />
+      <input
+        type="file"
+        ref={coverInputRef}
+        className="hidden"
+        accept="image/*"
+        onChange={handleCoverChange}
+      />
+      <input
+        type="file"
+        ref={imageInputRef}
+        className="hidden"
+        accept="image/*"
+        multiple
+        onChange={handleImageSelect}
+      />
+      <input
+        type="file"
+        ref={videoInputRef}
+        className="hidden"
+        accept="video/*"
+        onChange={handleVideoSelect}
+      />
+
       {/* Cover Photo */}
       <div className="relative h-72 md:h-96 bg-gradient-to-r from-primary/20 via-purple-500/20 to-pink-500/20 overflow-hidden group">
         <img
-          src="/cover.png"
+          src={user.coverImage || "/cover.png"}
           alt="Cover"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
@@ -157,8 +351,14 @@ export default function ProfilePage() {
             size="sm"
             variant="secondary"
             className="cursor-target shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+            onClick={() => coverInputRef.current?.click()}
+            disabled={isUploadingCover}
           >
-            <ImageIcon className="h-4 w-4 mr-2" />
+            {isUploadingCover ? (
+              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+            ) : (
+              <Camera className="h-4 w-4 mr-2" />
+            )}
             Chỉnh sửa ảnh bìa
           </Button>
         </div>
@@ -173,29 +373,40 @@ export default function ProfilePage() {
                 {/* Avatar */}
                 <div className="relative group">
                   <Avatar className="h-48 w-48 border-4 border-background shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105">
-                    <AvatarImage src={user.avatar} alt={user.name} />
+                    <AvatarImage src={user.avatar} alt={user.fullName} />
                     <AvatarFallback className="text-5xl bg-primary text-primary-foreground">
-                      {user.name}
+                      {user.fullName?.charAt(0)}
                     </AvatarFallback>
                   </Avatar>
-                  <div className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <ImageIcon className="h-8 w-8 text-white" />
+                  <div
+                    className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
+                    onClick={() => avatarInputRef.current?.click()}
+                  >
+                    {isUploadingAvatar ? (
+                      <Loader2 className="h-8 w-8 text-white animate-spin" />
+                    ) : (
+                      <Camera className="h-8 w-8 text-white" />
+                    )}
                   </div>
                   <Button
                     size="icon"
                     variant="secondary"
                     className="cursor-target absolute bottom-0 right-0 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+                    onClick={() => avatarInputRef.current?.click()}
+                    disabled={isUploadingAvatar}
                   >
-                    <ImageIcon className="h-4 w-4" />
+                    <Camera className="h-4 w-4" />
                   </Button>
                 </div>
 
                 {/* Name & Title */}
                 <div className="text-center md:text-left mb-4">
                   <h1 className="text-3xl font-bold hover:text-primary transition-colors duration-300">
-                    {user.name}
+                    {user.fullName}
                   </h1>
-                  <p className="text-muted-foreground">Full Stack Developer</p>
+                  <p className="text-muted-foreground">
+                    {user.role === "hr" ? "Nhà tuyển dụng" : "Người tìm việc"}
+                  </p>
                   <p className="text-sm text-muted-foreground flex items-center justify-center md:justify-start gap-1 mt-1 cursor-target hover:text-primary transition-colors duration-300">
                     <Users className="h-4 w-4" />
                     <span>245 người theo dõi • 189 đang theo dõi</span>
@@ -239,12 +450,16 @@ export default function ProfilePage() {
               <CardContent className="space-y-3 text-sm">
                 <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
                   <Briefcase className="h-4 w-4" />
-                  <span>Full Stack Developer</span>
+                  <span>
+                    {user.role === "hr" ? "Nhà tuyển dụng" : "Người tìm việc"}
+                  </span>
                 </div>
-                <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
-                  <MapPin className="h-4 w-4" />
-                  <span>Đà Nẵng, Việt Nam</span>
-                </div>
+                {user.address && (
+                  <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
+                    <MapPin className="h-4 w-4" />
+                    <span>{user.address}</span>
+                  </div>
+                )}
                 <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
                   <Mail className="h-4 w-4" />
                   <span>{user.email}</span>
@@ -263,36 +478,80 @@ export default function ProfilePage() {
               </CardContent>
             </Card>
 
-            {/* Photos Card */}
+            {/* Photos/Videos Card */}
             <Card className="hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-left-4 delay-150">
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="text-lg">Ảnh</CardTitle>
-                <Button
-                  variant="link"
-                  size="sm"
-                  className="cursor-target hover:scale-105 transition-transform duration-300"
-                >
-                  Xem tất cả
-                </Button>
+                <CardTitle className="text-lg">
+                  Ảnh & Video ({totalMedia})
+                </CardTitle>
+                {totalMedia > 6 && (
+                  <Button
+                    variant="link"
+                    size="sm"
+                    className="cursor-target hover:scale-105 transition-transform duration-300"
+                    onClick={() => setShowAllMedia(!showAllMedia)}
+                  >
+                    {showAllMedia ? "Thu gọn" : "Xem tất cả"}
+                  </Button>
+                )}
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-3 gap-2">
-                  {photos.map((photo, index) => (
-                    <div
-                      key={index}
-                      className="cursor-target aspect-square rounded-lg overflow-hidden group relative"
-                    >
-                      <img
-                        src={photo}
-                        alt={`Photo ${index + 1}`}
-                        className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <ImageIcon className="h-6 w-6 text-white" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                {mediaLoading && media.length === 0 ? (
+                  <div className="flex justify-center py-4">
+                    <Loader2 className="h-6 w-6 animate-spin" />
+                  </div>
+                ) : media.length === 0 ? (
+                  <p className="text-center text-muted-foreground py-4">
+                    Chưa có ảnh hoặc video
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-3 gap-2">
+                    {displayMedia.map(
+                      (item: AttachmentResponse, index: number) => (
+                        <div
+                          key={item.id}
+                          className="cursor-target aspect-square rounded-lg overflow-hidden group relative"
+                          onClick={() => openLightbox(media, index)}
+                        >
+                          {item.fileType === "video" ? (
+                            <>
+                              <video
+                                src={item.fileUrl}
+                                className="w-full h-full object-cover"
+                              />
+                              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                <Play className="h-8 w-8 text-white" />
+                              </div>
+                            </>
+                          ) : (
+                            <img
+                              src={item.fileUrl}
+                              alt={`Media ${index + 1}`}
+                              className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110"
+                            />
+                          )}
+                          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <ImageIcon className="h-6 w-6 text-white" />
+                          </div>
+                        </div>
+                      )
+                    )}
+                  </div>
+                )}
+                {showAllMedia && hasMoreMedia && (
+                  <Button
+                    variant="outline"
+                    className="w-full mt-4"
+                    onClick={loadMoreMedia}
+                    disabled={mediaLoading}
+                  >
+                    {mediaLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      "Xem thêm"
+                    )}
+                  </Button>
+                )}
               </CardContent>
             </Card>
           </div>
@@ -305,17 +564,57 @@ export default function ProfilePage() {
                 <div className="flex gap-3">
                   <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
                     <AvatarImage src={user.avatar} />
-                    <AvatarFallback>{user.name}</AvatarFallback>
+                    <AvatarFallback>{user.fullName?.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <textarea
                     placeholder="Bạn đang nghĩ gì?"
                     value={newPost}
-                    onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                      setNewPost(e.target.value)
-                    }
+                    onChange={(e) => setNewPost(e.target.value)}
                     className="cursor-target flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:border-primary/50 transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50"
                   />
                 </div>
+
+                {/* Selected images preview */}
+                {selectedImages.length > 0 && (
+                  <div className="flex gap-2 mt-4 flex-wrap">
+                    {selectedImages.map((img, index) => (
+                      <div key={index} className="relative">
+                        <img
+                          src={URL.createObjectURL(img)}
+                          alt={`Selected ${index + 1}`}
+                          className="w-20 h-20 object-cover rounded-lg"
+                        />
+                        <Button
+                          variant="destructive"
+                          size="icon"
+                          className="absolute -top-2 -right-2 h-5 w-5 rounded-full"
+                          onClick={() => removeSelectedImage(index)}
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Selected video preview */}
+                {selectedVideo && (
+                  <div className="relative mt-4 inline-block">
+                    <video
+                      src={URL.createObjectURL(selectedVideo)}
+                      className="w-40 h-24 object-cover rounded-lg"
+                    />
+                    <Button
+                      variant="destructive"
+                      size="icon"
+                      className="absolute -top-2 -right-2 h-5 w-5 rounded-full"
+                      onClick={() => setSelectedVideo(null)}
+                    >
+                      <X className="h-3 w-3" />
+                    </Button>
+                  </div>
+                )}
+
                 <Separator className="my-4" />
                 <div className="flex justify-between items-center">
                   <div className="flex gap-2">
@@ -323,6 +622,7 @@ export default function ProfilePage() {
                       variant="ghost"
                       size="sm"
                       className="cursor-target hover:bg-green-50 dark:hover:bg-green-950 hover:scale-105 transition-all duration-300"
+                      onClick={() => imageInputRef.current?.click()}
                     >
                       <ImageIcon className="h-4 w-4 mr-2 text-green-600" />
                       Ảnh
@@ -331,6 +631,7 @@ export default function ProfilePage() {
                       variant="ghost"
                       size="sm"
                       className="cursor-target hover:bg-red-50 dark:hover:bg-red-950 hover:scale-105 transition-all duration-300"
+                      onClick={() => videoInputRef.current?.click()}
                     >
                       <Video className="h-4 w-4 mr-2 text-red-600" />
                       Video
@@ -347,36 +648,72 @@ export default function ProfilePage() {
                   <Button
                     size="sm"
                     className="cursor-target hover:scale-105 transition-transform duration-300"
+                    onClick={handleCreatePost}
+                    disabled={
+                      isCreatingPost ||
+                      (!newPost.trim() &&
+                        selectedImages.length === 0 &&
+                        !selectedVideo)
+                    }
                   >
-                    Đăng
+                    {isCreatingPost ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      "Đăng"
+                    )}
                   </Button>
                 </div>
               </CardContent>
             </Card>
 
             {/* Posts List */}
-            {userPosts.map((post, index) => (
-              <PostCard
-                key={post.id}
-                post={post}
-                index={index}
-                currentUserAvatar={user.avatar}
-                currentUserName={user.name}
-                onLikePost={handleLikePost}
-                onToggleComments={handleToggleComments}
-                onAddComment={handleAddComment}
-                onOpenLightbox={openLightbox}
-              />
-            ))}
+            {postsLoading && posts.length === 0 ? (
+              <div className="flex justify-center py-8">
+                <Loader2 className="h-8 w-8 animate-spin" />
+              </div>
+            ) : posts.length === 0 ? (
+              <Card>
+                <CardContent className="py-8">
+                  <p className="text-center text-muted-foreground">
+                    Chưa có bài đăng nào
+                  </p>
+                </CardContent>
+              </Card>
+            ) : (
+              <>
+                {posts.map((post: FullPostResponse, index: number) => (
+                  <PostCard
+                    key={post.id}
+                    post={post}
+                    index={index}
+                    currentUserAvatar={user.avatar}
+                    currentUserName={user.fullName}
+                    onLikePost={handleLikePost}
+                    onToggleComments={handleToggleComments}
+                    onAddComment={handleAddComment}
+                    onOpenLightbox={(images, startIndex) => {
+                      const mediaItems = images.map((url, i) => ({
+                        id: i,
+                        fileUrl: url,
+                        fileType: "image",
+                      }));
+                      openLightbox(mediaItems, startIndex);
+                    }}
+                  />
+                ))}
+                <div ref={loadMoreRef} className="py-4 flex justify-center">
+                  {postsLoading && <Loader2 className="h-6 w-6 animate-spin" />}
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Image Lightbox Dialog */}
+      {/* Media Lightbox Dialog */}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent className="max-w-5xl w-full h-[90vh] p-0 bg-black/95 border-none">
           <div className="relative w-full h-full flex items-center justify-center">
-            {/* Close Button */}
             <Button
               variant="ghost"
               size="icon"
@@ -385,65 +722,74 @@ export default function ProfilePage() {
             >
               <X className="h-6 w-6" />
             </Button>
-
-            {/* Previous Button */}
-            {lightboxImages.length > 1 && (
+            {lightboxMedia.length > 1 && (
               <Button
                 variant="ghost"
                 size="icon"
-                onClick={prevImage}
+                onClick={prevMedia}
                 className="cursor-target absolute left-4 z-50 text-white hover:bg-white/20 rounded-full h-12 w-12"
               >
                 <ChevronLeft className="h-8 w-8" />
               </Button>
             )}
-
-            {/* Image */}
             <div className="relative w-full h-full flex items-center justify-center p-12">
-              <img
-                src={lightboxImages[currentImageIndex]}
-                alt={`Image ${currentImageIndex + 1}`}
-                className="max-w-full max-h-full object-contain"
-              />
+              {lightboxMedia[currentMediaIndex]?.fileType === "video" ? (
+                <video
+                  src={lightboxMedia[currentMediaIndex]?.fileUrl}
+                  controls
+                  autoPlay
+                  className="max-w-full max-h-full"
+                />
+              ) : (
+                <img
+                  src={lightboxMedia[currentMediaIndex]?.fileUrl}
+                  alt={`Media ${currentMediaIndex + 1}`}
+                  className="max-w-full max-h-full object-contain"
+                />
+              )}
             </div>
-
-            {/* Next Button */}
-            {lightboxImages.length > 1 && (
+            {lightboxMedia.length > 1 && (
               <Button
                 variant="ghost"
                 size="icon"
-                onClick={nextImage}
+                onClick={nextMedia}
                 className="cursor-target absolute right-4 z-50 text-white hover:bg-white/20 rounded-full h-12 w-12"
               >
                 <ChevronRight className="h-8 w-8" />
               </Button>
             )}
-
-            {/* Image Counter */}
-            {lightboxImages.length > 1 && (
+            {lightboxMedia.length > 1 && (
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/70 text-white px-4 py-2 rounded-full text-sm">
-                {currentImageIndex + 1} / {lightboxImages.length}
+                {currentMediaIndex + 1} / {lightboxMedia.length}
               </div>
             )}
-
-            {/* Thumbnails */}
-            {lightboxImages.length > 1 && (
+            {lightboxMedia.length > 1 && (
               <div className="absolute bottom-16 left-1/2 -translate-x-1/2 flex gap-2 max-w-full overflow-x-auto px-4 py-2">
-                {lightboxImages.map((img, idx) => (
+                {lightboxMedia.map((item, idx) => (
                   <div
-                    key={idx}
-                    onClick={() => setCurrentImageIndex(idx)}
+                    key={item.id}
+                    onClick={() => setCurrentMediaIndex(idx)}
                     className={`cursor-target relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 transition-all duration-300 ${
-                      idx === currentImageIndex
+                      idx === currentMediaIndex
                         ? "ring-2 ring-white scale-110"
                         : "opacity-60 hover:opacity-100"
                     }`}
                   >
-                    <img
-                      src={img}
-                      alt={`Thumbnail ${idx + 1}`}
-                      className="w-full h-full object-cover"
-                    />
+                    {item.fileType === "video" ? (
+                      <>
+                        <video
+                          src={item.fileUrl}
+                          className="w-full h-full object-cover"
+                        />
+                        <Play className="absolute inset-0 m-auto h-4 w-4 text-white" />
+                      </>
+                    ) : (
+                      <img
+                        src={item.fileUrl}
+                        alt={`Thumbnail ${idx + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
                   </div>
                 ))}
               </div>

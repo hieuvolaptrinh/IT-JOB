@@ -34,7 +34,7 @@ export interface RegisterHRRequest {
   dateOfBirth?: string;
   avatar?: string;
   coverImage?: string;
-  
+
   // Company Info
   companyName: string;
   companyAvatar?: string;
@@ -327,4 +327,45 @@ export interface SkillRequest {
 export interface Skill {
   id: number;
   name: string;
+}
+
+// Attachment Types
+export interface AttachmentResponse {
+  id: number;
+  fileUrl: string;
+  fileType: string; // "image" or "video"
+}
+
+// Interaction/Comment Types
+export interface CommentResponse {
+  id: number;
+  user: PostUser;
+  content: string;
+  isLiked: boolean;
+  createdAt: string;
+  attachments: AttachmentResponse[];
+}
+
+export interface LikeResponse {
+  postId: number;
+  userId: number;
+  isLiked: boolean;
+  totalLikes: number;
+}
+
+// Extended Post Response with full interaction data
+export interface FullPostResponse {
+  id: number;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  user?: PostUser;
+  company?: PostCompany;
+  attachments: AttachmentResponse[];
+  interaction: {
+    totalLikes: number;
+    totalComments: number;
+    isLikedByCurrentUser: boolean;
+    comments: CommentResponse[];
+  };
 }

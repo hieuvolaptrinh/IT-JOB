@@ -16,7 +16,10 @@ export const jobApi = {
 
   // Lấy công việc theo công ty
   getByCompany: (companyId: number, pageNumber: number = 1, pageSize: number = 10, token?: string) => {
-    return apiGetPaginated<JobResponse>(`${ENDPOINT}/company/${companyId}`, pageNumber, pageSize, { token });
+    return apiGetPaginated<JobResponse>(`${ENDPOINT}/by-company`, pageNumber, pageSize, { 
+      params: { companyId },
+      token 
+    });
   },
 
   // Tạo công việc mới

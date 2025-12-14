@@ -3,24 +3,24 @@ import { Briefcase, Users, Calendar, FileText } from "lucide-react";
 
 const kpiData = [
   {
-    title: "Open Jobs",
+    title: "Vị trí đang tuyển",
     value: 24,
     icon: <Briefcase className="h-8 w-8" />,
     trend: 12,
   },
   {
-    title: "New Candidates",
+    title: "Ứng viên mới",
     value: 156,
     icon: <Users className="h-8 w-8" />,
     trend: 8,
   },
   {
-    title: "Today's Interviews",
+    title: "Phỏng vấn hôm nay",
     value: 7,
     icon: <Calendar className="h-8 w-8" />,
   },
   {
-    title: "Total Applications",
+    title: "Số đơn ứng tuyển",
     value: 342,
     icon: <FileText className="h-8 w-8" />,
     trend: 15,

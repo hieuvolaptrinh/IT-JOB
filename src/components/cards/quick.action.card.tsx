@@ -11,17 +11,12 @@ import {
 const QuickActions = () => {
   const actions = [
     {
-      label: "Post New Job",
+      label: "Đăng lên công việc mới",
       icon: <Plus className="h-4 w-4" />,
       variant: "default" as const,
     },
     {
-      label: "Create Pipeline",
-      icon: <UserPlus className="h-4 w-4" />,
-      variant: "outline" as const,
-    },
-    {
-      label: "Schedule Interview",
+      label: "Lịch phỏng vấn",
       icon: <Calendar className="h-4 w-4" />,
       variant: "outline" as const,
     },
@@ -30,7 +25,7 @@ const QuickActions = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-mono">Quick Actions</CardTitle>
+        <CardTitle className="font-mono">Thao tác nhanh</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 gap-3">

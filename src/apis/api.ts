@@ -32,10 +32,24 @@ async function handleResponse<T>(response: Response): Promise<T> {
     throw new Error(error.message || `HTTP Error: ${response.status}`);
   }
 
-  const data = await response.json();
+  // Check if response has content (some DELETE requests return empty body)
+  const contentType = response.headers.get("content-type");
+  const contentLength = response.headers.get("content-length");
+  
+  // If no content or content-length is 0, return empty object
+  if (contentLength === "0" || !contentType?.includes("application/json")) {
+    return {} as T;
+  }
 
-  // Xử lý .NET JSON format với $values
-  return transformDotNetResponse(data);
+  // Try to parse JSON, return empty object if fails
+  try {
+    const data = await response.json();
+    // Xử lý .NET JSON format với $values
+    return transformDotNetResponse(data);
+  } catch (error) {
+    // If JSON parsing fails (empty body), return empty object
+    return {} as T;
+  }
 }
 
 // Transform .NET JSON response (xử lý $values từ ReferenceHandler)

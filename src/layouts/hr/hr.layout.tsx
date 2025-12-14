@@ -28,22 +28,68 @@ import {
 } from "@/components/ui/shadcn/avatar";
 
 import Routes from "@/routes";
+import { jobApi } from "@/apis/job.api";
+import { applicationApi } from "@/apis/application.api";
 
-const NAVIGATION_ITEMS: NavigationItem[] = [
-  { href: "/hr", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "/hr/jobs", icon: Briefcase, label: "Jobs", badge: 3 },
-  { href: "/hr/candidates", icon: Users, label: "Candidates", badge: 8 },
-  { href: "/hr/pipeline", icon: GitBranch, label: "Pipeline" },
-  { href: "/hr/infor", icon: Building2, label: "Company Info" },
+const BASE_NAVIGATION_ITEMS: NavigationItem[] = [
+  { href: "/hr", icon: LayoutDashboard, label: "Bảng Điều Khiển" },
+  { href: "/hr/jobs", icon: Briefcase, label: "Công Việc" },
+  { href: "/hr/candidates", icon: Users, label: "Ứng Viên" },
+  { href: "/hr/infor", icon: Building2, label: "Thông Tin Công Ty" },
 ];
+
 export function HRLayout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [jobCount, setJobCount] = React.useState(0);
+  const [candidateCount, setCandidateCount] = React.useState(0);
+  const [notificationCount, setNotificationCount] = React.useState(0);
+  const [companyName, setCompanyName] = React.useState("Đội ngũ HR");
+  const [companyAvatar, setCompanyAvatar] = React.useState("");
   const pathname = usePathname();
+
+  // Fetch dynamic data
+  React.useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const token = "your-token-here"; // TODO: Get from auth context
+        const companyId = 1; // TODO: Get from auth context
+
+        // Fetch jobs count
+        const jobsResponse = await jobApi.getByCompany(companyId, 1, 1, token);
+        setJobCount(jobsResponse.totalItems || 0);
+
+        // Fetch candidates count
+        const candidatesResponse = await applicationApi.getByCompany(companyId, 1, 1, token);
+        setCandidateCount(candidatesResponse.totalItems || 0);
+
+        // TODO: Fetch company info and notifications
+        // const companyInfo = await companyApi.getById(companyId, token);
+        // setCompanyName(companyInfo.name);
+        // setCompanyAvatar(companyInfo.avatar);
+        // setNotificationCount(notifications.length);
+      } catch (error) {
+        console.error("Error fetching layout data:", error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // Dynamic navigation items with badges
+  const navigationItems = BASE_NAVIGATION_ITEMS.map(item => {
+    if (item.href === "/hr/jobs") {
+      return { ...item, badge: jobCount > 0 ? jobCount : undefined };
+    }
+    if (item.href === "/hr/candidates") {
+      return { ...item, badge: candidateCount > 0 ? candidateCount : undefined };
+    }
+    return item;
+  });
 
   // Navigation Component
   const NavigationContent = () => (
     <nav className="space-y-2">
-      {NAVIGATION_ITEMS.map((item) => {
+      {navigationItems.map((item) => {
         const Icon = item.icon;
         const isActive = pathname === item.href;
         return (
@@ -72,19 +118,20 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
       })}
     </nav>
   );
+
   const ProfileCard = () => (
     <div className="p-4 bg-card rounded-lg border">
       <div className="space-y-2">
-        <h3 className="font-semibold font-mono">HR Team</h3>
-        <p className="text-sm text-muted-foreground">Talent Acquisition</p>
+        <h3 className="font-semibold font-mono">{companyName}</h3>
+        <p className="text-sm text-muted-foreground">Tuyển Dụng Nhân Tài</p>
         <div className="flex space-x-4 text-xs font-mono">
           <div>
-            <span className="text-muted-foreground">Jobs:</span>
-            <span className="ml-1 font-bold">12</span>
+            <span className="text-muted-foreground">Công việc:</span>
+            <span className="ml-1 font-bold">{jobCount}</span>
           </div>
           <div>
-            <span className="text-muted-foreground">Candidates:</span>
-            <span className="ml-1 font-bold">245</span>
+            <span className="text-muted-foreground">Ứng viên:</span>
+            <span className="ml-1 font-bold">{candidateCount}</span>
           </div>
         </div>
       </div>
@@ -138,7 +185,7 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search candidates, jobs..."
+                placeholder="Tìm kiếm ứng viên, công việc..."
                 className="pl-10 font-mono text-sm"
               />
             </div>
@@ -146,11 +193,15 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center space-x-4">
             <Button variant="ghost" size="sm" className="relative">
               <Bell className="h-5 w-5" />
-              <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 text-xs">
-                3
-              </Badge>
+              {notificationCount > 0 && (
+                <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 text-xs">
+                  {notificationCount}
+                </Badge>
+              )}
             </Button>
-            <Button className="font-mono">Post Job</Button>
+            <Link href="/hr/jobs/create">
+              <Button className="font-mono">Đăng Tin</Button>
+            </Link>
           </div>
         </div>
       </header>
@@ -169,7 +220,7 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
           <SheetContent side="left" className="w-64 p-0">
             <div className="p-6 space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold font-mono">HR Portal</h2>
+                <h2 className="text-lg font-bold font-mono">Cổng HR</h2>
                 <Button
                   variant="ghost"
                   size="sm"

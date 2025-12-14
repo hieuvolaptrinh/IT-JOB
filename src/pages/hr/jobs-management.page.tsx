@@ -1,153 +1,329 @@
 "use client";
 
-import * as React from "react";
+import { useState, useEffect } from "react";
 import { Badge } from "@/components/ui/shadcn/badge";
 import { Button } from "@/components/ui/shadcn/button";
-
 import { DataTable } from "../../components/cards/data-table.card";
-import { Job } from "@/types/test.type";
-import { hrJobs } from "@/types/test.type";
+import { jobApi } from "@/apis/job.api";
+import { JobDetailModal } from "@/components/modals/job-detail.modal";
+
+interface JobData {
+  id: number;
+  title: string;
+  description: string;
+  type: string;
+  status: string;
+  quantity: number;
+  deadline: string;
+  createdAt: string;
+  company: {
+    id: number;
+    name: string;
+    avatar?: string;
+    website?: string;
+    address?: string;
+    city?: string;
+  };
+  skills: Array<{
+    id: number;
+    name: string;
+  }>;
+}
 
 const JobsManagement = () => {
+  const [jobs, setJobs] = useState<JobData[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [totalItems, setTotalItems] = useState(0);
+
+  // Modal state
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<"view" | "edit">("view");
+  const [selectedJob, setSelectedJob] = useState<JobData | null>(null);
+
+  // Edit form
+  const [editForm, setEditForm] = useState({
+    companyId: 0,
+    title: "",
+    description: "",
+    type: "",
+    quantity: 0,
+    deadline: "",
+    status: "",
+  });
+
+  useEffect(() => {
+    fetchJobs();
+  }, []);
+
+  const fetchJobs = async () => {
+    try {
+      setLoading(true);
+      const companyId = 1; // TODO: Get from auth context
+
+      const response = await jobApi.getByCompany(companyId, 1, 50);
+
+      console.log("📦 Jobs Response:", response);
+
+      if (response && response.data) {
+        setJobs(response.data);
+        setTotalItems(response.totalItems || 0);
+      }
+    } catch (error) {
+      console.error("❌ Error fetching jobs:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const getStatusBadge = (status: string) => {
-    const variants = {
-      open: "default",
-      draft: "secondary",
-      closed: "destructive",
-    } as const;
+    const statusConfig = {
+      open: {
+        variant: "default" as const,
+        label: "Đang Mở",
+      },
+      draft: {
+        variant: "secondary" as const,
+        label: "Bản Nháp",
+      },
+      closed: {
+        variant: "destructive" as const,
+        label: "Đã Đóng",
+      },
+    };
+
+    const config =
+      statusConfig[status as keyof typeof statusConfig] || statusConfig.draft;
 
     return (
-      <Badge variant={variants[status as keyof typeof variants] || "secondary"}>
-        {status.toUpperCase()}
+      <Badge variant={config.variant} className="text-xs whitespace-nowrap">
+        {config.label}
+      </Badge>
+    );
+  };
+
+  const getTypeBadge = (type: string) => {
+    const typeLabels = {
+      "full-time": "Toàn thời gian",
+      "part-time": "Bán thời gian",
+      contract: "Hợp đồng",
+      internship: "Thực tập",
+    };
+
+    return (
+      <Badge variant="outline" className="text-xs whitespace-nowrap">
+        {typeLabels[type as keyof typeof typeLabels] || type}
       </Badge>
     );
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
+    return new Date(dateString).toLocaleDateString("vi-VN", {
+      day: "2-digit",
+      month: "2-digit",
       year: "numeric",
     });
   };
 
-  const renderSkills = (skills: string[]) => (
-    <div className="flex flex-wrap gap-1">
-      {skills.slice(0, 2).map((skill) => (
-        <Badge key={skill} variant="outline" className="text-xs">
-          {skill}
-        </Badge>
-      ))}
-      {skills.length > 2 && (
-        <Badge variant="outline" className="text-xs">
-          +{skills.length - 2}
-        </Badge>
-      )}
-    </div>
-  );
-
   const columns = [
     {
-      key: "title" as keyof Job,
-      header: "Job Title",
+      key: "title" as keyof JobData,
+      header: "Công Việc",
       sortable: true,
-      render: (value: string, row: Job) => (
-        <div className="space-y-1">
-          <div className="font-medium">{value}</div>
-          <div className="text-sm text-muted-foreground font-mono">
-            {row.department}
+      render: (value: string, row: JobData) => (
+        <div className="space-y-0.5 min-w-[150px] max-w-[200px]">
+          <div className="font-medium text-xs line-clamp-1">{value}</div>
+          <div className="text-[10px] text-muted-foreground line-clamp-1">
+            {row.description}
           </div>
         </div>
       ),
     },
     {
-      key: "location" as keyof Job,
-      header: "Location",
+      key: "type" as keyof JobData,
+      header: "Loại",
       sortable: true,
+      render: (value: string) => getTypeBadge(value),
     },
     {
-      key: "salary" as keyof Job,
-      header: "Salary",
-      sortable: false,
-      render: (value: string) => (
-        <span className="font-mono text-sm">{value}</span>
-      ),
-    },
-    {
-      key: "status" as keyof Job,
-      header: "Status",
+      key: "status" as keyof JobData,
+      header: "TT",
       sortable: true,
       render: (value: string) => getStatusBadge(value),
     },
     {
-      key: "applicants" as keyof Job,
-      header: "Applicants",
+      key: "quantity" as keyof JobData,
+      header: "SL",
       sortable: true,
-      render: (value: number) => (
-        <span className="font-mono font-bold">{value}</span>
+      render: (value: number) => <span className="font-bold text-xs">{value}</span>,
+    },
+    {
+      key: "skills" as keyof JobData,
+      header: "Kỹ Năng",
+      sortable: false,
+      render: (value: Array<{ id: number; name: string }>) => (
+        <div className="flex gap-1 max-w-[100px] flex-wrap">
+          {value.slice(0, 1).map((skill) => (
+            <Badge
+              key={skill.id}
+              variant="outline"
+              className="text-[10px] px-1 py-0"
+            >
+              {skill.name}
+            </Badge>
+          ))}
+          {value.length > 1 && (
+            <Badge variant="outline" className="text-[10px] px-1 py-0">
+              +{value.length - 1}
+            </Badge>
+          )}
+        </div>
       ),
     },
     {
-      key: "skills" as keyof Job,
-      header: "Skills",
-      sortable: false,
-      render: (value: string[]) => renderSkills(value),
-    },
-    {
-      key: "datePosted" as keyof Job,
-      header: "Posted",
+      key: "deadline" as keyof JobData,
+      header: "Hạn",
       sortable: true,
       render: (value: string) => (
-        <span className="font-mono text-sm">{formatDate(value)}</span>
+        <span className="text-[10px] whitespace-nowrap">{formatDate(value)}</span>
       ),
     },
   ];
 
   const filterOptions = [
-    { value: "open", label: "Open" },
-    { value: "draft", label: "Draft" },
-    { value: "closed", label: "Closed" },
+    { value: "open", label: "Đang Mở" },
+    { value: "draft", label: "Bản Nháp" },
+    { value: "closed", label: "Đã Đóng" },
   ];
 
-  const handleRowAction = (action: string, job: Job) => {
+  const jobActions = [
+    { key: "view", label: "Xem", className: "text-blue-600" },
+    { key: "edit", label: "Sửa", className: "text-orange-600" },
+    { key: "delete", label: "Gỡ Bỏ", className: "text-destructive" },
+  ];
+
+  const handleViewJob = async (jobId: number) => {
+    try {
+      const response = await jobApi.getById(jobId);
+      console.log("📦 Job Detail:", response);
+      setSelectedJob(response as any);
+      setModalMode("view");
+      setModalOpen(true);
+    } catch (error) {
+      console.error("❌ Error fetching job detail:", error);
+      alert("Không thể tải thông tin công việc");
+    }
+  };
+
+  const handleEditJob = async (job: JobData) => {
+    try {
+      const response = await jobApi.getById(job.id);
+      const jobDetail = response as any;
+
+      setSelectedJob(jobDetail);
+      setEditForm({
+        companyId: jobDetail.company.id,
+        title: jobDetail.title,
+        description: jobDetail.description,
+        type: jobDetail.type,
+        quantity: jobDetail.quantity,
+        deadline: jobDetail.deadline.split("T")[0],
+        status: jobDetail.status,
+      });
+      setModalMode("edit");
+      setModalOpen(true);
+    } catch (error) {
+      console.error("❌ Error fetching job for edit:", error);
+      alert("Không thể tải thông tin công việc");
+    }
+  };
+
+  const handleSaveEdit = async () => {
+    if (!selectedJob) return;
+
+    try {
+      // TODO: Get token from auth context
+      const token = "your-token-here";
+
+      await jobApi.update(selectedJob.id, editForm, token);
+      alert("Cập nhật thành công!");
+      setModalOpen(false);
+      fetchJobs(); // Reload data
+    } catch (error) {
+      console.error("❌ Error updating job:", error);
+      alert("Cập nhật thất bại!");
+    }
+  };
+
+  const handleDeleteJob = async (job: JobData) => {
+    if (!confirm(`Bạn có chắc muốn gỡ bỏ tin "${job.title}"?`)) return;
+
+    try {
+      // TODO: Get token from auth context
+      const token = "your-token-here";
+
+      await jobApi.delete(job.id, token);
+      alert("Đã gỡ bỏ thành công!");
+      fetchJobs(); // Reload data
+    } catch (error) {
+      console.error("❌ Error deleting job:", error);
+      alert("Gỡ bỏ thất bại!");
+    }
+  };
+
+  const handleRowAction = (action: string, job: JobData) => {
     switch (action) {
       case "view":
-        console.log("View job:", job);
+        handleViewJob(job.id);
         break;
       case "edit":
-        console.log("Edit job:", job);
+        handleEditJob(job);
         break;
       case "delete":
-        console.log("Delete job:", job);
-        break;
-      default:
+        handleDeleteJob(job);
         break;
     }
   };
 
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-muted-foreground">Đang tải...</div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-2">
-          <h1 className="text-3xl font-bold font-mono">Jobs Management</h1>
-          <p className="text-muted-foreground">
-            Manage all job postings and track applications
-          </p>
+          <h1 className="text-3xl font-bold font-mono">Quản Lý Công Việc</h1>
+          <p className="text-muted-foreground">Quản lý {totalItems} tin tuyển dụng</p>
         </div>
-        <Button className="font-mono">Post New Job</Button>
+        <Button className="font-mono">Đăng Tin Tuyển Dụng</Button>
       </div>
 
-      {/* Jobs Table */}
       <DataTable
-        data={hrJobs as any}
+        data={jobs}
         columns={columns}
         searchKey="title"
         filterKey="status"
         filterOptions={filterOptions}
+        actions={jobActions}
         onRowAction={handleRowAction}
+      />
+
+      {/* Job Detail Modal */}
+      <JobDetailModal
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+        mode={modalMode}
+        job={selectedJob}
+        form={editForm}
+        onFormChange={setEditForm}
+        onSave={handleSaveEdit}
       />
     </div>
   );
 };
+
 export default JobsManagement;

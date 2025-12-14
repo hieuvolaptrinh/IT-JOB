@@ -34,7 +34,7 @@ function ActivityFeed() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-mono">Recent Activity</CardTitle>
+        <CardTitle className="font-mono">Hoạt động gần đây</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">

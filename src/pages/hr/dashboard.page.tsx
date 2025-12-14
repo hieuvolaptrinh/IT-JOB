@@ -1,5 +1,5 @@
 import KPI from "@/sections/hr/kpi.section";
-import QuickActions from "@/components/cards/quiz.action.card";
+import QuickActions from "@/components/cards/quick.action.card";
 import ActivityFeed from "@/components/cards/activity-feed.card";
 
 const HRDashboard = () => {
@@ -7,9 +7,9 @@ const HRDashboard = () => {
     <div className="space-y-6">
       {/* Header */}
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold font-mono">HR Dashboard</h1>
+        <h1 className="text-3xl font-bold font-mono">Bảng Điều Khiển HR</h1>
         <p className="text-muted-foreground">
-          Overview of recruitment activities and metrics
+          Tổng quan về hoạt động tuyển dụng và các chỉ số
         </p>
       </div>
 

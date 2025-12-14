@@ -31,6 +31,12 @@ interface Column<T> {
   render?: (value: any, row: T) => React.ReactNode;
 }
 
+interface ActionItem {
+  key: string;
+  label: string;
+  className?: string;
+}
+
 interface DataTableProps<T> {
   data: T[];
   columns: Column<T>[];
@@ -39,6 +45,7 @@ interface DataTableProps<T> {
   filterKey?: keyof T;
   filterOptions?: { value: string; label: string }[];
   onRowAction?: (action: string, row: T) => void;
+  actions?: ActionItem[];
   className?: string;
 }
 
@@ -50,8 +57,18 @@ export function DataTable<T extends Record<string, any>>({
   filterKey,
   filterOptions,
   onRowAction,
+  actions,
   className,
 }: DataTableProps<T>) {
+  // Default actions if not provided
+  const defaultActions: ActionItem[] = [
+    { key: "accept", label: "Chấp Nhận", className: "text-green-600" },
+    { key: "reject", label: "Từ Chối", className: "text-red-600" },
+    { key: "email", label: "Gửi Email", className: "text-blue-600" },
+    { key: "delete", label: "Xóa", className: "text-destructive" },
+  ];
+
+  const menuActions = actions || defaultActions;
   const [search, setSearch] = React.useState("");
   const [filter, setFilter] = React.useState<string>("all");
   const [sortBy, setSortBy] = React.useState<keyof T | null>(null);
@@ -140,11 +157,11 @@ export function DataTable<T extends Record<string, any>>({
         <div className="hidden md:block">
           <div className="border rounded-lg overflow-hidden">
             {/* Table Header */}
-            <div className="grid grid-cols-12 bg-muted/50 border-b">
+            <div className="grid grid-cols-12 bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30 border-b">
               {columns.map((column, index) => (
                 <div
                   key={String(column.key)}
-                  className={`p-3 text-sm font-semibold font-mono text-muted-foreground ${
+                  className={`p-3 text-sm font-semibold font-mono text-foreground ${
                     index === columns.length - 1 ? "col-span-1" : "col-span-2"
                   }`}
                 >
@@ -204,21 +221,15 @@ export function DataTable<T extends Record<string, any>>({
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="font-mono">
-                          <DropdownMenuItem
-                            onClick={() => onRowAction("view", row)}
-                          >
-                            View
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => onRowAction("edit", row)}
-                          >
-                            Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => onRowAction("delete", row)}
-                          >
-                            Delete
-                          </DropdownMenuItem>
+                          {menuActions.map((action) => (
+                            <DropdownMenuItem
+                              key={action.key}
+                              onClick={() => onRowAction(action.key, row)}
+                              className={action.className}
+                            >
+                              {action.label}
+                            </DropdownMenuItem>
+                          ))}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     )}
@@ -268,21 +279,15 @@ export function DataTable<T extends Record<string, any>>({
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent className="w-full font-mono">
-                          <DropdownMenuItem
-                            onClick={() => onRowAction("view", row)}
-                          >
-                            View
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => onRowAction("edit", row)}
-                          >
-                            Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => onRowAction("delete", row)}
-                          >
-                            Delete
-                          </DropdownMenuItem>
+                          {menuActions.map((action) => (
+                            <DropdownMenuItem
+                              key={action.key}
+                              onClick={() => onRowAction(action.key, row)}
+                              className={action.className}
+                            >
+                              {action.label}
+                            </DropdownMenuItem>
+                          ))}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>

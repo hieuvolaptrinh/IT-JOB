@@ -67,10 +67,10 @@ const HRCompanyInfo = () => {
       <div className="flex items-center justify-between">
         <div className="space-y-2">
           <h1 className="text-4xl font-bold font-mono bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
-            Company Information
+            Thông Tin Công Ty
           </h1>
           <p className="text-muted-foreground text-lg">
-            Manage your company profile and information
+            Quản lý hồ sơ và thông tin công ty của bạn
           </p>
         </div>
         <Button 
@@ -85,12 +85,12 @@ const HRCompanyInfo = () => {
           {isEditing ? (
             <>
               <Save className="h-4 w-4" />
-              Save Changes
+              Lưu Thay Đổi
             </>
           ) : (
             <>
               <Edit className="h-4 w-4" />
-              Edit Profile
+              Chỉnh Sửa
             </>
           )}
         </Button>
@@ -111,7 +111,7 @@ const HRCompanyInfo = () => {
               className="absolute top-4 right-4 gap-2 cursor-target"
             >
               <Camera className="h-4 w-4" />
-              Change Cover
+              Đổi Ảnh Bìa
             </Button>
           )}
         </div>
@@ -174,7 +174,7 @@ const HRCompanyInfo = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Total Jobs</p>
+                <p className="text-sm text-muted-foreground">Tổng Công Việc</p>
                 <p className="text-3xl font-bold text-blue-600">{companyData.stats.totalJobs}</p>
               </div>
               <Briefcase className="h-10 w-10 text-blue-600" />
@@ -185,7 +185,7 @@ const HRCompanyInfo = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Active Jobs</p>
+                <p className="text-sm text-muted-foreground">Đang Tuyển</p>
                 <p className="text-3xl font-bold text-green-600">{companyData.stats.activeJobs}</p>
               </div>
               <TrendingUp className="h-10 w-10 text-green-600" />
@@ -196,7 +196,7 @@ const HRCompanyInfo = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Applications</p>
+                <p className="text-sm text-muted-foreground">Đơn Ứng Tuyển</p>
                 <p className="text-3xl font-bold text-purple-600">{companyData.stats.totalApplications}</p>
               </div>
               <Users className="h-10 w-10 text-purple-600" />
@@ -207,7 +207,7 @@ const HRCompanyInfo = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Hired</p>
+                <p className="text-sm text-muted-foreground">Đã Tuyển</p>
                 <p className="text-3xl font-bold text-orange-600">{companyData.stats.hiredCandidates}</p>
               </div>
               <Star className="h-10 w-10 text-orange-600" />
@@ -218,7 +218,7 @@ const HRCompanyInfo = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Success Rate</p>
+                <p className="text-sm text-muted-foreground">Tỷ Lệ Thành Công</p>
                 <p className="text-3xl font-bold text-cyan-600">
                   {Math.round((companyData.stats.hiredCandidates / companyData.stats.totalApplications) * 100)}%
                 </p>
@@ -232,19 +232,19 @@ const HRCompanyInfo = () => {
       {/* Detailed Information */}
       <Tabs defaultValue="basic" className="w-full">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="basic" className="cursor-target">Basic Information</TabsTrigger>
-          <TabsTrigger value="contact" className="cursor-target">Contact Details</TabsTrigger>
-          <TabsTrigger value="benefits" className="cursor-target">Benefits & Culture</TabsTrigger>
+          <TabsTrigger value="basic" className="cursor-target">Thông Tin Cơ Bản</TabsTrigger>
+          <TabsTrigger value="contact" className="cursor-target">Thông Tin Liên Hệ</TabsTrigger>
+          <TabsTrigger value="benefits" className="cursor-target">Phúc Lợi & Văn Hóa</TabsTrigger>
         </TabsList>
 
         <TabsContent value="basic" className="space-y-4 mt-6">
           <Card>
             <CardHeader>
-              <CardTitle>Company Overview</CardTitle>
+              <CardTitle>Tổng Quan Công Ty</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
-                <Label htmlFor="companyName">Company Name</Label>
+                <Label htmlFor="companyName">Tên Công Ty</Label>
                 <Input 
                   id="companyName" 
                   value={companyData.name} 
@@ -253,7 +253,7 @@ const HRCompanyInfo = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="tagline">Tagline</Label>
+                <Label htmlFor="tagline">Khẩu Hiệu</Label>
                 <Input 
                   id="tagline" 
                   value={companyData.tagline} 
@@ -263,7 +263,7 @@ const HRCompanyInfo = () => {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="industry">Industry</Label>
+                  <Label htmlFor="industry">Ngành Nghề</Label>
                   <Input 
                     id="industry" 
                     value={companyData.industry} 
@@ -272,7 +272,7 @@ const HRCompanyInfo = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="size">Company Size</Label>
+                  <Label htmlFor="size">Quy Mô Công Ty</Label>
                   <Input 
                     id="size" 
                     value={companyData.companySize} 
@@ -282,7 +282,7 @@ const HRCompanyInfo = () => {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
+                <Label htmlFor="description">Mô Tả</Label>
                 <textarea 
                   id="description"
                   value={companyData.description}
@@ -298,7 +298,7 @@ const HRCompanyInfo = () => {
         <TabsContent value="contact" className="space-y-4 mt-6">
           <Card>
             <CardHeader>
-              <CardTitle>Contact Information</CardTitle>
+              <CardTitle>Thông Tin Liên Hệ</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
@@ -326,7 +326,7 @@ const HRCompanyInfo = () => {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="phone">Phone</Label>
+                <Label htmlFor="phone">Số Điện Thoại</Label>
                 <div className="flex gap-2">
                   <Phone className="h-5 w-5 text-muted-foreground mt-2" />
                   <Input 
@@ -338,7 +338,7 @@ const HRCompanyInfo = () => {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="address">Address</Label>
+                <Label htmlFor="address">Địa Chỉ</Label>
                 <div className="flex gap-2">
                   <MapPin className="h-5 w-5 text-muted-foreground mt-2" />
                   <Input 
@@ -351,7 +351,7 @@ const HRCompanyInfo = () => {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="city">City</Label>
+                  <Label htmlFor="city">Thành Phố</Label>
                   <Input 
                     id="city" 
                     value={companyData.city} 
@@ -360,7 +360,7 @@ const HRCompanyInfo = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="country">Country</Label>
+                  <Label htmlFor="country">Quốc Gia</Label>
                   <Input 
                     id="country" 
                     value={companyData.country} 
@@ -376,7 +376,7 @@ const HRCompanyInfo = () => {
         <TabsContent value="benefits" className="space-y-4 mt-6">
           <Card>
             <CardHeader>
-              <CardTitle>Employee Benefits</CardTitle>
+              <CardTitle>Phúc Lợi Nhân Viên</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

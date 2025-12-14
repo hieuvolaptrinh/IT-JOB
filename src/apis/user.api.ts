@@ -8,6 +8,11 @@ import type {
 const ENDPOINT = "/api/User";
 
 export const userApi = {
+  // Lấy danh sách tất cả users (admin)
+  getAll: (pageNumber: number = 1, pageSize: number = 10, token?: string) => {
+    return apiGetPaginated<UserResponse>(ENDPOINT, pageNumber, pageSize, { token });
+  },
+
   // Lấy thông tin user theo ID
   getById: (id: number, token?: string) => {
     return apiGet<UserResponse>(`${ENDPOINT}/${id}`, { token });

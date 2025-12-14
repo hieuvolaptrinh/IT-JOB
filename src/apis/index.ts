@@ -7,6 +7,7 @@ export { postApi } from './post.api';
 export { reviewApi } from './review.api';
 export { skillApi } from './skill.api';
 export { applicationApi } from './application.api';
+export { userApi } from './user.api';
 
 // Export các hàm API chung nếu cần custom
 export { 

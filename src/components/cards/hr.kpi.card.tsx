@@ -11,7 +11,7 @@ interface KPICardProps {
 }
 
 // KPICard component
-function KPICard({ title, value, icon, trend, className }: KPICardProps) {
+function HrKPICard({ title, value, icon, trend, className }: KPICardProps) {
   return (
     <Card className={cn(className, "cursor-target hover:shadow-lg transition-shadow")}>
       <CardContent className="p-6">
@@ -36,4 +36,4 @@ function KPICard({ title, value, icon, trend, className }: KPICardProps) {
   );
 }
 
-export default KPICard;
+export default HrKPICard;

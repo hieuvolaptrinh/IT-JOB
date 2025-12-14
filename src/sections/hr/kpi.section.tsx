@@ -1,4 +1,4 @@
-import KPICard from "@/components/cards/kpi.card";
+import HrKPICard from "@/components/cards/hr.kpi.card";
 import { Briefcase, Users, Calendar, FileText } from "lucide-react";
 
 const kpiData = [
@@ -32,7 +32,7 @@ const KPI = () => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {kpiData.map((kpi, index) => (
-        <KPICard
+        <HrKPICard
           key={index}
           title={kpi.title}
           value={kpi.value}

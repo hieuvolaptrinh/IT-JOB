@@ -7,13 +7,14 @@ import {
   LayoutDashboard,
   Briefcase,
   Users,
-  GitBranch,
   Bell,
   Search,
   Menu,
   X,
   Building2,
   Home,
+  LogOut,
+  Plus,
 } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { Input } from "@/components/ui/shadcn/input";
@@ -22,6 +23,7 @@ import { Sheet, SheetContent } from "@/components/ui/shadcn/sheet";
 import { cn } from "@/lib/utils";
 import { NavigationItem } from "@/types/test.type";
 import { ModeToggle } from "@/components/ui/customs/toggle-them";
+import { ScrollArea } from "@/components/ui/shadcn/scroll-area";
 
 import {
   Avatar,
@@ -53,22 +55,14 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     const fetchData = async () => {
       try {
-        const token = "your-token-here"; // TODO: Get from auth context
-        const companyId = 1; // TODO: Get from auth context
+        const token = "your-token-here";
+        const companyId = 1;
 
-        // Fetch jobs count
         const jobsResponse = await jobApi.getByCompany(companyId, 1, 1, token);
         setJobCount(jobsResponse.totalItems || 0);
 
-        // Fetch candidates count
         const candidatesResponse = await applicationApi.getByCompany(companyId, 1, 1, token);
         setCandidateCount(candidatesResponse.totalItems || 0);
-
-        // TODO: Fetch company info and notifications
-        // const companyInfo = await companyApi.getById(companyId, token);
-        // setCompanyName(companyInfo.name);
-        // setCompanyAvatar(companyInfo.avatar);
-        // setNotificationCount(notifications.length);
       } catch (error) {
         console.error("Error fetching layout data:", error);
       }
@@ -88,9 +82,8 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
     return item;
   });
 
-  // Navigation Component
   const NavigationContent = () => (
-    <nav className="space-y-2">
+    <nav className="space-y-1">
       {navigationItems.map((item) => {
         const Icon = item.icon;
         const isActive = pathname === item.href;
@@ -99,18 +92,21 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
             key={item.href}
             href={item.href}
             className={cn(
-              "flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-target",
+              "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200",
               isActive
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/25"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent"
             )}
           >
-            <Icon className="h-4 w-4" />
-            <span className="font-mono">{item.label}</span>
+            <Icon className="h-4 w-4 flex-shrink-0" />
+            <span className="flex-1">{item.label}</span>
             {item.badge && (
               <Badge
-                variant={isActive ? "secondary" : "default"}
-                className="ml-auto font-mono"
+                variant={isActive ? "secondary" : "outline"}
+                className={cn(
+                  "text-xs",
+                  isActive && "bg-white/20 text-white border-white/30"
+                )}
               >
                 {item.badge}
               </Badge>
@@ -122,98 +118,118 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
   );
 
   const ProfileCard = () => (
-    <div className="p-4 bg-card rounded-lg border">
-      <div className="space-y-2">
-        <h3 className="font-semibold font-mono">{companyName}</h3>
-        <p className="text-sm text-muted-foreground">Tuyển Dụng Nhân Tài</p>
-        <div className="flex space-x-4 text-xs font-mono">
+    <div className="p-4 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 rounded-xl border border-emerald-500/20">
+      <div className="space-y-3">
+        <div className="flex items-center gap-3">
+          <Avatar className="h-10 w-10 ring-2 ring-emerald-500/30">
+            <AvatarImage src={companyAvatar || "https://github.com/shadcn.png"} />
+            <AvatarFallback className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold">
+              HR
+            </AvatarFallback>
+          </Avatar>
           <div>
-            <span className="text-muted-foreground">Công việc:</span>
-            <span className="ml-1 font-bold">{jobCount}</span>
+            <h3 className="font-semibold">{companyName}</h3>
+            <p className="text-xs text-muted-foreground">Tuyển Dụng Nhân Tài</p>
           </div>
-          <div>
-            <span className="text-muted-foreground">Ứng viên:</span>
-            <span className="ml-1 font-bold">{candidateCount}</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2 text-xs">
+          <div className="p-2 rounded-lg bg-background/50">
+            <span className="text-muted-foreground block">Công việc</span>
+            <span className="font-bold text-emerald-500">{jobCount}</span>
+          </div>
+          <div className="p-2 rounded-lg bg-background/50">
+            <span className="text-muted-foreground block">Ứng viên</span>
+            <span className="font-bold text-teal-500">{candidateCount}</span>
           </div>
         </div>
       </div>
     </div>
   );
 
+  const SidebarFooter = () => (
+    <div className="p-4 space-y-3 border-t">
+     
+      
+      {/* Back to Home */}
+      <Button variant="outline" className="w-full justify-start gap-3" asChild>
+        <Link href={Routes.home}>
+          <Home className="h-4 w-4" />
+          <span>Về trang chủ</span>
+        </Link>
+      </Button>
+      
+      {/* Logout */}
+      <Button 
+        variant="ghost" 
+        className="w-full justify-start gap-3 text-muted-foreground hover:text-destructive"
+        asChild
+      >
+        <Link href={Routes.home}>
+          <LogOut className="h-4 w-4" />
+          <span>Đăng xuất</span>
+        </Link>
+      </Button>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-background">
-      {/* Top Header */}
-      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur">
+      {/* Top Header - Gradient Style */}
+      <header className="sticky top-0 z-40 w-full border-b bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-cyan-500/20 backdrop-blur-xl">
         <div className="flex h-16 items-center justify-between px-4 lg:px-6">
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center gap-4">
             <Button
               variant="ghost"
-              size="sm"
+              size="icon"
               className="lg:hidden"
               onClick={() => setMobileMenuOpen(true)}
             >
               <Menu className="h-5 w-5" />
             </Button>
-
-            <div className="flex items-center space-x-3">
-              <Link href={Routes.home} className="cursor-target">
-                <Avatar className="h-8 w-8 ring-2 ring-primary/20 cursor-target">
-                  <AvatarImage
-                    src="https://github.com/shadcn.png"
-                    alt="IT Job"
-                  />
-                  <AvatarFallback className="bg-gradient-to-br from-sky-400 to-purple-600 text-white font-semibold">
-                    IJ
-                  </AvatarFallback>
-                </Avatar>
+            <div className="flex items-center gap-3">
+              <Link href={Routes.home}>
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold shadow-lg shadow-emerald-500/25">
+                  HR
+                </div>
               </Link>
-              <Link
-                href={Routes.home}
-                className="flex items-center space-x-1 cursor-target"
-              >
-                <h1 className="text-xl font-bold">
-                  <span className="bg-gradient-to-r from-sky-500 to-purple-600 bg-clip-text text-transparent">
-                    IT
+              <div className="hidden sm:block">
+                <h1 className="text-lg font-bold">
+                  <span className="bg-gradient-to-r from-emerald-500 to-teal-600 bg-clip-text text-transparent">
+                    IT-Job
                   </span>
-                  <span className="text-muted-foreground">-</span>
-                  <span className="bg-gradient-to-r from-purple-600 to-fuchsia-500 bg-clip-text text-transparent">
-                    Job
-                  </span>
+                  <span className="text-muted-foreground"> HR Portal</span>
                 </h1>
-              </Link>
+              </div>
             </div>
           </div>
-          <div className="flex-1 max-w-md mx-4">
+
+          {/* Search */}
+          <div className="flex-1 max-w-md mx-4 hidden md:block">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Tìm kiếm ứng viên, công việc..."
-                className="pl-10 font-mono text-sm"
+                className="pl-10 bg-background/50 border-muted-foreground/20"
               />
             </div>
           </div>
-          <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="sm" className="relative">
+
+          {/* Actions */}
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" className="relative">
               <Bell className="h-5 w-5" />
               {notificationCount > 0 && (
-                <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 text-xs">
+                <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-emerald-500 text-[10px] text-white flex items-center justify-center font-bold">
                   {notificationCount}
-                </Badge>
+                </span>
               )}
             </Button>
             <Link href="/hr/jobs/create">
-              <Button className="font-mono">Đăng Tin</Button>
-            </Link>
-            
-            {/* Back to Home */}
-            <Link href={Routes.home}>
-              <Button variant="outline" size="sm" className="font-mono">
-                <Home className="h-4 w-4 mr-2" />
-                Trang chủ
+              <Button className="hidden sm:flex bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-lg shadow-emerald-500/25">
+                <Plus className="h-4 w-4 mr-2" />
+                Đăng Tin
               </Button>
             </Link>
-            
-            {/* Theme Toggle */}
             <ModeToggle />
           </div>
         </div>
@@ -221,35 +237,44 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
 
       <div className="flex">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:block w-64 border-r bg-muted/10">
-          <div className="p-6 space-y-6">
-            <ProfileCard />
-            <NavigationContent />
-          </div>
+        <aside className="hidden lg:flex lg:flex-col w-64 border-r bg-gradient-to-b from-emerald-500/15 via-teal-500/10 to-background backdrop-blur-md h-[calc(100vh-4rem)] sticky top-16">
+          <ScrollArea className="flex-1 p-4">
+            <div className="space-y-6">
+              <ProfileCard />
+              <NavigationContent />
+            </div>
+          </ScrollArea>
+          <SidebarFooter />
         </aside>
 
         {/* Mobile Sidebar */}
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-          <SheetContent side="left" className="w-64 p-0">
-            <div className="p-6 space-y-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold font-mono">Cổng HR</h2>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <X className="h-5 w-5" />
-                </Button>
+          <SheetContent side="left" className="w-72 p-0 bg-gradient-to-b from-emerald-500/25 via-teal-500/15 to-background/95 backdrop-blur-xl border-r-emerald-500/30">
+            <div className="flex flex-col h-full">
+              <div className="p-4 border-b bg-gradient-to-r from-emerald-500/10 to-teal-500/10">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold">
+                    HR
+                  </div>
+                  <div>
+                    <h2 className="font-bold">Cổng HR</h2>
+                    <p className="text-xs text-muted-foreground">Quản lý tuyển dụng</p>
+                  </div>
+                </div>
               </div>
-              <ProfileCard />
-              <NavigationContent />
+              <ScrollArea className="flex-1 p-4">
+                <div className="space-y-6">
+                  <ProfileCard />
+                  <NavigationContent />
+                </div>
+              </ScrollArea>
+              <SidebarFooter />
             </div>
           </SheetContent>
         </Sheet>
 
         {/* Main Content */}
-        <main className="flex-1 overflow-hidden">
+        <main className="flex-1 overflow-auto">
           <div className="p-6 lg:p-8 max-w-7xl mx-auto">{children}</div>
         </main>
       </div>

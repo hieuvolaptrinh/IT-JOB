@@ -11,12 +11,12 @@ const Routes = {
   profileEdit: "/profile/edit",
 
   // Dashboard routes (employee)
-  dashboard: "/dashboard",
-  dashboardResume: "/dashboard/resume",
-  dashboardAppliedJobs: "/dashboard/applied-jobs",
-  dashboardSavedJobs: "/dashboard/saved-jobs",
-  dashboardMessages: "/dashboard/messages",
-  dashboardSettings: "/dashboard/settings",
+  dashboard: "/user",
+  dashboardResume: "/user/resume",
+  dashboardAppliedJobs: "/user/applied-jobs",
+  dashboardSavedJobs: "/user/saved-jobs",
+  dashboardMessages: "/user/messages",
+  dashboardSettings: "/user/settings",
 
   // HR routes (employer)
   hr: "/hr",

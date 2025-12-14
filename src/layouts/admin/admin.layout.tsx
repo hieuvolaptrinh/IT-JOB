@@ -22,6 +22,7 @@ import {
   Instagram,
   Plus,
   Building2,
+  Home,
 } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { Input } from "@/components/ui/shadcn/input";
@@ -196,6 +197,14 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               <Plus className="h-4 w-4 mr-2" />
               New Post
             </Button>
+            
+            {/* Back to Home */}
+            <Link href={Routes.home}>
+              <Button variant="ghost" size="sm" className="font-mono">
+                <Home className="h-4 w-4 mr-2" />
+                Home
+              </Button>
+            </Link>
 
             <ModeToggle />
           </div>

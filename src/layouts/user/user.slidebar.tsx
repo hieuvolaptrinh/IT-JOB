@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/shadcn/button";
+import { ModeToggle } from "@/components/ui/customs/toggle-them";
 
 import {
   Sheet,
@@ -17,6 +18,8 @@ import {
   LayoutDashboard,
   Menu,
   X,
+  Home,
+  LogOut,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -99,15 +102,34 @@ export default function UserDashboardSidebar() {
       </ScrollArea>
 
       {/* Footer */}
-      <div className="border-t p-4">
+      <div className="border-t p-4 space-y-3">
+        {/* Theme Toggle */}
+        <div className="flex items-center justify-between px-2">
+          <span className="text-sm text-muted-foreground">Giao diện</span>
+          <ModeToggle />
+        </div>
+        
+        {/* Back to Home */}
         <Button
           variant="outline"
           className="w-full justify-start gap-3"
           asChild
         >
           <Link href={Routes.home}>
-            <X className="h-5 w-5" />
-            <span>Thoát Dashboard</span>
+            <Home className="h-5 w-5" />
+            <span>Về trang chủ</span>
+          </Link>
+        </Button>
+        
+        {/* Logout */}
+        <Button
+          variant="ghost"
+          className="w-full justify-start gap-3 text-muted-foreground hover:text-destructive"
+          asChild
+        >
+          <Link href={Routes.home}>
+            <LogOut className="h-5 w-5" />
+            <span>Đăng xuất</span>
           </Link>
         </Button>
       </div>

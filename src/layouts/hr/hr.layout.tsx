@@ -13,6 +13,7 @@ import {
   Menu,
   X,
   Building2,
+  Home,
 } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { Input } from "@/components/ui/shadcn/input";
@@ -20,6 +21,7 @@ import { Badge } from "@/components/ui/shadcn/badge";
 import { Sheet, SheetContent } from "@/components/ui/shadcn/sheet";
 import { cn } from "@/lib/utils";
 import { NavigationItem } from "@/types/test.type";
+import { ModeToggle } from "@/components/ui/customs/toggle-them";
 
 import {
   Avatar,
@@ -202,6 +204,17 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
             <Link href="/hr/jobs/create">
               <Button className="font-mono">Đăng Tin</Button>
             </Link>
+            
+            {/* Back to Home */}
+            <Link href={Routes.home}>
+              <Button variant="outline" size="sm" className="font-mono">
+                <Home className="h-4 w-4 mr-2" />
+                Trang chủ
+              </Button>
+            </Link>
+            
+            {/* Theme Toggle */}
+            <ModeToggle />
           </div>
         </div>
       </header>

@@ -48,7 +48,7 @@
   /* Light Theme - Modern Professional Palette */
   --background: oklch(0.99 0.002 240);
   --foreground: oklch(0.13 0.02 240);
-  --card: oklch(94.611% 0.00011 271.152);
+  --card: oklch(0.995 0.001 240);
   --card-foreground: oklch(0.13 0.02 240);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.13 0.02 240);
@@ -61,8 +61,8 @@
   --accent: oklch(0.94 0.02 260);
   --accent-foreground: oklch(0.4 0.1 260);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.01 240);
-  --input: oklch(0.92 0.01 240);
+  --border: oklch(0.82 0.015 240); /* Darker border for light theme */
+  --input: oklch(0.88 0.01 240);
   --ring: oklch(0.48 0.22 260);
   --chart-1: oklch(0.48 0.22 260);
   --chart-2: oklch(0.6 0.18 280);

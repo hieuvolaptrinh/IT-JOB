@@ -1,7 +1,7 @@
 "use client";
-
+import { jwtDecode } from "jwt-decode";
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { authApi } from "@/apis/auth.api";
 import type {
   UserResponse,
@@ -10,6 +10,19 @@ import type {
   CompanyResponse,
 } from "@/types/api.type";
 import Routes from "@/routes";
+
+// JWT Payload interface based on your token structure
+interface JwtPayload {
+  nameid: string;
+  email: string;
+  unique_name: string;
+  role: string;
+  nbf: number;
+  exp: number;
+  iat: number;
+  iss: string;
+  aud: string;
+}
 
 interface AuthContextType {
   user: UserResponse | null;
@@ -30,16 +43,49 @@ interface AuthContextType {
   updateUser: (userData: Partial<UserResponse>) => void;
   loading: boolean;
   getRedirectPath: (role: string) => string;
+  checkRouteAccess: (pathname: string) => boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+// Function to check if user has access to a specific route based on role
+const hasRouteAccess = (role: string | undefined, pathname: string): boolean => {
+  if (!role) return false;
+
+  const normalizedRole = role.toLowerCase();
+
+  // Admin can access everything
+  if (normalizedRole === "admin") {
+    return true;
+  }
+
+  // Employer/HR can access /hr/* but NOT /admin/*
+  if (normalizedRole === "employer" || normalizedRole === "hr") {
+    if (pathname.startsWith("/admin")) {
+      return false;
+    }
+    return true;
+  }
+
+  // User can NOT access /hr/* and /admin/*
+  if (normalizedRole === "user") {
+    if (pathname.startsWith("/hr") || pathname.startsWith("/admin")) {
+      return false;
+    }
+    return true;
+  }
+
+  return false;
+};
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserResponse | null>(null);
   const [company, setCompany] = useState<CompanyResponse | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [jwtPayload, setJwtPayload] = useState<JwtPayload | null>(null);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     // Check localStorage for existing session (only in browser)
@@ -51,13 +97,49 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (storedUser && storedToken) {
         setUser(JSON.parse(storedUser));
         setToken(storedToken);
+        
+        // Decode JWT token
+        try {
+          const decoded = jwtDecode<JwtPayload>(storedToken);
+          setJwtPayload(decoded);
+        } catch (error) {
+          console.error("Failed to decode JWT token:", error);
+        }
       }
       if (storedCompany) {
         setCompany(JSON.parse(storedCompany));
       }
     }
+
     setLoading(false);
   }, []);
+
+  // Route protection effect
+  useEffect(() => {
+    if (loading || !pathname) return;
+
+    // Only check protected routes
+    if (pathname.startsWith("/hr") || pathname.startsWith("/admin")) {
+      const role = jwtPayload?.role || user?.role;
+      
+      if (!token || !role) {
+        // Not logged in, redirect to login
+        router.push("/login");
+        return;
+      }
+
+      if (!hasRouteAccess(role, pathname)) {
+        // No access, redirect to appropriate page
+        router.push(getRedirectPath(role));
+      }
+    }
+  }, [pathname, loading, jwtPayload, user, token]);
+
+  // Check if current user has access to a specific route
+  const checkRouteAccess = (routePath: string): boolean => {
+    const role = jwtPayload?.role || user?.role;
+    return hasRouteAccess(role, routePath);
+  };
 
   // Helper function to get redirect path based on role
   const getRedirectPath = (role: string): string => {
@@ -218,6 +300,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         updateUser,
         loading,
         getRedirectPath,
+        checkRouteAccess,
       }}
     >
       {children}

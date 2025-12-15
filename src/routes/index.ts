@@ -7,7 +7,7 @@ const Routes = {
   registerHR: "/register/hr",
 
   // User routes
-  profile: "/profile",
+  profile: (userId: string | number) => `/profile/${userId}`,
   profileEdit: "/profile/edit",
 
   // Dashboard routes (employee)

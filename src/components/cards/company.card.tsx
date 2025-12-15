@@ -11,11 +11,24 @@ export const CompanyCard = ({ company}: { company: Company  }) => {
   
   return (
     <Link href={`/companies/${company.id}`} className="block group">
-      <Card className="h-full hover:shadow-lg transition-all duration-300 cursor-target hover:border-primary/50">
-        <CardContent className="p-6">
-          {/* Logo & Name */}
-          <div className="flex items-start gap-4 mb-4">
-            <div className="relative w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden bg-white border-2 border-border shadow-sm group-hover:shadow-md group-hover:border-primary/30 transition-all duration-300">
+      <Card className="h-full hover:shadow-lg transition-all duration-300 cursor-target hover:border-primary/50 overflow-hidden">
+        {/* Cover Image */}
+        <div className="relative w-full h-34 -mt-6">
+          {company.coverImage && (
+            <Image
+              src={company.coverImage}
+              alt={`${company.name} cover`}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+          )}
+        </div>
+        
+        <CardContent className="p-6 pt-0">
+          {/* Logo & Name - Overlapping */}
+          <div className="flex items-start gap-4 mb-4 -mt-10">
+            <div className="relative w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden bg-white border-4 border-background shadow-lg group-hover:shadow-xl group-hover:border-primary/20 transition-all duration-300">
               <Image
                 src={company.avatar || "/logo-company.jpg"}
                 alt={company.name}
@@ -24,7 +37,7 @@ export const CompanyCard = ({ company}: { company: Company  }) => {
                 sizes="80px"
               />
             </div>
-            <div className="flex-1 min-w-0">
+            <div className="flex-1 min-w-0 mt-4">
               <h3 className="font-semibold text-lg mb-1 group-hover:text-primary transition-colors line-clamp-1">
                 {company.name}
               </h3>

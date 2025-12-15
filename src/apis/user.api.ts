@@ -136,7 +136,7 @@ export const userApi = {
 
   // Lấy kỹ năng của user
   getSkills: (id: number, token?: string) => {
-    return apiGet<{ data: any[] }>(`${ENDPOINT}/${id}/skills`, { token });
+    return apiGet<any[]>(`${ENDPOINT}/${id}/skills`, { token });
   },
 
   // Thêm kỹ năng cho user

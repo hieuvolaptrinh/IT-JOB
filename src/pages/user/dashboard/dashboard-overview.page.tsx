@@ -41,32 +41,18 @@ export default function DashboardOverviewPage() {
       value: "8",
       icon: Briefcase,
       href: Routes.dashboardAppliedJobs,
-      color: "text-blue-600 dark:text-blue-400",
-      bgColor: "bg-blue-100 dark:bg-blue-900/20",
-    },
-    {
-      title: "Việc đã lưu",
-      value: "12",
-      icon: Bookmark,
-      href: Routes.dashboardSavedJobs,
-      color: "text-yellow-600 dark:text-yellow-400",
-      bgColor: "bg-yellow-100 dark:bg-yellow-900/20",
     },
     {
       title: "Tin nhắn mới",
       value: "3",
       icon: MessageSquare,
       href: Routes.dashboardMessages,
-      color: "text-green-600 dark:text-green-400",
-      bgColor: "bg-green-100 dark:bg-green-900/20",
     },
     {
       title: "CV đã tải lên",
       value: "2",
       icon: FileText,
       href: Routes.dashboardResume,
-      color: "text-purple-600 dark:text-purple-400",
-      bgColor: "bg-purple-100 dark:bg-purple-900/20",
     },
   ];
 
@@ -95,7 +81,7 @@ export default function DashboardOverviewPage() {
     <div className="space-y-6">
       {/* Welcome Header */}
       <div>
-        <h1 className="text-3xl font-bold">Chào mừng trở lại, {user?.name}!</h1>
+        <h1 className="text-3xl font-bold">Chào mừng trở lại, {user?.fullName}!</h1>
         <p className="text-muted-foreground mt-2">
           Đây là tổng quan về hoạt động tìm việc của bạn
         </p>
@@ -105,17 +91,17 @@ export default function DashboardOverviewPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((stat) => (
           <Link key={stat.title} href={stat.href}>
-            <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+            <Card className="hover:shadow-md hover:border-primary/50 transition-all cursor-pointer bg-card">
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">
                       {stat.title}
                     </p>
-                    <p className="text-3xl font-bold mt-2">{stat.value}</p>
+                    <p className="text-3xl font-bold mt-2 text-foreground">{stat.value}</p>
                   </div>
-                  <div className={`p-3 rounded-lg ${stat.bgColor}`}>
-                    <stat.icon className={`h-6 w-6 ${stat.color}`} />
+                  <div className="p-3 rounded-lg bg-primary/10">
+                    <stat.icon className="h-6 w-6 text-primary" />
                   </div>
                 </div>
               </CardContent>
@@ -126,10 +112,10 @@ export default function DashboardOverviewPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Activities */}
-        <Card>
+        <Card className="bg-card">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Clock className="h-5 w-5" />
+            <CardTitle className="flex items-center gap-2 text-foreground">
+              <Clock className="h-5 w-5 text-primary" />
               Hoạt động gần đây
             </CardTitle>
           </CardHeader>
@@ -146,7 +132,7 @@ export default function DashboardOverviewPage() {
                       <span className="text-muted-foreground">
                         {activity.action}
                       </span>
-                      <span className="font-semibold"> {activity.target}</span>
+                      <span className="font-semibold text-foreground"> {activity.target}</span>
                     </p>
                     <p className="text-sm text-muted-foreground">
                       {activity.company}
@@ -162,28 +148,28 @@ export default function DashboardOverviewPage() {
         </Card>
 
         {/* Quick Actions */}
-        <Card>
+        <Card className="bg-card">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5" />
+            <CardTitle className="flex items-center gap-2 text-foreground">
+              <TrendingUp className="h-5 w-5 text-primary" />
               Thao tác nhanh
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <Button className="w-full justify-start" variant="outline" asChild>
+            <Button className="w-full justify-start hover:bg-primary/10 hover:text-primary" variant="outline" asChild>
               <Link href={Routes.jobs}>
                 <Briefcase className="mr-2 h-4 w-4" />
                 Tìm việc làm mới
               </Link>
             </Button>
-            <Button className="w-full justify-start" variant="outline" asChild>
+            <Button className="w-full justify-start hover:bg-primary/10 hover:text-primary" variant="outline" asChild>
               <Link href={Routes.dashboardResume}>
                 <FileText className="mr-2 h-4 w-4" />
                 Cập nhật CV
               </Link>
             </Button>
-            <Button className="w-full justify-start" variant="outline" asChild>
-              <Link href={Routes.profile}>
+            <Button className="w-full justify-start hover:bg-primary/10 hover:text-primary" variant="outline" asChild>
+              <Link href={user?.id ? Routes.profile(user.id) : "#"}>
                 <TrendingUp className="mr-2 h-4 w-4" />
                 Xem hồ sơ công khai
               </Link>
@@ -193,29 +179,29 @@ export default function DashboardOverviewPage() {
       </div>
 
       {/* Profile Completion */}
-      <Card>
+      <Card className="bg-card">
         <CardHeader>
-          <CardTitle>Hoàn thiện hồ sơ</CardTitle>
+          <CardTitle className="text-foreground">Hoàn thiện hồ sơ</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             <div>
               <div className="flex justify-between mb-2">
-                <span className="text-sm font-medium">Độ hoàn thiện hồ sơ</span>
-                <span className="text-sm font-medium">75%</span>
+                <span className="text-sm font-medium text-foreground">Độ hoàn thiện hồ sơ</span>
+                <span className="text-sm font-medium text-primary">75%</span>
               </div>
-              <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                <div className="h-full bg-primary" style={{ width: "75%" }} />
+              <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                <div className="h-full bg-primary transition-all" style={{ width: "75%" }} />
               </div>
             </div>
             <div className="flex gap-2 flex-wrap">
-              <Button size="sm" variant="outline">
+              <Button size="sm" variant="outline" className="hover:bg-primary/10 hover:text-primary hover:border-primary">
                 Thêm kỹ năng
               </Button>
-              <Button size="sm" variant="outline">
+              <Button size="sm" variant="outline" className="hover:bg-primary/10 hover:text-primary hover:border-primary">
                 Thêm kinh nghiệm
               </Button>
-              <Button size="sm" variant="outline">
+              <Button size="sm" variant="outline" className="hover:bg-primary/10 hover:text-primary hover:border-primary">
                 Tải CV lên
               </Button>
             </div>

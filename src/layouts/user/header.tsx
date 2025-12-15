@@ -213,7 +213,7 @@ const UserHeader = () => {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
                     <Link
-                      href={Routes.profile}
+                      href={user?.id ? Routes.profile(user.id) : "#"}
                       className="cursor-target flex items-center"
                     >
                       <User className="mr-2 h-4 w-4" />
@@ -236,15 +236,6 @@ const UserHeader = () => {
                     >
                       <Briefcase className="mr-2 h-4 w-4" />
                       <span>Việc đã ứng tuyển</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link
-                      href={Routes.dashboardSavedJobs}
-                      className="cursor-target flex items-center"
-                    >
-                      <Bookmark className="mr-2 h-4 w-4" />
-                      <span>Việc đã lưu</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
@@ -402,7 +393,7 @@ const UserHeader = () => {
                           CỘNG ĐỒNG
                         </h3>
                         <Link
-                          href={Routes.profile}
+                          href={user?.id ? Routes.profile(user.id) : "#"}
                           className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-md hover:bg-muted transition-colors"
                         >
                           <User className="h-4 w-4" />
@@ -421,13 +412,6 @@ const UserHeader = () => {
                         >
                           <Briefcase className="h-4 w-4" />
                           Việc đã ứng tuyển
-                        </Link>
-                        <Link
-                          href={Routes.dashboardSavedJobs}
-                          className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-md hover:bg-muted transition-colors"
-                        >
-                          <Bookmark className="h-4 w-4" />
-                          Việc đã lưu
                         </Link>
 
                         <h3 className="px-2 mt-6 mb-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">

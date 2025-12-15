@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import Link from "next/link";
 import {
   ThumbsUp,
   MessageCircle,
@@ -29,6 +30,7 @@ import type {
   CommentResponse,
   AttachmentResponse,
 } from "@/types/api.type";
+import Routes from "@/routes";
 
 // Legacy types for backward compatibility
 interface LegacyComment {
@@ -163,6 +165,7 @@ export default function PostCard({
   const normalizedPost = isApiPost(post)
     ? {
         id: post.id,
+        userId: post.user?.id,
         author: post.user?.fullName || currentUserName,
         avatar: post.user?.avatar || currentUserAvatar,
         role: undefined,
@@ -183,6 +186,7 @@ export default function PostCard({
         comments: getCommentsArray(post.interaction?.comments).map(
           (c: CommentResponse) => ({
             id: c.id,
+            userId: c.user?.id,
             author: c.user?.fullName || "Unknown",
             avatar: c.user?.avatar || "",
             content: c.content,
@@ -198,6 +202,7 @@ export default function PostCard({
       }
     : {
         ...post,
+        userId: undefined,
         images: post.images || (post.image ? [post.image] : []),
         video: undefined as string | undefined,
         totalComments: post.comments.length,
@@ -237,16 +242,35 @@ export default function PostCard({
         {/* Post Header */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
-              <AvatarImage src={normalizedPost.avatar || currentUserAvatar} />
-              <AvatarFallback>
-                {(normalizedPost.author || currentUserName).charAt(0)}
-              </AvatarFallback>
-            </Avatar>
+            {normalizedPost.userId ? (
+              <Link href={Routes.profile(normalizedPost.userId)}>
+                <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
+                  <AvatarImage src={normalizedPost.avatar || currentUserAvatar} />
+                  <AvatarFallback>
+                    {(normalizedPost.author || currentUserName).charAt(0)}
+                  </AvatarFallback>
+                </Avatar>
+              </Link>
+            ) : (
+              <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
+                <AvatarImage src={normalizedPost.avatar || currentUserAvatar} />
+                <AvatarFallback>
+                  {(normalizedPost.author || currentUserName).charAt(0)}
+                </AvatarFallback>
+              </Avatar>
+            )}
             <div>
-              <p className="font-semibold cursor-target hover:text-primary transition-colors duration-300">
-                {normalizedPost.author || currentUserName}
-              </p>
+              {normalizedPost.userId ? (
+                <Link href={Routes.profile(normalizedPost.userId)}>
+                  <p className="font-semibold cursor-target hover:text-primary transition-colors duration-300">
+                    {normalizedPost.author || currentUserName}
+                  </p>
+                </Link>
+              ) : (
+                <p className="font-semibold cursor-target hover:text-primary transition-colors duration-300">
+                  {normalizedPost.author || currentUserName}
+                </p>
+              )}
               <p className="text-xs text-muted-foreground">
                 {normalizedPost.role && `${normalizedPost.role} • `}
                 {normalizedPost.timestamp || "Vừa xong"}

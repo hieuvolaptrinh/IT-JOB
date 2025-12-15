@@ -32,7 +32,7 @@ import {
   Play,
 } from "lucide-react";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Dialog, DialogContent } from "@/components/ui/shadcn/dialog";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import PostCard from "@/components/post/post-card";
@@ -45,9 +45,28 @@ import type { FullPostResponse, AttachmentResponse } from "@/types/api.type";
 import { useRouter } from "next/navigation";
 import { useInfiniteScroll, useUserMedia, useUserPosts } from "@/hooks/usePost";
 
-export default function ProfilePage() {
+interface Skill {
+  id: number;
+  name: string;
+}
+
+interface ProfilePageProps {
+  userId?: string;
+}
+
+export default function ProfilePage({ userId }: ProfilePageProps) {
   const { user, token, updateUser } = useAuth();
   const router = useRouter();
+  
+  // Profile user data (người được xem profile)
+  const [profileUser, setProfileUser] = useState<any>(null);
+  const [profileLoading, setProfileLoading] = useState(true);
+  const [profileError, setProfileError] = useState<string | null>(null);
+  
+  // Check if current user is viewing their own profile
+  const isOwnProfile = user?.id === Number(userId) || (!userId && user);
+  const displayUser = isOwnProfile ? user : profileUser;
+  const targetUserId = userId ? Number(userId) : user?.id || 0;
 
   // State for creating posts
   const [newPost, setNewPost] = useState("");
@@ -63,6 +82,10 @@ export default function ProfilePage() {
   // State for uploading avatar/cover
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isUploadingCover, setIsUploadingCover] = useState(false);
+
+  // State for skills
+  const [userSkills, setUserSkills] = useState<Skill[]>([]);
+  const [skillsLoading, setSkillsLoading] = useState(true);
 
   // Refs for file inputs
   const avatarInputRef = useRef<HTMLInputElement>(null);
@@ -80,7 +103,7 @@ export default function ProfilePage() {
     hasMore: hasMorePosts,
     loadMore: loadMorePosts,
     setPosts,
-  } = useUserPosts(user?.id || 0, user?.id, token);
+  } = useUserPosts(targetUserId, user?.id, token);
 
   const {
     media,
@@ -88,7 +111,7 @@ export default function ProfilePage() {
     hasMore: hasMoreMedia,
     totalItems: totalMedia,
     loadMore: loadMoreMedia,
-  } = useUserMedia(user?.id || 0, token);
+  } = useUserMedia(targetUserId, token);
 
   // Infinite scroll ref
   const loadMoreRef = useInfiniteScroll(
@@ -96,6 +119,67 @@ export default function ProfilePage() {
     hasMorePosts,
     postsLoading
   );
+
+  // Load profile user data if viewing someone else's profile
+  useEffect(() => {
+    const loadData = async () => {
+      if (!userId) {
+        setProfileLoading(false);
+        return;
+      }
+
+      const targetId = Number(userId);
+      const isOwn = user?.id === targetId;
+
+
+      if (isOwn) {
+        // Viewing own profile, use current user data
+        setProfileLoading(false);
+        return;
+      }
+
+      // Viewing someone else's profile, fetch their data
+      try {
+        setProfileLoading(true);
+        setProfileError(null);
+        
+        // Try with token first, if no token, try without (public profile)
+        const response = await userApi.getById(targetId, token || undefined);
+        setProfileUser(response);
+      } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Không thể tải thông tin người dùng';
+        setProfileError(errorMessage);
+        setProfileUser(null);
+      } finally {
+        setProfileLoading(false);
+      }
+    };
+
+    loadData();
+  }, [userId, user?.id, token]);
+
+  // Load user skills
+  useEffect(() => {
+    if (targetUserId && token) {
+      loadUserSkills();
+    }
+  }, [targetUserId, token]);
+
+  const loadUserSkills = async () => {
+    if (!targetUserId || !token) return;
+    
+    try {
+      setSkillsLoading(true);
+      const response = await userApi.getSkills(targetUserId, token);
+      // Handle both array response and object with data property
+      const skillsData = Array.isArray(response) ? response : (response as any)?.data || [];
+      setUserSkills(skillsData);
+    } catch (error) {
+      setUserSkills([]);
+    } finally {
+      setSkillsLoading(false);
+    }
+  };
 
   // Handle avatar upload
   const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -114,7 +198,6 @@ export default function ProfilePage() {
         updateUser({ avatar: avatarUrl });
       }
     } catch (error) {
-      console.error("Failed to update avatar:", error);
       alert("Cập nhật avatar thất bại");
     } finally {
       setIsUploadingAvatar(false);
@@ -138,7 +221,6 @@ export default function ProfilePage() {
         updateUser({ coverImage: coverImageUrl });
       }
     } catch (error) {
-      console.error("Failed to update cover image:", error);
       alert("Cập nhật ảnh bìa thất bại");
     } finally {
       setIsUploadingCover(false);
@@ -194,7 +276,6 @@ export default function ProfilePage() {
       setSelectedImages([]);
       setSelectedVideo(null);
     } catch (error) {
-      console.error("Failed to create post:", error);
       alert("Đăng bài thất bại");
     } finally {
       setIsCreatingPost(false);
@@ -302,16 +383,34 @@ export default function ProfilePage() {
     );
   };
 
-  if (!user) {
+  if (profileLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <Loader2 className="h-12 w-12 animate-spin mx-auto mb-4" />
+          <p className="text-muted-foreground">Đang tải thông tin...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!displayUser) {
     return (
       <div className="container mx-auto px-4 py-8">
         <Card>
           <CardContent className="pt-6">
-            <p className="text-center text-muted-foreground">
-              Vui lòng đăng nhập để xem trang cá nhân
+            <p className="text-center text-muted-foreground mb-2">
+              {!user ? "Vui lòng đăng nhập để xem trang cá nhân" : "Không tìm thấy người dùng"}
             </p>
+            {profileError && (
+              <p className="text-center text-destructive text-sm mb-4">
+                Chi tiết lỗi: {profileError}
+              </p>
+            )}
             <div className="flex justify-center mt-4">
-              <Button onClick={() => router.push("/login")}>Đăng nhập</Button>
+              <Button onClick={() => router.push(user ? "/home" : "/login")}>
+                {user ? "Về trang chủ" : "Đăng nhập"}
+              </Button>
             </div>
           </CardContent>
         </Card>
@@ -357,27 +456,29 @@ export default function ProfilePage() {
       {/* Cover Photo */}
       <div className="relative h-72 md:h-96 bg-gradient-to-r from-primary/20 via-purple-500/20 to-pink-500/20 overflow-hidden group">
         <img
-          src={user.coverImage || "/cover.png"}
+          src={displayUser.coverImage || "/cover.png"}
           alt="Cover"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        <div className="absolute bottom-4 right-4">
-          <Button
-            size="sm"
-            variant="secondary"
-            className="cursor-target shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
-            onClick={() => coverInputRef.current?.click()}
-            disabled={isUploadingCover}
-          >
-            {isUploadingCover ? (
-              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-            ) : (
-              <Camera className="h-4 w-4 mr-2" />
-            )}
-            Chỉnh sửa ảnh bìa
-          </Button>
-        </div>
+        {isOwnProfile && (
+          <div className="absolute bottom-4 right-4">
+            <Button
+              size="sm"
+              variant="secondary"
+              className="cursor-target shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+              onClick={() => coverInputRef.current?.click()}
+              disabled={isUploadingCover}
+            >
+              {isUploadingCover ? (
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              ) : (
+                <Camera className="h-4 w-4 mr-2" />
+              )}
+              Chỉnh sửa ảnh bìa
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* Profile Header */}
@@ -387,41 +488,45 @@ export default function ProfilePage() {
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
               <div className="flex flex-col md:flex-row gap-4 items-center md:items-end">
                 {/* Avatar */}
-                <div className="relative group">
+                <div className="relative group pt-5">
                   <Avatar className="h-48 w-48 border-4 border-background shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105">
-                    <AvatarImage src={user.avatar} alt={user.fullName} />
+                    <AvatarImage src={displayUser.avatar} alt={displayUser.fullName} />
                     <AvatarFallback className="text-5xl bg-primary text-primary-foreground">
-                      {user.fullName?.charAt(0)}
+                      {displayUser.fullName?.charAt(0)}
                     </AvatarFallback>
                   </Avatar>
-                  <div
-                    className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
-                    onClick={() => avatarInputRef.current?.click()}
-                  >
-                    {isUploadingAvatar ? (
-                      <Loader2 className="h-8 w-8 text-white animate-spin" />
-                    ) : (
-                      <Camera className="h-8 w-8 text-white" />
-                    )}
-                  </div>
-                  <Button
-                    size="icon"
-                    variant="secondary"
-                    className="cursor-target absolute bottom-0 right-0 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
-                    onClick={() => avatarInputRef.current?.click()}
-                    disabled={isUploadingAvatar}
-                  >
-                    <Camera className="h-4 w-4" />
-                  </Button>
+                  {isOwnProfile && (
+                    <>
+                      <div
+                        className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
+                        onClick={() => avatarInputRef.current?.click()}
+                      >
+                        {isUploadingAvatar ? (
+                          <Loader2 className="h-8 w-8 text-white animate-spin" />
+                        ) : (
+                          <Camera className="h-8 w-8 text-white" />
+                        )}
+                      </div>
+                      <Button
+                        size="icon"
+                        variant="secondary"
+                        className="cursor-target absolute bottom-0 right-0 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+                        onClick={() => avatarInputRef.current?.click()}
+                        disabled={isUploadingAvatar}
+                      >
+                        <Camera className="h-4 w-4" />
+                      </Button>
+                    </>
+                  )}
                 </div>
 
                 {/* Name & Title */}
                 <div className="text-center md:text-left mb-4">
                   <h1 className="text-3xl font-bold hover:text-primary transition-colors duration-300">
-                    {user.fullName}
+                    {displayUser.fullName}
                   </h1>
                   <p className="text-muted-foreground">
-                    {user.role === "hr" ? "Nhà tuyển dụng" : "Người tìm việc"}
+                    {displayUser.role === "hr" ? "Nhà tuyển dụng" : "Người tìm việc"}
                   </p>
                   <p className="text-sm text-muted-foreground flex items-center justify-center md:justify-start gap-1 mt-1 cursor-target hover:text-primary transition-colors duration-300">
                     <Users className="h-4 w-4" />
@@ -430,26 +535,28 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-              <div className="flex gap-2">
-                <Button className="cursor-target hover:scale-105 transition-transform duration-300">
-                  <UserPlus className="h-4 w-4 mr-2" />
-                  Theo dõi
-                </Button>
-                <Button
-                  variant="outline"
-                  className="cursor-target hover:scale-105 transition-transform duration-300"
-                >
-                  <MessageCircle className="h-4 w-4 mr-2" />
-                  Nhắn tin
-                </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="cursor-target hover:scale-105 hover:rotate-90 transition-all duration-300"
-                >
-                  <MoreHorizontal className="h-4 w-4" />
-                </Button>
-              </div>
+              {!isOwnProfile ? (
+                <div className="flex gap-2">
+                  <Button className="cursor-target hover:scale-105 transition-transform duration-300">
+                    <UserPlus className="h-4 w-4 mr-2" />
+                    Theo dõi
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="cursor-target hover:scale-105 transition-transform duration-300"
+                  >
+                    <MessageCircle className="h-4 w-4 mr-2" />
+                    Nhắn tin
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="cursor-target hover:scale-105 hover:rotate-90 transition-all duration-300"
+                  >
+                    <MoreHorizontal className="h-4 w-4" />
+                  </Button>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>
@@ -467,30 +574,93 @@ export default function ProfilePage() {
                 <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
                   <Briefcase className="h-4 w-4" />
                   <span>
-                    {user.role === "hr" ? "Nhà tuyển dụng" : "Người tìm việc"}
+                    {displayUser.role === "hr" ? "Nhà tuyển dụng" : "Người tìm việc"}
                   </span>
                 </div>
-                {user.address && (
-                  <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
-                    <MapPin className="h-4 w-4" />
-                    <span>{user.address}</span>
-                  </div>
-                )}
                 <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
                   <Mail className="h-4 w-4" />
-                  <span>{user.email}</span>
+                  <span>{displayUser.email}</span>
                 </div>
+                {displayUser.phone && (
+                  <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <span>{displayUser.phone}</span>
+                  </div>
+                )}
+                {displayUser.address && (
+                  <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
+                    <MapPin className="h-4 w-4" />
+                    <span>{displayUser.address}</span>
+                  </div>
+                )}
+                {displayUser.dateOfBirth && (
+                  <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
+                    <Calendar className="h-4 w-4" />
+                    <span>Sinh ngày {new Date(displayUser.dateOfBirth).toLocaleDateString('vi-VN')}</span>
+                  </div>
+                )}
+                {displayUser.gender && (
+                  <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                    <span>{displayUser.gender === 'male' ? 'Nam' : displayUser.gender === 'female' ? 'Nữ' : 'Khác'}</span>
+                  </div>
+                )}
                 <div className="flex items-center gap-2 text-muted-foreground cursor-target hover:text-primary hover:translate-x-2 transition-all duration-300">
                   <Calendar className="h-4 w-4" />
                   <span>Tham gia tháng 1, 2024</span>
                 </div>
-                <Button
-                  variant="outline"
-                  className="cursor-target w-full mt-4 hover:shadow-md hover:scale-105 transition-all duration-300"
-                  size="sm"
-                >
-                  Chỉnh sửa chi tiết
-                </Button>
+                {isOwnProfile && (
+                  <Button
+                    variant="outline"
+                    className="cursor-target w-full mt-4 hover:shadow-md hover:scale-105 transition-all duration-300"
+                    size="sm"
+                  >
+                    Chỉnh sửa chi tiết
+                  </Button>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Skills Card */}
+            <Card className="hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-left-4 delay-100">
+              <CardHeader className="flex flex-row items-center justify-between">
+                <CardTitle className="text-lg">Kỹ năng</CardTitle>
+                {isOwnProfile && (
+                  <Button
+                    variant="link"
+                    size="sm"
+                    className="cursor-target hover:scale-105 transition-transform duration-300"
+                    onClick={() => router.push('/user/resume')}
+                  >
+                    Chỉnh sửa
+                  </Button>
+                )}
+              </CardHeader>
+              <CardContent>
+                {skillsLoading ? (
+                  <div className="flex justify-center py-4">
+                    <Loader2 className="h-6 w-6 animate-spin" />
+                  </div>
+                ) : userSkills.length === 0 ? (
+                  <p className="text-center text-muted-foreground py-4">
+                    Chưa có kỹ năng nào
+                  </p>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {userSkills.map((skill) => (
+                      <span
+                        key={skill.id}
+                        className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm hover:bg-primary/20 transition-colors cursor-default"
+                      >
+                        {skill.name}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </CardContent>
             </Card>
 
@@ -574,14 +744,15 @@ export default function ProfilePage() {
 
           {/* Center - Posts */}
           <div className="lg:col-span-2 space-y-4">
-            {/* Create Post Card */}
-            <Card className="hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-bottom-4">
-              <CardContent className="pt-6">
-                <div className="flex gap-3">
-                  <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
-                    <AvatarImage src={user.avatar} />
-                    <AvatarFallback>{user.fullName?.charAt(0)}</AvatarFallback>
-                  </Avatar>
+            {/* Create Post Card - Only show for own profile */}
+            {isOwnProfile && user && (
+              <Card className="hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-bottom-4">
+                <CardContent className="pt-6">
+                  <div className="flex gap-3">
+                    <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
+                      <AvatarImage src={user.avatar} />
+                      <AvatarFallback>{user.fullName?.charAt(0)}</AvatarFallback>
+                    </Avatar>
                   <textarea
                     placeholder="Bạn đang nghĩ gì?"
                     value={newPost}
@@ -681,6 +852,7 @@ export default function ProfilePage() {
                 </div>
               </CardContent>
             </Card>
+            )}
 
             {/* Posts List */}
             {postsLoading && posts.length === 0 ? (
@@ -702,8 +874,8 @@ export default function ProfilePage() {
                     key={post.id}
                     post={post}
                     index={index}
-                    currentUserAvatar={user.avatar}
-                    currentUserName={user.fullName}
+                    currentUserAvatar={user?.avatar}
+                    currentUserName={user?.fullName}
                     onLikePost={handleLikePost}
                     onToggleComments={handleToggleComments}
                     onAddComment={handleAddComment}

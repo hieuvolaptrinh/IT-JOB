@@ -46,11 +46,6 @@ const sidebarItems = [
     icon: Briefcase,
   },
   {
-    title: "Việc đã lưu",
-    href: Routes.dashboardSavedJobs,
-    icon: Bookmark,
-  },
-  {
     title: "Tin nhắn",
     href: Routes.dashboardMessages,
     icon: MessageSquare,

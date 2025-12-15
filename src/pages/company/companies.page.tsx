@@ -17,6 +17,7 @@ import {
 import { companyApi } from "@/apis";
 import type { Company } from "@/types/api.type";
 import { CompanyCard } from "@/components/cards/company.card";
+import { HeroSection } from "@/sections/user/common/hero.section";
 
 interface CompanyFilters {
   search: string;
@@ -103,51 +104,20 @@ const CompaniesPage = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header Section */}
-      <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-background border-b">
-        <div className="max-w-7xl mx-auto px-4 py-12 md:py-16">
-          <div className="text-center mb-8">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              Khám Phá Công Ty
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Tìm kiếm và khám phá các công ty công nghệ hàng đầu Việt Nam. Cơ
-              hội việc làm IT đang chờ bạn!
-            </p>
-          </div>
-
-          {/* Search Bar */}
-          <div className="max-w-3xl mx-auto">
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                type="text"
-                placeholder="Tìm kiếm công ty, công nghệ, từ khóa..."
-                value={filters.search}
-                onChange={(e) => handleSearchChange(e.target.value)}
-                className="pl-12 pr-4 h-14 text-lg cursor-target"
-              />
-            </div>
-          </div>
-
-          {/* Quick Stats */}
-          <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Building2 className="h-4 w-4" />
-              <span>{totalItems} công ty</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Briefcase className="h-4 w-4" />
-              <span>
-                {companies.reduce((acc, c) => acc + (c.jobs?.length || 0), 0)}{" "}
-                việc làm
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <HeroSection/>
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 py-8">
+        {/* Page Title */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Khám phá các công ty hàng đầu
+          </h1>
+          <p className="text-muted-foreground">
+            Tìm kiếm và kết nối với những công ty công nghệ tốt nhất tại Việt Nam
+          </p>
+        </div>
+
         {/* Filter Toggle & Active Filters */}
         <div className="mb-6 flex flex-wrap items-center gap-3">
           <Button

@@ -9,18 +9,21 @@ import {
   MessageSquare,
   TrendingUp,
 } from "lucide-react";
+import Link from "next/link";
 
 const items = [
   {
     title: "Việc làm IT",
     desc: "Hàng nghìn cơ hội việc làm IT hấp dẫn",
     link: "Tìm việc ngay",
+    href: '/jobs',
     icon: <Briefcase className="w-7 h-7 text-primary" />,
   },
   {
     title: "Top Công ty",
     desc: "Khám phá các công ty IT hàng đầu Việt Nam",
     link: "Xem ngay",
+    href: '/companies',
     icon: (
       <div className="relative">
         <Building2 className="w-7 h-7 text-primary" />
@@ -34,18 +37,21 @@ const items = [
     title: "Việc làm Fresher",
     desc: "Đa dạng cơ hội việc làm IT cho Fresher",
     link: "Khám phá",
+    href: '/jobs',
     icon: <GraduationCap className="w-7 h-7 text-primary" />,
   },
   {
     title: "Câu hỏi phỏng vấn",
     desc: "Sẵn sàng cho buổi phỏng vấn của bạn",
     link: "Xem thêm",
+    href: '/blog',
     icon: <MessageSquare className="w-7 h-7 text-primary" />,
   },
   {
     title: "Xu hướng IT",
     desc: "Cập nhật xu hướng công nghệ và mức lương",
     link: "Tìm hiểu",
+    href: '/QA',
     icon: <TrendingUp className="w-7 h-7 text-primary" />,
   },
 ];
@@ -60,12 +66,12 @@ export default function FeatureCards(props?: any) {
               <div>{item.icon}</div>
               <h3 className="text-[15px] font-semibold">{item.title}</h3>
               <p className="text-muted-foreground text-sm flex-1">{item.desc}</p>
-              <a
-                href="#"
+              <Link
+                href={item.href}
                 className="text-primary font-semibold inline-flex items-center gap-1 hover:underline"
               >
                 {item.link} <ArrowRight size={16} />
-              </a>
+              </Link>
             </div>
           ))}
         </div>

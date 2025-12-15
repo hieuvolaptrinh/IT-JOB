@@ -81,7 +81,6 @@ function CandidatesManagement() {
       
       const response = await applicationApi.getByCompany(companyId, 1, 50, token);
       
-      console.log("📦 Full Response:", response);
       
       // Response structure: { page, pageSize, totalItems, totalPages, data: Application[] }
       if (response && response.data) {

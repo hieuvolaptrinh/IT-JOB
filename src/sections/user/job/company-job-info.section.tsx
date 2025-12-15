@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/providers/auth.provider";
 
 interface JobHeaderProps {
   job?: {
@@ -32,6 +33,7 @@ interface JobHeaderProps {
 
 const CompanyJobInfo = ({ job }: JobHeaderProps) => {
   const router = useRouter();
+  const { isAuthenticated } = useAuth();
   
   const defaultJob = {
     title: "Flutter Mobile Apps Developer (Android, iOS, Dart)",
@@ -48,6 +50,15 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
   const jobInfo = job || defaultJob;
 
   const handleApply = () => {
+    // Check authentication from localStorage
+    const accessToken = localStorage.getItem("accessToken");
+    
+    if (!accessToken && !isAuthenticated) {
+      alert("Vui lòng đăng nhập để ứng tuyển vào vị trí này");
+      router.push("/login");
+      return;
+    }
+
     if (jobInfo.id) {
       const params = new URLSearchParams({
         jobId: jobInfo.id.toString(),
@@ -56,6 +67,19 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
       });
       router.push(`/jobs/apply?${params.toString()}`);
     }
+  };
+
+  const handleSave = () => {
+    const accessToken = localStorage.getItem("accessToken");
+    
+    if (!accessToken && !isAuthenticated) {
+      alert("Vui lòng đăng nhập để lưu công việc");
+      router.push("/login");
+      return;
+    }
+
+    // TODO: Implement save job functionality
+    alert("Đã lưu công việc");
   };
 
   return (
@@ -145,6 +169,7 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
                 variant="outline"
                 size="lg"
                 className="cursor-target flex-1 lg:flex-none"
+                onClick={handleSave}
               >
                 <Bookmark className="cursor-target h-4 w-4 mr-2" />
                 Lưu

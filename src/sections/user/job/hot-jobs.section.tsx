@@ -1,24 +1,66 @@
 import Image from "next/image";
+import { Briefcase, TrendingUp } from "lucide-react";
 
 const HotJob = ({ props }: any) => {
   return (
-    <div>
-      <div className="border rounded-xl shadow-md p-4 flex flex-col items-center bg-card">
-        <Image src={props.logo} alt={props.company} width={100} height={60} className="mb-3" />
-        <h3 className="font-semibold text-center">{props.position}</h3>
-        <p className="text-xs text-gray-500 dark:text-gray-400">
-          {props.company}
-        </p>
-        <div className="flex gap-2 mt-2 flex-wrap">
-          {props.skills.map((s: any, i: any) => (
-            <span
-              key={i}
-              className="px-2 py-1 text-xs rounded-full bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-200"
-            >
-              {s}
-            </span>
-          ))}
+    <div className="h-full">
+      <div className="border-2 border-gray-100 rounded-xl shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-300 p-5 flex flex-col items-center bg-white h-full group cursor-pointer">
+        {/* Hot Badge */}
+        <div className="w-full flex justify-end mb-2">
+          <span className="flex items-center gap-1 px-2 py-1 bg-red-100 text-red-600 rounded-full text-xs font-semibold">
+            <TrendingUp className="w-3 h-3" />
+            HOT
+          </span>
         </div>
+
+        {/* Company Logo */}
+        <div className="w-24 h-24 relative mb-4 bg-white rounded-lg border p-2 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+          <Image 
+            src={props.logo} 
+            alt={props.company} 
+            width={80} 
+            height={80} 
+            className="object-contain"
+          />
+        </div>
+
+        {/* Job Position */}
+        <h3 className="font-bold text-center text-base mb-2 line-clamp-2 min-h-[3rem] group-hover:text-blue-600 transition-colors">
+          {props.position}
+        </h3>
+
+        {/* Company Name */}
+        <div className="flex items-center gap-1.5 mb-4">
+          <Briefcase className="w-3.5 h-3.5 text-gray-500" />
+          <p className="text-sm text-gray-600 font-medium">
+            {props.company}
+          </p>
+        </div>
+
+        {/* Skills */}
+        <div className="w-full pt-4 border-t border-gray-100">
+          <p className="text-xs text-gray-500 mb-2 text-center font-medium">Kỹ năng yêu cầu:</p>
+          <div className="flex gap-1.5 flex-wrap justify-center">
+            {props.skills.slice(0, 3).map((s: any, i: any) => (
+              <span
+                key={i}
+                className="px-3 py-1 text-xs rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-medium"
+              >
+                {s}
+              </span>
+            ))}
+            {props.skills.length > 3 && (
+              <span className="px-3 py-1 text-xs rounded-md bg-gray-100 text-gray-600 font-medium">
+                +{props.skills.length - 3}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Apply Button */}
+        <button className="mt-4 w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold transition-colors duration-200 opacity-0 group-hover:opacity-100">
+          Xem chi tiết
+        </button>
       </div>
     </div>
   );

@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/providers/auth.provider";
 
 interface CompanyInfoProps {
   jobId?: number;
@@ -40,6 +41,7 @@ interface CompanyInfoProps {
 
 const CompanyInfo = ({ jobId, jobTitle, company }: CompanyInfoProps) => {
   const router = useRouter();
+  const { isAuthenticated } = useAuth();
   
   const defaultCompany = {
     name: "CÔNG TY TNHH L.C.S",
@@ -58,6 +60,15 @@ const CompanyInfo = ({ jobId, jobTitle, company }: CompanyInfoProps) => {
   const comp = company || defaultCompany;
 
   const handleApply = () => {
+    // Check authentication from localStorage
+    const accessToken = localStorage.getItem("accessToken");
+    
+    if (!accessToken && !isAuthenticated) {
+      alert("Vui lòng đăng nhập để ứng tuyển vào vị trí này");
+      router.push("/login");
+      return;
+    }
+
     if (jobId) {
       const params = new URLSearchParams({
         jobId: jobId.toString(),
@@ -66,6 +77,19 @@ const CompanyInfo = ({ jobId, jobTitle, company }: CompanyInfoProps) => {
       });
       router.push(`/jobs/apply?${params.toString()}`);
     }
+  };
+
+  const handleSaveJob = () => {
+    const accessToken = localStorage.getItem("accessToken");
+    
+    if (!accessToken && !isAuthenticated) {
+      alert("Vui lòng đăng nhập để lưu công việc");
+      router.push("/login");
+      return;
+    }
+
+    // TODO: Implement save job functionality
+    alert("Đã lưu công việc");
   };
 
   return (
@@ -165,7 +189,11 @@ const CompanyInfo = ({ jobId, jobTitle, company }: CompanyInfoProps) => {
           Ứng tuyển ngay
         </Button>
 
-        <Button variant="outline" className="cursor-target w-full">
+        <Button 
+          variant="outline" 
+          className="cursor-target w-full"
+          onClick={handleSaveJob}
+        >
           Lưu việc làm
         </Button>
       </CardContent>

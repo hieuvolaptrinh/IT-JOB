@@ -43,12 +43,6 @@ const UserFooter = () => {
         {/* Logo và Social Links */}
         <div className="md:col-span-4 lg:col-span-3">
           <div className="flex items-center space-x-3 mb-6">
-            <Avatar className="cursor-target h-12 w-12 ring-2 ring-primary/20">
-              <AvatarImage src="https://github.com/shadcn.png" alt="IT Job" />
-              <AvatarFallback className="bg-primary text-primary-foreground font-semibold">
-                IJ
-              </AvatarFallback>
-            </Avatar>
             <h1 className="text-3xl font-bold">
               <span className="text-primary">IT</span>
               <span className="text-muted-foreground">-</span>

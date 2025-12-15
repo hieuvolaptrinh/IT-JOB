@@ -19,7 +19,7 @@ interface JobCardProps {
 
 export default function JobCard({ job }: JobCardProps) {
   return (
-    <Card className="hover:shadow-lg transition-all duration-300 border-l-4 border-l-primary/20 hover:border-l-primary">
+    <Card className="hover:shadow-lg transition-all duration-300 ">
       <CardContent className="py-6 px-4">
         <div className="flex flex-col lg:flex-row gap-6 items-start">
           {/* Company Logo */}

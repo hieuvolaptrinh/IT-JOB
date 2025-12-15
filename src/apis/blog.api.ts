@@ -12,8 +12,9 @@ const ENDPOINT = "/api/Blog";
 
 export const blogApi = {
   // Lấy danh sách blog
-  getAll: (pageNumber: number = 1, pageSize: number = 10, token?: string) => {
+  getAll: (pageNumber: number = 1, pageSize: number = 10, categoryId?: number, token?: string) => {
     return apiGetPaginated<BlogResponse>(ENDPOINT, pageNumber, pageSize, {
+      params: categoryId ? { categoryId } : undefined,
       token,
     });
   },
@@ -21,21 +22,6 @@ export const blogApi = {
   // Lấy chi tiết blog
   getById: (id: number, token?: string) => {
     return apiGetById<BlogResponse>(ENDPOINT, id, { token });
-  },
-
-  // Lấy blog theo category
-  getByCategory: (
-    categoryId: number,
-    pageNumber: number = 1,
-    pageSize: number = 10,
-    token?: string
-  ) => {
-    return apiGetPaginated<BlogResponse>(
-      `${ENDPOINT}/category/${categoryId}`,
-      pageNumber,
-      pageSize,
-      { token }
-    );
   },
 
   // Tạo blog mới

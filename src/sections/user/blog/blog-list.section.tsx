@@ -41,13 +41,11 @@ function BlogListSection() {
     async function fetchBlogs() {
       try {
         setLoading(true);
-        let response;
-        
-        if (selectedCategoryId === null) {
-          response = await blogApi.getAll(currentPage, postsPerPage);
-        } else {
-          response = await blogApi.getByCategory(selectedCategoryId, currentPage, postsPerPage);
-        }
+        const response = await blogApi.getAll(
+          currentPage, 
+          postsPerPage, 
+          selectedCategoryId ?? undefined
+        );
         
         setBlogs(response.data);
         setTotalPages(response.totalPages);

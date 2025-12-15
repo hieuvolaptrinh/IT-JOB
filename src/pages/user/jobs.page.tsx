@@ -1,14 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import VantaGlobe from "@/components/ui/customs/tech-background";
-import TextRotator from "@/components/ui/customs/text-rotater";
-import SearchBar from "@/components/ui/customs/search-bar";
 import JobFilterSidebar from "@/sections/user/job/job-filter-sidebar.section";
 import JobListSection from "@/sections/user/job/job-list.section";
-import JobToday from "@/sections/user/home/job-today.section";
 import { jobApi, skillApi } from "@/apis";
 import type { JobResponse } from "@/types/api.type";
+import { HeroSection } from "@/sections/user/common/hero.section";
 
 const JobsPage = () => {
   const [jobs, setJobs] = useState<JobResponse[]>([]);
@@ -98,40 +95,27 @@ const JobsPage = () => {
   };
 
   return (
-    <>
-      <div className="container mx-auto">
-        {/* Hero Section */}
-        <div className="relative w-full">
-          <VantaGlobe />
-          <div className="absolute w-full top-10 left-1/2 translate-x-[-50%] max-w-[1200px] mx-auto mb-50">
-            <div className="mt-24">
-              <TextRotator />
-            </div>
-            <div className="mt-8">
-              <SearchBar />
-            </div>
+    <div className="min-h-screen bg-gray-50">
+      {/* Hero Section with VantaGlobe */}
+      <HeroSection/>
+
+      {/* Main Content with rounded top */}
+      <div className="bg-background w-full rounded-t-3xl border-t border-border/50 -mt-20 relative z-10 shadow-2xl">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 py-12">
+          {/* Page Title */}
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">
+              Tìm kiếm công việc IT
+            </h1>
+            <p className="text-muted-foreground">
+              Khám phá hàng nghìn cơ hội việc làm IT hấp dẫn từ các công ty hàng đầu
+            </p>
           </div>
-        </div>
 
-        {/* Main Content with Sidebar Layout */}
-        <div className="px-4 lg:px-8 py-8">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col lg:flex-row gap-6">
-              {/* Sidebar Filter - Hidden on mobile, shown on lg */}
-              <aside className="hidden lg:block w-80 flex-shrink-0">
-                <JobFilterSidebar
-                  skills={skills}
-                  selectedSkill={selectedSkill}
-                  onSkillChange={handleSkillChange}
-                  searchTerm={searchTerm}
-                  onSearchChange={handleSearchChange}
-                  selectedJobType={selectedJobType}
-                  onJobTypeChange={handleJobTypeChange}
-                />
-              </aside>
-
-              {/* Mobile Filter - Shown on mobile only */}
-              <div className="lg:hidden">
+          <div className="flex flex-col lg:flex-row gap-6">
+            {/* Sidebar Filter - Sticky on desktop */}
+            <aside className="lg:w-80 flex-shrink-0">
+              <div className="lg:sticky lg:top-24">
                 <JobFilterSidebar
                   skills={skills}
                   selectedSkill={selectedSkill}
@@ -142,28 +126,23 @@ const JobsPage = () => {
                   onJobTypeChange={handleJobTypeChange}
                 />
               </div>
+            </aside>
 
-              {/* Main Content Area */}
-              <main className="flex-1 min-w-0">
-                <JobListSection
-                  jobs={jobs}
-                  loading={loading}
-                  error={error}
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  onPageChange={handlePageChange}
-                />
-              </main>
-            </div>
-
-            {/* Job Today Section */}
-            <div className="mt-12">
-              <JobToday />
-            </div>
+            {/* Main Content Area */}
+            <main className="flex-1 min-w-0">
+              <JobListSection
+                jobs={jobs}
+                loading={loading}
+                error={error}
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
+            </main>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

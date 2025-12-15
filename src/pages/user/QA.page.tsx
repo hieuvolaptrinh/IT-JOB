@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import MainContent from "@/sections/user/QA/main-content/mainContent";
 import RightSidebar from "@/sections/user/QA/right-sidebar/rightSidebar";
 import LeftSidebar from "@/sections/user/QA/left-sidebar/leftSidebar";
@@ -15,6 +15,38 @@ import type { FullPostResponse, CommentResponse } from "@/types/api.type";
 export default function QAPage() {
   const { user, token, isAuthenticated } = useAuth();
   const router = useRouter();
+  
+  // All useState hooks must be at the top, before any conditional returns
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const [loadingCommentsForPost, setLoadingCommentsForPost] = useState<
+    number | null
+  >(null);
+
+  // All custom hooks must be called before any conditional returns
+  const { posts, loading, hasMore, loadMore, setPosts } = usePosts(
+    user?.id || undefined,
+    token
+  );
+
+  // Infinite scroll ref - must be called before conditional return
+  const loadMoreRef = useInfiniteScroll(loadMore, hasMore, loading);
+
+  // Check authentication on mount
+  useEffect(() => {
+    const checkAuthentication = () => {
+      // Check localStorage for token
+      const accessToken = localStorage.getItem("accessToken");
+      
+      if (!accessToken && !isAuthenticated) {
+        router.push("/login");
+        return;
+      }
+      
+      setIsCheckingAuth(false);
+    };
+
+    checkAuthentication();
+  }, [isAuthenticated, router]);
 
   // Auth check helper
   const checkAuth = () => {
@@ -25,15 +57,17 @@ export default function QAPage() {
     return true;
   };
 
-  const { posts, loading, hasMore, loadMore, setPosts } = usePosts(
-    user?.id || undefined,
-    token
-  );
-
-  // Loading more comments state
-  const [loadingCommentsForPost, setLoadingCommentsForPost] = useState<
-    number | null
-  >(null);
+  // Show loading while checking auth (conditional return after all hooks)
+  if (isCheckingAuth) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Đang kiểm tra đăng nhập...</p>
+        </div>
+      </div>
+    );
+  }
 
   // Handle like post with auth check
   const handleLikePost = async (postId: number) => {
@@ -142,9 +176,6 @@ export default function QAPage() {
       setLoadingCommentsForPost(null);
     }
   };
-
-  // Infinite scroll ref
-  const loadMoreRef = useInfiniteScroll(loadMore, hasMore, loading);
 
   return (
     <div className="min-h-screen bg-background mt-20">

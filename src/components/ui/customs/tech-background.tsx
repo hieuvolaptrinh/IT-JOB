@@ -13,7 +13,7 @@ export default function VantaGlobe() {
   const [vantaEffect, setVantaEffect] = useState<VantaEffect | null>(null);
 
   useEffect(() => {
-    if (!vantaEffect) {
+    if (!vantaEffect && vantaRef.current) {
       setVantaEffect(
         GLOBE({
           el: vantaRef.current,
@@ -38,6 +38,6 @@ export default function VantaGlobe() {
   }, [vantaEffect]);
 
   return (
-    <div ref={vantaRef} className="w-full h-[400px] overflow-hidden -z-100" />
+    <div ref={vantaRef} className="absolute inset-0 w-full h-full" />
   );
 }

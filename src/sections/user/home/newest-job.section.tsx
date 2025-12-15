@@ -97,42 +97,117 @@ export default function NewestJob() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-6">
         {jobs.map((job) => (
-          <Link href={`/jobs/${job.id}`}  key={job.id}>
-          <div
-            className="p-4 border rounded-xl bg-card flex gap-4 items-start cursor-pointer 
-              shadow-sm hover:shadow-xl hover:shadow-primary/30 
-              transition-all duration-300 ease-in-out"
-          >
-            <div className="flex-shrink-0">
-              <img
-                src={job.company?.avatar || "/logo-company.jpg"}
-                alt={job.company?.name || "Company"}
-                className="w-16 h-16 object-contain rounded"
-              />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h3 className="font-bold line-clamp-2 mb-1">{job.title}</h3>
-              <p className="text-sm mb-1 line-clamp-1">{job.company?.name}</p>
-              <p className="text-sm text-muted-foreground mb-2">
-                {job.company?.city || job.company?.address}
-              </p>
-              <div className="flex flex-wrap gap-1">
-                {job.skills?.slice(0, 3).map((skill: any) => (
-                  <span
-                    key={skill.id}
-                    className="text-xs px-2 py-1 bg-primary/10 text-primary rounded"
-                  >
-                    {skill.name}
+          <Link href={`/jobs/${job.id}`} key={job.id}>
+            <div
+              className="p-5 border rounded-xl bg-card flex flex-col gap-4 cursor-pointer 
+                shadow-sm hover:shadow-xl hover:shadow-primary/30 
+                transition-all duration-300 ease-in-out h-full"
+            >
+              {/* Header with Company Logo and Info */}
+              <div className="flex gap-3 items-start">
+                <div className="flex-shrink-0">
+                  <img
+                    src={job.company?.avatar || "/logo-company.jpg"}
+                    alt={job.company?.name || "Company"}
+                    className="w-14 h-14 object-contain rounded-lg border p-1"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-bold text-base line-clamp-2 mb-1 hover:text-primary transition-colors">
+                    {job.title}
+                  </h3>
+                  <p className="text-sm font-medium text-muted-foreground line-clamp-1">
+                    {job.company?.name}
+                  </p>
+                </div>
+              </div>
+
+              {/* Description */}
+              {job.description && (
+                <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                  {job.description}
+                </p>
+              )}
+
+              {/* Location and Type */}
+              <div className="flex flex-wrap gap-2 text-xs">
+                {(job.company?.city || job.company?.address) && (
+                  <span className="px-2 py-1 bg-blue-50 text-blue-700 rounded-md border border-blue-200">
+                     {job.company?.city || job.company?.address}
                   </span>
-                ))}
+                )}
                 {job.type && (
-                  <span className="text-xs px-2 py-1 bg-secondary/50 text-secondary-foreground rounded">
-                    {job.type}
+                  <span className="px-2 py-1 bg-green-50 text-green-700 rounded-md border border-green-200">
+                     {job.type === 'full-time' ? 'Toàn thời gian' : 
+                        job.type === 'part-time' ? 'Bán thời gian' : 
+                        job.type === 'contract' ? 'Hợp đồng' : 
+                        job.type === 'internship' ? 'Thực tập' : job.type}
                   </span>
                 )}
               </div>
+
+              {/* Quantity and Deadline */}
+              <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                {job.quantity && (
+                  <span className="flex items-center gap-1">
+                    <span className="font-semibold text-foreground">{job.quantity}</span> vị trí
+                  </span>
+                )}
+                {job.deadline && (
+                  <span className="flex items-center gap-1">
+                     Hạn: <span className="font-medium text-foreground">
+                      {new Date(job.deadline).toLocaleDateString('vi-VN', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric'
+                      })}
+                    </span>
+                  </span>
+                )}
+              </div>
+
+              {/* Skills */}
+              {job.skills && job.skills.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-2 border-t">
+                  {job.skills.slice(0, 4).map((skill: any) => (
+                    <span
+                      key={skill.id}
+                      className="text-xs px-2.5 py-1 bg-primary/10 text-primary rounded-md font-medium"
+                    >
+                      {skill.name}
+                    </span>
+                  ))}
+                  {job.skills.length > 4 && (
+                    <span className="text-xs px-2.5 py-1 bg-gray-100 text-gray-600 rounded-md font-medium">
+                      +{job.skills.length - 4}
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {/* Status Badge */}
+              {job.status && (
+                <div className="flex items-center justify-between pt-2 border-t">
+                  <span className={`text-xs px-2.5 py-1 rounded-md font-medium ${
+                    job.status === 'open' ? 'bg-green-100 text-green-700' :
+                    job.status === 'closed' ? 'bg-red-100 text-red-700' :
+                    'bg-yellow-100 text-yellow-700'
+                  }`}>
+                    {job.status === 'open' ? 'Đang tuyển' :
+                     job.status === 'closed' ? 'Đã đóng' :
+                     '🟡 ' + job.status}
+                  </span>
+                  {job.createdAt && (
+                    <span className="text-xs text-muted-foreground">
+                      {new Date(job.createdAt).toLocaleDateString('vi-VN', {
+                        day: '2-digit',
+                        month: '2-digit'
+                      })}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
-          </div>
           </Link>
         ))}
       </div>

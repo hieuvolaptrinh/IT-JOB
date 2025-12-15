@@ -49,6 +49,7 @@ import { useAuth } from "@/providers/auth.provider";
 
 const UserHeader = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const { user, isAuthenticated, logout } = useAuth();
 
   useEffect(() => {
@@ -63,6 +64,19 @@ const UserHeader = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Check login status from localStorage
+  useEffect(() => {
+    const accessToken = localStorage.getItem("accessToken");
+    setIsLoggedIn(!!accessToken || isAuthenticated);
+  }, [isAuthenticated]);
+
+  const handleLogout = () => {
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+    setIsLoggedIn(false);
+    logout();
+  };
 
   const navigationItems = [
     {
@@ -110,9 +124,6 @@ const UserHeader = () => {
               href={Routes.home}
               className="cursor-target flex items-center gap-2"
             >
-              <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold shadow-sm">
-                IJ
-              </div>
               <h1 className="text-lg font-bold tracking-tight">
                 <span className="text-foreground">IT</span>
                 <span className="text-primary">-Job</span>
@@ -173,7 +184,7 @@ const UserHeader = () => {
           {/* Right side - Auth buttons and theme toggle */}
           <div className="flex items-center space-x-3">
             {/* Desktop Auth Buttons or User Menu */}
-            {isAuthenticated ? (
+            {isLoggedIn ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button
@@ -256,7 +267,7 @@ const UserHeader = () => {
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem
-                    onClick={logout}
+                    onClick={handleLogout}
                     className="cursor-target text-destructive focus:text-destructive"
                   >
                     <LogOut className="mr-2 h-4 w-4" />
@@ -300,56 +311,153 @@ const UserHeader = () => {
               </SheetTrigger>
               <SheetContent
                 side="right"
-                className="w-[300px] sm:w-[400px] pt-10"
+                className="w-[300px] sm:w-[400px] pt-10 flex flex-col"
               >
-                <div className="flex w-full max-w-sm items-center gap-2">
+                {/* Search Bar */}
+                <div className="flex w-full items-center gap-2 mb-6">
                   <Input
                     type="text"
-                    className="shadow-md shadow-primary/50"
+                    className="h-10"
                     placeholder="Nhập từ khóa"
                   />
-                  <Button type="submit" variant="default">
+                  <Button type="submit" size="sm" className="px-4">
                     Tìm kiếm
                   </Button>
                 </div>
-                <div className="flex flex-col space-y-4 mt-8">
-                  <div className="flex flex-col space-y-2 sm:hidden">
+
+                {/* Auth Buttons - Only show when not logged in */}
+                {!isLoggedIn && (
+                  <div className="flex flex-col gap-3 pb-6 border-b mb-6">
                     <Button
-                      className="cursor-target"
-                      variant="destructive"
+                      className="cursor-target w-full h-11"
+                      variant="default"
                       asChild
                     >
                       <Link href="/login">Đăng nhập</Link>
                     </Button>
-                    <Button className="cursor-target" asChild>
-                      <Link href="/signup">Đăng ký</Link>
+                    <Button
+                      className="cursor-target w-full h-11"
+                      variant="outline"
+                      asChild
+                    >
+                      <Link href="/register">Đăng ký</Link>
                     </Button>
                   </div>
+                )}
 
-                  <div className="flex flex-col space-y-4">
+                {/* User Info - Show when logged in */}
+                {isLoggedIn && user && (
+                  <div className="flex items-center gap-3 p-4 bg-muted/50 rounded-lg mb-6">
+                    <Avatar className="h-12 w-12">
+                      <AvatarImage src={user?.avatar} alt={user?.fullName} />
+                      <AvatarFallback className="bg-primary text-primary-foreground text-lg">
+                        {user?.fullName?.charAt(0).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-sm truncate">
+                        {user?.fullName}
+                      </p>
+                      <p className="text-xs text-muted-foreground truncate">
+                        {user?.email}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Navigation Links */}
+                <div className="flex-1 overflow-y-auto">
+                  <div className="space-y-1">
+                    <h3 className="px-2 mb-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                      TRANG CHỦ
+                    </h3>
                     {navigationItems.map((item) => (
-                      <div key={item.title} className="space-y-2">
-                        <Link key={item.title} href={item.href}>
-                          <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wide">
-                            {item.title}
-                          </h3>
+                      <div key={item.title}>
+                        <Link
+                          href={item.href}
+                          className="flex items-center px-3 py-2.5 text-sm font-medium rounded-md hover:bg-muted transition-colors"
+                        >
+                          {item.title}
                         </Link>
-                        <div className="flex flex-col space-y-1 pl-4">
-                          {item.items &&
-                            item.items.map((subItem) => (
+                        {item.items && item.items.length > 0 && (
+                          <div className="ml-4 mt-1 space-y-1">
+                            {item.items.map((subItem) => (
                               <Link
                                 key={subItem.title}
                                 href={subItem.href}
-                                className="text-bold text-sm transition-colors hover:text-foreground/80 text-foreground/60"
+                                className="flex items-center px-3 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-md transition-colors"
                               >
                                 {subItem.title}
                               </Link>
                             ))}
-                        </div>
+                          </div>
+                        )}
                       </div>
                     ))}
+
+                    {/* User Menu Items - Show when logged in */}
+                    {isLoggedIn && (
+                      <>
+                        <h3 className="px-2 mt-6 mb-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                          CỘNG ĐỒNG
+                        </h3>
+                        <Link
+                          href={Routes.profile}
+                          className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-md hover:bg-muted transition-colors"
+                        >
+                          <User className="h-4 w-4" />
+                          Trang cá nhân
+                        </Link>
+                        <Link
+                          href={Routes.dashboardResume}
+                          className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-md hover:bg-muted transition-colors"
+                        >
+                          <FileText className="h-4 w-4" />
+                          Hồ sơ / CV
+                        </Link>
+                        <Link
+                          href={Routes.dashboardAppliedJobs}
+                          className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-md hover:bg-muted transition-colors"
+                        >
+                          <Briefcase className="h-4 w-4" />
+                          Việc đã ứng tuyển
+                        </Link>
+                        <Link
+                          href={Routes.dashboardSavedJobs}
+                          className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-md hover:bg-muted transition-colors"
+                        >
+                          <Bookmark className="h-4 w-4" />
+                          Việc đã lưu
+                        </Link>
+
+                        <h3 className="px-2 mt-6 mb-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                          CÔNG TY
+                        </h3>
+                        <Link
+                          href={Routes.dashboardSettings}
+                          className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-md hover:bg-muted transition-colors"
+                        >
+                          <Settings className="h-4 w-4" />
+                          Cài đặt
+                        </Link>
+                      </>
+                    )}
                   </div>
                 </div>
+
+                {/* Logout Button - Show when logged in */}
+                {isLoggedIn && (
+                  <div className="pt-4 border-t mt-4">
+                    <Button
+                      onClick={handleLogout}
+                      variant="destructive"
+                      className="w-full cursor-target"
+                    >
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Đăng xuất
+                    </Button>
+                  </div>
+                )}
               </SheetContent>
             </Sheet>
           </div>

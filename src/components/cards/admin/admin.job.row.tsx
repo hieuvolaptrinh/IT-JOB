@@ -103,7 +103,7 @@ export function AdminJobRow({ job, onEdit, onDelete }: JobRowProps) {
           </Avatar>
           <div className="flex-1 min-w-0">
             <Link 
-              href={`/admin/jobs/${job.id}`}
+              href={`/jobs/${job.id}`}
               className="font-semibold hover:text-primary transition-colors line-clamp-1"
             >
               {job.title}
@@ -186,7 +186,7 @@ export function AdminJobRow({ job, onEdit, onDelete }: JobRowProps) {
             className="h-8 w-8 p-0"
             asChild
           >
-            <Link href={`/admin/jobs/${job.id}`}>
+            <Link href={`/jobs/${job.id}`}>
               <Eye className="h-4 w-4" />
             </Link>
           </Button>

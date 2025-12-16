@@ -103,7 +103,7 @@ function FeaturedCompanies() {
       >
         {companies.map((company) => (
           <SwiperSlide key={company.id} className="!w-[800px] !h-[450px]">
-            <Link href={`/companies/${company.id}`} className="block group">
+            <Link href={`/companies/${company.id}`} className="block group ">
               <div className="shadow-lg bg-card transition-all duration-300 group-hover:scale-105 w-full mb-12 relative">
                 {/* Cover Image */}
                 <div className="relative w-full h-[350px] overflow-hidden rounded-t-lg">
@@ -111,7 +111,7 @@ function FeaturedCompanies() {
                     src={company.coverImage || "/cover.png"}
                     alt={company.name}
                     fill
-                    className="object-cover cursor-pointer"
+                    className="object-cover cursor-target"
                     priority={false}
                     sizes="800px"
                     unoptimized={company.coverImage?.includes("picsum.photos")}
@@ -119,7 +119,7 @@ function FeaturedCompanies() {
                 </div>
 
                 {/* Info card - positioned below the image */}
-                <div className="p-4 absolute rounded-2xl -bottom-16 left-1/2 transform -translate-x-1/2 bg-card w-[720px] shadow-xl cursor-pointer z-10 border group-hover:border-primary/50 transition-colors">
+                <div className="p-4 absolute rounded-2xl cursor-target -bottom-16 left-1/2 transform -translate-x-1/2 bg-card w-[720px] shadow-xl cursor-pointer z-10 border group-hover:border-primary/50 transition-colors">
                   <div className="flex items-center gap-3 mb-3">
                     {/* Company Avatar */}
                     <div className="relative w-12 h-12 rounded-full border overflow-hidden flex-shrink-0 bg-white">
@@ -175,15 +175,15 @@ function FeaturedCompanies() {
       </Swiper>
 
       {/* Custom Navigation + Pagination */}
-      <div className="flex items-center justify-center gap-4 mt-2 w-fit mx-auto">
-        <button className="custom-prev bg-card  shadow p-2 rounded-full hover:scale-105 cursor-pointer">
+      <div className="flex items-center justify-center gap-4 mt-2 w-fit mx-auto ">
+        <button className=" cursor-target custom-prev bg-card  shadow p-2 rounded-full hover:scale-105 cursor-pointer">
           <MoveLeft className="w-6 h-6" />
         </button>
 
         {/* Pagination dots sẽ render vào đây */}
-        <div className="custom-pagination flex gap-2" />
+        <div className="custom-pagination cursor-target flex gap-2" />
 
-        <button className="custom-next bg-card  shadow p-2 rounded-full hover:scale-105 cursor-pointer">
+        <button className=" cursor-target custom-next bg-card  shadow p-2 rounded-full hover:scale-105 cursor-pointer">
           <MoveRight className="w-6 h-6" />
         </button>
       </div>

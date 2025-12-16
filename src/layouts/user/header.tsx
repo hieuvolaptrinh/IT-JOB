@@ -20,6 +20,11 @@ import {
   MessageSquare,
   Settings,
   LogOut,
+  Shield,
+  Building2,
+  LayoutDashboard,
+  BarChart3,
+  Users as UsersIcon,
 } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
@@ -37,6 +42,10 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  DropdownMenuPortal,
 } from "@/components/ui/shadcn/dropdown-menu";
 import {
   Avatar,
@@ -248,6 +257,89 @@ const UserHeader = () => {
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
+                  
+                  {/* HR Sub-menu - Show for HR/employer role */}
+                  {(user?.role?.toLowerCase() === "hr" || user?.role?.toLowerCase() === "employer") && (
+                    <DropdownMenuSub>
+                      <DropdownMenuSubTrigger className="cursor-target flex items-center">
+                        <Building2 className="mr-2 h-4 w-4 text-emerald-500" />
+                        <span>Quản lý HR</span>
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuPortal>
+                        <DropdownMenuSubContent className="min-w-[180px]">
+                          <DropdownMenuItem asChild>
+                            <Link href="/hr" className="cursor-target flex items-center">
+                              <LayoutDashboard className="mr-2 h-4 w-4" />
+                              <span>Bảng Điều Khiển</span>
+                            </Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem asChild>
+                            <Link href="/hr/jobs" className="cursor-target flex items-center">
+                              <Briefcase className="mr-2 h-4 w-4" />
+                              <span>Quản Lý Công Việc</span>
+                            </Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem asChild>
+                            <Link href="/hr/candidates" className="cursor-target flex items-center">
+                              <UsersIcon className="mr-2 h-4 w-4" />
+                              <span>Quản Lý Ứng Viên</span>
+                            </Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem asChild>
+                            <Link href="/hr/infor" className="cursor-target flex items-center">
+                              <Building2 className="mr-2 h-4 w-4" />
+                              <span>Thông Tin Công Ty</span>
+                            </Link>
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuPortal>
+                    </DropdownMenuSub>
+                  )}
+                  
+                  {/* Admin Sub-menu - Show for ADMIN role */}
+                  {user?.role?.toLowerCase() === "admin" && (
+                    <DropdownMenuSub>
+                      <DropdownMenuSubTrigger className="cursor-target flex items-center">
+                        <Shield className="mr-2 h-4 w-4 text-red-500" />
+                        <span>Quản lý Admin</span>
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuPortal>
+                        <DropdownMenuSubContent className="min-w-[180px]">
+                          <DropdownMenuItem asChild>
+                            <Link href="/admin" className="cursor-target flex items-center">
+                              <LayoutDashboard className="mr-2 h-4 w-4" />
+                              <span>Dashboard</span>
+                            </Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem asChild>
+                            <Link href="/admin/jobs" className="cursor-target flex items-center">
+                              <Briefcase className="mr-2 h-4 w-4" />
+                              <span>Quản Lý Jobs</span>
+                            </Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem asChild>
+                            <Link href="/admin/users" className="cursor-target flex items-center">
+                              <UsersIcon className="mr-2 h-4 w-4" />
+                              <span>Người Dùng</span>
+                            </Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem asChild>
+                            <Link href="/admin/company" className="cursor-target flex items-center">
+                              <Building2 className="mr-2 h-4 w-4" />
+                              <span>Công Ty</span>
+                            </Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem asChild>
+                            <Link href="/admin/analytics" className="cursor-target flex items-center">
+                              <BarChart3 className="mr-2 h-4 w-4" />
+                              <span>Thống Kê</span>
+                            </Link>
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuPortal>
+                    </DropdownMenuSub>
+                  )}
+
                   <DropdownMenuItem asChild>
                     <Link
                       href={Routes.dashboardSettings}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Badge } from "@/components/ui/shadcn/badge";
 import { Button } from "@/components/ui/shadcn/button";
 import { Card, CardContent } from "@/components/ui/shadcn/card";
@@ -15,6 +16,7 @@ import {
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/providers/auth.provider";
+import ApplicationModal from "@/components/modals/application.modal";
 
 interface JobHeaderProps {
   job?: {
@@ -34,6 +36,7 @@ interface JobHeaderProps {
 const CompanyJobInfo = ({ job }: JobHeaderProps) => {
   const router = useRouter();
   const { isAuthenticated } = useAuth();
+  const [isApplicationModalOpen, setIsApplicationModalOpen] = useState(false);
   
   const defaultJob = {
     id: undefined,
@@ -51,23 +54,8 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
   const jobInfo = job || defaultJob;
 
   const handleApply = () => {
-    // Check authentication from localStorage
-    const accessToken = localStorage.getItem("accessToken");
-    
-    if (!accessToken && !isAuthenticated) {
-      alert("Vui lòng đăng nhập để ứng tuyển vào vị trí này");
-      router.push("/login");
-      return;
-    }
-
-    if (jobInfo.id !== undefined) {
-      const params = new URLSearchParams({
-        jobId: jobInfo.id.toString(),
-        jobTitle: jobInfo.title,
-        companyName: jobInfo.company,
-      });
-      router.push(`/jobs/apply?${params.toString()}`);
-    }
+    // Open modal instead of redirecting
+    setIsApplicationModalOpen(true);
   };
 
   const handleSave = () => {
@@ -84,6 +72,7 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
   };
 
   return (
+    <>
     <Card className="mb-8 overflow-hidden border-0 shadow-lg bg-gradient-to-r from-background via-background to-accent/10">
       <CardContent className="p-8">
         <div className="flex flex-col lg:flex-row gap-6">
@@ -218,6 +207,18 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
         </div>
       </CardContent>
     </Card>
+
+    {/* Application Modal */}
+    {jobInfo.id !== undefined && (
+      <ApplicationModal
+        open={isApplicationModalOpen}
+        onOpenChange={setIsApplicationModalOpen}
+        jobId={jobInfo.id as number}
+        jobTitle={jobInfo.title}
+        companyName={jobInfo.company}
+      />
+    )}
+    </>
   );
 };
 

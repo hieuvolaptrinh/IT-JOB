@@ -88,7 +88,7 @@ export const CompanyCard = ({ company}: { company: Company  }) => {
           {/* CTA */}
           <Button
             variant="outline"
-            className="w-full cursor-target group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+            className="w-full cursor-target dark:hover:bg-primary hover:bg-primary hover:text-background dark:hover:text-foreground transition-colors"
           >
             Xem chi tiết
           </Button>

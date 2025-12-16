@@ -41,7 +41,7 @@ export default function JobFilterSidebar({
       <CardHeader className="pb-3 px-4 pt-4">
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-base font-semibold">
-            <Filter className="h-4 w-4 text-blue-600" />
+            <Filter className="h-4 w-4 text-primary" />
             Bộ lọc
           </CardTitle>
           {hasActiveFilters && (
@@ -83,8 +83,8 @@ export default function JobFilterSidebar({
                   variant={selectedJobType === type ? "default" : "outline"}
                   className={`cursor-pointer px-2.5 py-1 text-xs transition-all ${
                     selectedJobType === type
-                      ? "bg-blue-600 hover:bg-blue-700"
-                      : "hover:bg-blue-50"
+                      ? " hover:text-foreground"
+                      : "hover:bg-primary hover:text-foreground"
                   }`}
                   onClick={() => onJobTypeChange(selectedJobType === type ? null : type)}
                 >
@@ -103,8 +103,8 @@ export default function JobFilterSidebar({
               variant={selectedSkill === null ? "default" : "outline"}
               className={`cursor-pointer px-2.5 py-1 text-xs transition-all ${
                 selectedSkill === null
-                  ? "bg-blue-600 hover:bg-blue-700"
-                  : "hover:bg-blue-50"
+                  ? "hover:bg-primary hover:text-foreground"
+                  : "hover:bg-primary hover:text-foreground"
               }`}
               onClick={() => onSkillChange(null)}
             >
@@ -116,8 +116,8 @@ export default function JobFilterSidebar({
                 variant={selectedSkill === skill.id ? "default" : "outline"}
                 className={`cursor-pointer px-2.5 py-1 text-xs transition-all ${
                   selectedSkill === skill.id
-                    ? "bg-blue-600 hover:bg-blue-700"
-                    : "hover:bg-blue-50"
+                    ? "hover:bg-primary hover:text-foreground"
+                    : "hover:bg-primary hover:text-foreground"
                 }`}
                 onClick={() => onSkillChange(skill.id)}
               >
@@ -135,7 +135,7 @@ export default function JobFilterSidebar({
             </p>
             <div className="flex flex-wrap gap-1.5">
               {selectedSkill !== null && (
-                <Badge variant="secondary" className="gap-1 text-xs px-2 py-0.5">
+                <Badge variant="secondary" className="gap-1 text-xs px-2 py-0.5 bg-primary text-foreground">
                   {skills.find(s => s.id === selectedSkill)?.name}
                   <X
                     className="h-3 w-3 cursor-pointer hover:text-red-600"
@@ -144,7 +144,7 @@ export default function JobFilterSidebar({
                 </Badge>
               )}
               {selectedJobType && (
-                <Badge variant="secondary" className="gap-1 text-xs px-2 py-0.5">
+                <Badge variant="secondary" className="gap-1 text-xs px-2 py-0.5 bg-primary text-foreground">
                   {selectedJobType}
                   <X
                     className="h-3 w-3 cursor-pointer hover:text-red-600"
@@ -153,7 +153,7 @@ export default function JobFilterSidebar({
                 </Badge>
               )}
               {searchTerm && (
-                <Badge variant="secondary" className="gap-1 text-xs px-2 py-0.5">
+                <Badge variant="secondary" className="gap-1 text-xs px-2 py-0.5 bg-primary text-foreground">
                   "{searchTerm}"
                   <X
                     className="h-3 w-3 cursor-pointer hover:text-red-600"

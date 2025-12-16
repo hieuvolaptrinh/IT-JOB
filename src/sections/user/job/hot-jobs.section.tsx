@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { Briefcase, TrendingUp } from "lucide-react";
+import { Card } from "@/components/ui/shadcn/card";
 
 const HotJob = ({ props }: any) => {
   return (
     <div className="h-full">
-      <div className="border-2 border-gray-100 dark:border-gray-700 rounded-xl shadow-sm hover:shadow-xl hover:border-blue-200 dark:hover:border-blue-500 transition-all duration-300 p-5 flex flex-col items-center bg-white dark:bg-gray-800 h-full group cursor-pointer">
+      <Card className="border-2 rounded-xl shadow-sm hover:shadow-xl hover:border-blue-200 dark:hover:border-blue-500 transition-all duration-300 p-5 flex flex-col items-center bg-white dark:bg-gray-800 h-full group cursor-pointer">
         {/* Hot Badge */}
         <div className="w-full flex justify-end mb-2">
           <span className="flex items-center gap-1 px-2 py-1 bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 rounded-full text-xs font-semibold">
@@ -61,7 +62,7 @@ const HotJob = ({ props }: any) => {
         <button className="mt-4 w-full py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white rounded-lg text-sm font-semibold transition-colors duration-200 opacity-0 group-hover:opacity-100">
           Xem chi tiết
         </button>
-      </div>
+      </Card>
     </div>
   );
 };

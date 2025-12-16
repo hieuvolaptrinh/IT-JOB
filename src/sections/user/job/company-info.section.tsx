@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   Card,
   CardContent,
@@ -21,6 +22,7 @@ import {
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/providers/auth.provider";
+import ApplicationModal from "@/components/modals/application.modal";
 
 interface CompanyInfoProps {
   jobId?: number;
@@ -42,7 +44,7 @@ interface CompanyInfoProps {
 const CompanyInfo = ({ jobId, jobTitle, company }: CompanyInfoProps) => {
   const router = useRouter();
   const { isAuthenticated } = useAuth();
-  
+const [isApplicationModalOpen, setIsApplicationModalOpen] = useState(false);
   const defaultCompany = {
     name: "CÔNG TY TNHH L.C.S",
     logo: "/logo-company.jpg",
@@ -58,25 +60,9 @@ const CompanyInfo = ({ jobId, jobTitle, company }: CompanyInfoProps) => {
   };
 
   const comp = company || defaultCompany;
-
+  
   const handleApply = () => {
-    // Check authentication from localStorage
-    const accessToken = localStorage.getItem("accessToken");
-    
-    if (!accessToken && !isAuthenticated) {
-      alert("Vui lòng đăng nhập để ứng tuyển vào vị trí này");
-      router.push("/login");
-      return;
-    }
-
-    if (jobId) {
-      const params = new URLSearchParams({
-        jobId: jobId.toString(),
-        jobTitle: jobTitle || "Vị trí tuyển dụng",
-        companyName: comp.name,
-      });
-      router.push(`/jobs/apply?${params.toString()}`);
-    }
+     setIsApplicationModalOpen(true); 
   };
 
   const handleSaveJob = () => {
@@ -197,6 +183,17 @@ const CompanyInfo = ({ jobId, jobTitle, company }: CompanyInfoProps) => {
           Lưu việc làm
         </Button>
       </CardContent>
+
+      {/* Application Modal */}
+      {jobId && (
+        <ApplicationModal
+          open={isApplicationModalOpen}
+          onOpenChange={setIsApplicationModalOpen}
+          jobId={jobId}
+          jobTitle={jobTitle || "Vị trí tuyển dụng"}
+          companyName={comp.name}
+        />
+      )}
     </Card>
   );
 };

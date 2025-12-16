@@ -67,6 +67,7 @@ export interface UserResponse {
   avatar?: string;
   coverImage?: string;
   address?: string;
+  cvUrl?: string;
   role: string;
 }
 

@@ -36,7 +36,7 @@ const BlogManagement = () => {
       setLoading(true);
       setError(null);
       const token = getAuthToken();
-      const response = await blogApi.getAll(currentPage, pageSize, token);
+      const response = await blogApi.getAll(currentPage, pageSize, token as any);
       
       // Handle backend response format with $values
       let blogsData = response.data;

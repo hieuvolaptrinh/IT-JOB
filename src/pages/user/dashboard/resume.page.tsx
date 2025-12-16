@@ -28,13 +28,14 @@ interface Skill {
 }
 
 export default function ResumePage() {
-  const { user, token } = useAuth();
+  const { user, token, updateUser } = useAuth();
   const [userSkills, setUserSkills] = useState<Skill[]>([]);
   const [allSkills, setAllSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
   const [addingSkill, setAddingSkill] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [uploadingCV, setUploadingCV] = useState(false);
 
   // Load user skills
   useEffect(() => {
@@ -48,11 +49,7 @@ export default function ResumePage() {
     
     try {
       setLoading(true);
-      console.log("Loading skills for user:", user.id);
       const response = await userApi.getSkills(user.id, token);
-      console.log("Skills API response:", response);
-      console.log("Response type:", typeof response);
-      console.log("Is array?", Array.isArray(response));
       
       // Handle different response formats
       let skills: Skill[] = [];
@@ -64,10 +61,8 @@ export default function ResumePage() {
         skills = Array.isArray((response as any).$values) ? (response as any).$values : [];
       }
       
-      console.log("Final skills:", skills);
       setUserSkills(skills);
     } catch (error) {
-      console.error("Failed to load user skills:", error);
       setUserSkills([]);
     } finally {
       setLoading(false);
@@ -97,7 +92,6 @@ export default function ResumePage() {
       setDialogOpen(false);
       setSearchQuery("");
     } catch (error) {
-      console.error("Failed to add skill:", error);
       alert("Thêm kỹ năng thất bại");
     } finally {
       setAddingSkill(false);
@@ -112,8 +106,30 @@ export default function ResumePage() {
       await userApi.removeSkill(user.id, skillId, token);
       await loadUserSkills();
     } catch (error) {
-      console.error("Failed to remove skill:", error);
       alert("Xóa kỹ năng thất bại");
+    }
+  };
+
+  // Handle upload CV
+  const handleUploadCV = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file || !user?.id || !token) return;
+
+    try {
+      setUploadingCV(true);
+      const response = await userApi.updateCV(user.id, file, token);
+      
+      // Update user with new CV URL
+      if (response.data && response.data.cvUrl) {
+        updateUser({ cvUrl: response.data.cvUrl } as any);
+      }
+      
+      alert("Tải CV lên thành công!");
+    } catch (error) {
+      alert("Tải CV lên thất bại");
+    } finally {
+      setUploadingCV(false);
+      event.target.value = '';
     }
   };
 
@@ -261,16 +277,73 @@ export default function ResumePage() {
             <CardTitle className="text-foreground">CV đã tải lên</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="border-2 border-dashed rounded-lg p-8 text-center">
-              <FileText className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-              <p className="text-muted-foreground mb-4">
-                Chưa có CV nào được tải lên
-              </p>
-              <Button variant="outline" className="hover:bg-primary/10 hover:text-primary">
-                <Upload className="h-4 w-4 mr-2" />
-                Tải CV lên
-              </Button>
-            </div>
+            {(user as any).cvUrl ? (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 border rounded-lg bg-primary/5">
+                  <div className="flex items-center gap-3">
+                    <FileText className="h-8 w-8 text-primary" />
+                    <div>
+                      <p className="font-medium text-foreground">CV của bạn</p>
+                      <p className="text-sm text-muted-foreground">Đã tải lên</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => window.open((user as any).cvUrl, '_blank')}
+                      className="hover:bg-primary/10 hover:text-primary"
+                    >
+                      Xem CV
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="hover:bg-primary/10 hover:text-primary relative"
+                      disabled={uploadingCV}
+                    >
+                      {uploadingCV ? (
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      ) : (
+                        <Upload className="h-4 w-4 mr-2" />
+                      )}
+                      Tải lại
+                      <input
+                        type="file"
+                        onChange={handleUploadCV}
+                        className="absolute inset-0 opacity-0 cursor-pointer"
+                        disabled={uploadingCV}
+                      />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="border-2 border-dashed rounded-lg p-8 text-center">
+                <FileText className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                <p className="text-muted-foreground mb-4">
+                  Chưa có CV nào được tải lên
+                </p>
+                <Button 
+                  variant="outline" 
+                  className="hover:bg-primary/10 hover:text-primary relative"
+                  disabled={uploadingCV}
+                >
+                  {uploadingCV ? (
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  ) : (
+                    <Upload className="h-4 w-4 mr-2" />
+                  )}
+                  Tải CV lên
+                  <input
+                    type="file"
+                    onChange={handleUploadCV}
+                    className="absolute inset-0 opacity-0 cursor-pointer"
+                    disabled={uploadingCV}
+                  />
+                </Button>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>

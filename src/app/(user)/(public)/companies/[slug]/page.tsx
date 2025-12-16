@@ -27,7 +27,6 @@ export default async function Page({ params }: PageProps) {
 
     return <CompanyDetailPage company={company} />;
   } catch (error) {
-    console.error("Error fetching company:", error);
     notFound();
   }
 }

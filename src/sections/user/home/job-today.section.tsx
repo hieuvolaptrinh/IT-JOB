@@ -101,10 +101,10 @@ function JobToday() {
             1280: { slidesPerView: 4 }, // desktop lớn
           }}
         >
-          {jobs.map((job, index) => (
-            <SwiperSlide key={job.id || index}>
-              <Link href={`/jobs/${job.id}`}>
-              <HotJob props={job} />
+          {jobs.map((job) => (
+            <SwiperSlide >
+              <Link href={`/jobs/${job.id}`} key={job.id}>
+                <HotJob props={job} />
               </Link>
             </SwiperSlide>
           ))}

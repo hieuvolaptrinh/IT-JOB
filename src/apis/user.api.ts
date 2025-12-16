@@ -152,4 +152,28 @@ export const userApi = {
   removeSkill: (id: number, skillId: number, token: string) => {
     return apiDelete<void>(`${ENDPOINT}/${id}/skills/${skillId}`, { token });
   },
+
+  // Cập nhật CV
+  updateCV: async (id: number, file: File, token: string) => {
+    const formData = new FormData();
+    formData.append("cv", file);
+
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BE_ENDPOINT}${ENDPOINT}/${id}/cv`,
+      {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      }
+    );
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.message || "Failed to update CV");
+    }
+
+    return response.json() as Promise<{ message: string; data: UserResponse }>;
+  },
 };

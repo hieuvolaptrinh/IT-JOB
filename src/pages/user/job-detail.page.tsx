@@ -107,13 +107,13 @@ export default function JobDetailPage({ jobId }: Props) {
     name: jobData.company?.name || "",
     logo: jobData.company?.avatar || "/logo-company.jpg",
     size: "50-100",
-    founded: String(jobData.company?.foundedYear || "2015"),
+    founded: "2015",
     industry: "Công nghệ",
     website: jobData.company?.website || "",
     location: jobData.company?.city || "",
     email: "hr@company.com",
-    phone: jobData.company?.phone || "",
-    description: jobData.company?.description || "Chưa có mô tả công ty",
+    phone: "",
+    description: "Chưa có mô tả công ty",
   };
 
   return (

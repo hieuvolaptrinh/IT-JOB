@@ -40,9 +40,6 @@ const IntroCard = ({ data }: { data: any }) => {
                                  group-hover:from-primary group-hover:via-blue-500 group-hover:to-purple-500 
                                  group-hover:bg-clip-text flex items-center gap-2"
             >
-              <span className="transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
-                {data.icon}
-              </span>
               {data.title}
             </CardTitle>
             <CardDescription className="transition-all duration-300 group-hover:text-foreground/80">

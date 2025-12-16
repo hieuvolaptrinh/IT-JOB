@@ -17,6 +17,7 @@ export interface ApplicationResponse {
   updatedAt: string;
   jobTitle: string;
   companyName: string;
+  companyLogo: string;
   userFullName: string;
   userEmail: string;
 }

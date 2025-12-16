@@ -101,7 +101,6 @@ function MainContent({
       // Refresh page to show new post
       window.location.reload();
     } catch (error) {
-      console.error("Failed to create post:", error);
       alert("Đăng bài thất bại");
     } finally {
       setIsCreatingPost(false);

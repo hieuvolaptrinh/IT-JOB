@@ -30,6 +30,7 @@ import {
   Camera,
   X,
   Play,
+  FileText,
 } from "lucide-react";
 
 import { useState, useRef, useEffect } from "react";
@@ -486,9 +487,9 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
         <div className="bg-background rounded-b-lg shadow-sm border-x border-b">
           <div className="relative -mt-24 px-6 pb-4">
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-              <div className="flex flex-col md:flex-row gap-4 items-center md:items-end">
+              <div className="flex flex-col md:flex-row gap-4 items-center md:items-end pt-6">
                 {/* Avatar */}
-                <div className="relative group pt-5">
+                <div className="relative group">
                   <Avatar className="h-48 w-48 border-4 border-background shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105">
                     <AvatarImage src={displayUser.avatar} alt={displayUser.fullName} />
                     <AvatarFallback className="text-5xl bg-primary text-primary-foreground">
@@ -625,8 +626,50 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
               </CardContent>
             </Card>
 
-            {/* Skills Card */}
+            {/* CV Card */}
             <Card className="hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-left-4 delay-100">
+              <CardHeader className="flex flex-row items-center justify-between">
+                <CardTitle className="text-lg">CV / Hồ sơ</CardTitle>
+                {isOwnProfile && (
+                  <Button
+                    variant="link"
+                    size="sm"
+                    className="cursor-target hover:scale-105 transition-transform duration-300"
+                    onClick={() => router.push('/user/resume')}
+                  >
+                    Chỉnh sửa
+                  </Button>
+                )}
+              </CardHeader>
+              <CardContent>
+                {(displayUser as any).cvUrl ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 p-3 border rounded-lg bg-primary/5 hover:bg-primary/10 transition-colors">
+                      <FileText className="h-8 w-8 text-primary flex-shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <p className="font-medium text-foreground">CV của {isOwnProfile ? 'bạn' : displayUser.fullName}</p>
+                        <p className="text-sm text-muted-foreground">Đã tải lên</p>
+                      </div>
+                    </div>
+                    <Button
+                      variant="outline"
+                      className="w-full cursor-target hover:scale-105 transition-transform duration-300"
+                      onClick={() => window.open((displayUser as any).cvUrl, '_blank')}
+                    >
+                      <FileText className="h-4 w-4 mr-2" />
+                      Xem CV
+                    </Button>
+                  </div>
+                ) : (
+                  <p className="text-center text-muted-foreground py-4">
+                    {isOwnProfile ? 'Bạn chưa tải CV lên' : 'Chưa có CV'}
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Skills Card */}
+            <Card className="hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-left-4 delay-150">
               <CardHeader className="flex flex-row items-center justify-between">
                 <CardTitle className="text-lg">Kỹ năng</CardTitle>
                 {isOwnProfile && (
@@ -665,7 +708,7 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
             </Card>
 
             {/* Photos/Videos Card */}
-            <Card className="hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-left-4 delay-150">
+            <Card className="hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-left-4 delay-200">
               <CardHeader className="flex flex-row items-center justify-between">
                 <CardTitle className="text-lg">
                   Ảnh & Video ({totalMedia})
@@ -747,7 +790,7 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
             {/* Create Post Card - Only show for own profile */}
             {isOwnProfile && user && (
               <Card className="hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-bottom-4">
-                <CardContent className="pt-6">
+                <CardContent>
                   <div className="flex gap-3">
                     <Avatar className="cursor-target hover:scale-110 transition-transform duration-300">
                       <AvatarImage src={user.avatar} />

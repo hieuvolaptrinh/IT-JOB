@@ -10,8 +10,9 @@ import {
 } from "@/components/ui/shadcn/card";
 import { Badge } from "@/components/ui/shadcn/badge";
 import { Button } from "@/components/ui/shadcn/button";
-import { Briefcase, Clock, ExternalLink, FileText } from "lucide-react";
+import {  Briefcase, Clock, ExternalLink, FileText } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 const statusColors: Record<string, string> = {
   pending: "bg-yellow-500/10 text-yellow-700 dark:text-yellow-400",
@@ -105,7 +106,7 @@ export default function AppliedJobsPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex gap-4 flex-1">
                       <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                        <Briefcase className="h-6 w-6 text-primary" />
+                        <Image src={app.companyLogo} alt={app.companyName} width="150" height="150"/>
                       </div>
                       <div className="flex-1 min-w-0">
                         <h3 className="font-semibold text-lg truncate">{app.jobTitle}</h3>

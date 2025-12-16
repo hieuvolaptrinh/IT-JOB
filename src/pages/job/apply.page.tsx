@@ -6,9 +6,9 @@ import ApplicationForm from "@/components/forms/application.form";
 export default function ApplyPage() {
   const searchParams = useSearchParams();
   
-  const jobId = searchParams.get("jobId");
-  const jobTitle = searchParams.get("jobTitle") || "Vị trí tuyển dụng";
-  const companyName = searchParams.get("companyName") || "Công ty";
+  const jobId = searchParams?.get("jobId");
+  const jobTitle = searchParams?.get("jobTitle") || "Vị trí tuyển dụng";
+  const companyName = searchParams?.get("companyName") || "Công ty";
 
   if (!jobId) {
     return (

@@ -74,7 +74,7 @@ export default function ApplicationForm({ jobId, jobTitle, companyName }: Applic
       
       // Redirect sau 2 giây
       setTimeout(() => {
-        router.push("/dashboard/applied-jobs");
+        router.push("/user/applied-jobs");
       }, 2000);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Có lỗi xảy ra khi ứng tuyển");

@@ -34,6 +34,7 @@ import {
 import Routes from "@/routes";
 import { jobApi } from "@/apis/job.api";
 import { applicationApi } from "@/apis/application.api";
+import { useAuth } from "@/providers/auth.provider";
 
 const BASE_NAVIGATION_ITEMS: NavigationItem[] = [
   { href: "/hr", icon: LayoutDashboard, label: "Bảng Điều Khiển" },
@@ -43,12 +44,13 @@ const BASE_NAVIGATION_ITEMS: NavigationItem[] = [
 ];
 
 export function HRLayout({ children }: { children: React.ReactNode }) {
+  const { logout, user, company } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [jobCount, setJobCount] = React.useState(0);
   const [candidateCount, setCandidateCount] = React.useState(0);
   const [notificationCount, setNotificationCount] = React.useState(0);
-  const [companyName, setCompanyName] = React.useState("Đội ngũ HR");
-  const [companyAvatar, setCompanyAvatar] = React.useState("");
+  const [companyName, setCompanyName] = React.useState(company?.name || user?.fullName || "Đội ngũ HR");
+  const [companyAvatar, setCompanyAvatar] = React.useState(company?.avatar || user?.avatar || "");
   const pathname = usePathname();
 
   // Fetch dynamic data
@@ -146,10 +148,12 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
     </div>
   );
 
+  const handleLogout = () => {
+    logout();
+  };
+
   const SidebarFooter = () => (
     <div className="p-4 space-y-3 border-t">
-     
-      
       {/* Back to Home */}
       <Button variant="outline" className="w-full justify-start gap-3" asChild>
         <Link href={Routes.home}>
@@ -162,12 +166,10 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
       <Button 
         variant="ghost" 
         className="w-full justify-start gap-3 text-muted-foreground hover:text-destructive"
-        asChild
+        onClick={handleLogout}
       >
-        <Link href={Routes.home}>
-          <LogOut className="h-4 w-4" />
-          <span>Đăng xuất</span>
-        </Link>
+        <LogOut className="h-4 w-4" />
+        <span>Đăng xuất</span>
       </Button>
     </div>
   );

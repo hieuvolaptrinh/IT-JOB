@@ -64,7 +64,6 @@ interface JobDetailModalProps {
 const getStatusLabel = (status: string) => {
   const statusLabels = {
     open: "Đang Mở",
-    draft: "Bản Nháp",
     closed: "Đã Đóng",
   };
   return statusLabels[status as keyof typeof statusLabels] || status;

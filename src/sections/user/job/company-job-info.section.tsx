@@ -36,6 +36,7 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
   const { isAuthenticated } = useAuth();
   
   const defaultJob = {
+    id: undefined,
     title: "Flutter Mobile Apps Developer (Android, iOS, Dart)",
     company: "CÔNG TY TNHH L.C.S",
     logo: "/logo-company.jpg",
@@ -59,7 +60,7 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
       return;
     }
 
-    if (jobInfo.id) {
+    if (jobInfo.id !== undefined) {
       const params = new URLSearchParams({
         jobId: jobInfo.id.toString(),
         jobTitle: jobInfo.title,

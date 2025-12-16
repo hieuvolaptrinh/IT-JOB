@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/shadcn/button";
 import { DataTable } from "../../components/cards/data-table.card";
 import { jobApi } from "@/apis/job.api";
 import { JobDetailModal } from "@/components/modals/job-detail.modal";
+import { CreateJobForm, CreateJobData } from "@/components/forms/create-job.form";
+import { useAuth } from "@/providers/auth.provider";
 
 interface JobData {
   id: number;
@@ -31,6 +33,7 @@ interface JobData {
 }
 
 const JobsManagement = () => {
+  const { user, company, token } = useAuth();
   const [jobs, setJobs] = useState<JobData[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalItems, setTotalItems] = useState(0);
@@ -39,6 +42,9 @@ const JobsManagement = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"view" | "edit">("view");
   const [selectedJob, setSelectedJob] = useState<JobData | null>(null);
+  
+  // Create job modal
+  const [createModalOpen, setCreateModalOpen] = useState(false);
 
   // Edit form
   const [editForm, setEditForm] = useState({
@@ -52,20 +58,26 @@ const JobsManagement = () => {
   });
 
   useEffect(() => {
-    fetchJobs();
-  }, []);
+    if (user?.id) {
+      fetchJobs();
+    }
+  }, [user?.id]);
 
   const fetchJobs = async () => {
     try {
       setLoading(true);
-      const companyId = 1; // TODO: Get from auth context
+      
+      if (!user?.id) {
+        console.error("No user found");
+        setLoading(false);
+        return;
+      }
 
-      const response = await jobApi.getByCompany(companyId, 1, 50);
+      const response = await jobApi.getByUser(user.id, 1, 50, token || undefined);
 
-      console.log("📦 Jobs Response:", response);
 
       if (response && response.data) {
-        setJobs(response.data);
+        setJobs(response.data as JobData[]);
         setTotalItems(response.totalItems || 0);
       }
     } catch (error) {
@@ -191,7 +203,6 @@ const JobsManagement = () => {
 
   const filterOptions = [
     { value: "open", label: "Đang Mở" },
-    { value: "draft", label: "Bản Nháp" },
     { value: "closed", label: "Đã Đóng" },
   ];
 
@@ -232,24 +243,35 @@ const JobsManagement = () => {
       setModalMode("edit");
       setModalOpen(true);
     } catch (error) {
-      console.error("❌ Error fetching job for edit:", error);
       alert("Không thể tải thông tin công việc");
     }
   };
 
-  const handleSaveEdit = async () => {
-    if (!selectedJob) return;
+  const handleCreateJob = async (data: CreateJobData) => {
+    if (!user?.id || !token) {
+      alert("Vui lòng đăng nhập để thực hiện chức năng này");
+      return;
+    }
 
     try {
-      // TODO: Get token from auth context
-      const token = "your-token-here";
+      await jobApi.create(user.id, data, token);
+      alert("Đăng tin tuyển dụng thành công!");
+      fetchJobs();
+    } catch (error) {
+      alert("Đăng tin thất bại!");
+      throw error;
+    }
+  };
 
+  const handleSaveEdit = async () => {
+    if (!selectedJob || !token) return;
+
+    try {
       await jobApi.update(selectedJob.id, editForm, token);
       alert("Cập nhật thành công!");
       setModalOpen(false);
-      fetchJobs(); // Reload data
+      fetchJobs();
     } catch (error) {
-      console.error("❌ Error updating job:", error);
       alert("Cập nhật thất bại!");
     }
   };
@@ -257,15 +279,16 @@ const JobsManagement = () => {
   const handleDeleteJob = async (job: JobData) => {
     if (!confirm(`Bạn có chắc muốn gỡ bỏ tin "${job.title}"?`)) return;
 
-    try {
-      // TODO: Get token from auth context
-      const token = "your-token-here";
+    if (!token) {
+      alert("Không tìm thấy token xác thực");
+      return;
+    }
 
+    try {
       await jobApi.delete(job.id, token);
       alert("Đã gỡ bỏ thành công!");
-      fetchJobs(); // Reload data
+      fetchJobs();
     } catch (error) {
-      console.error("❌ Error deleting job:", error);
       alert("Gỡ bỏ thất bại!");
     }
   };
@@ -299,7 +322,12 @@ const JobsManagement = () => {
           <h1 className="text-3xl font-bold font-mono">Quản Lý Công Việc</h1>
           <p className="text-muted-foreground">Quản lý {totalItems} tin tuyển dụng</p>
         </div>
-        <Button className="font-mono">Đăng Tin Tuyển Dụng</Button>
+        <Button 
+          className="font-mono"
+          onClick={() => setCreateModalOpen(true)}
+        >
+          Đăng Tin Tuyển Dụng
+        </Button>
       </div>
 
       <DataTable
@@ -310,6 +338,14 @@ const JobsManagement = () => {
         filterOptions={filterOptions}
         actions={jobActions}
         onRowAction={handleRowAction}
+      />
+
+      {/* Create Job Modal */}
+      <CreateJobForm
+        open={createModalOpen}
+        onOpenChange={setCreateModalOpen}
+        onSubmit={handleCreateJob}
+        companyId={user?.id || 0}
       />
 
       {/* Job Detail Modal */}

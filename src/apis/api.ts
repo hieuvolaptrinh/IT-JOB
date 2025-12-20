@@ -7,12 +7,31 @@ interface ApiConfig extends RequestInit {
   token?: string;
 }
 
-// Build URL với query params
+// Helper function để lấy role từ localStorage
+function getUserRole(): string {
+  if (typeof window === 'undefined') return '';
+  const userInfo = localStorage.getItem('userInfo');
+  if (!userInfo) return '';
+  try {
+    const parsed = JSON.parse(userInfo);
+    return parsed?.role || '';
+  } catch {
+    return '';
+  }
+}
+
+// Build URL với query params và tự động thêm role
 function buildURL(
   endpoint: string,
   params?: Record<string, string | number | boolean>
 ): string {
   const url = new URL(endpoint, BE_ENDPOINT);
+
+  // Thêm role vào params nếu có
+  const role = getUserRole();
+  if (role) {
+    url.searchParams.append('role', role);
+  }
 
   if (params) {
     Object.entries(params).forEach(([key, value]) => {

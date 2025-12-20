@@ -13,34 +13,71 @@ const ENDPOINT = '/api/Auth';
 
 export const authApi = {
   // Đăng ký ứng viên (role = user)
-  registerUser: (data: RegisterRequest) => {
-    return apiPost<ApiResponse<LoginResponse>>(`${ENDPOINT}/register-user`, data);
+  registerUser: async (data: RegisterRequest) => {
+    const response = await apiPost<ApiResponse<LoginResponse>>(`${ENDPOINT}/register-user`, data);
+    
+    // Lưu userInfo vào localStorage sau khi đăng ký thành công
+    if (response.data?.user) {
+      localStorage.setItem('userInfo', JSON.stringify(response.data.user));
+    }
+    
+    return response;
   },
 
-  // Đăng ký nhà tuyển dụng (role = hr)
-  registerHR: (data: RegisterHRRequest) => {
-    return apiPost<ApiResponse<RegisterHRResponse>>(`${ENDPOINT}/register-hr`, data);
+  // Đăng ký nhà tuyển dụng (role = employer)
+  registerHR: async (data: RegisterHRRequest) => {
+    const response = await apiPost<ApiResponse<RegisterHRResponse>>(`${ENDPOINT}/register-hr`, data);
+    
+    // Lưu userInfo vào localStorage sau khi đăng ký thành công
+    if (response.data?.user) {
+      localStorage.setItem('userInfo', JSON.stringify(response.data.user));
+    }
+    
+    return response;
   },
 
   // Đăng ký (legacy)
-  register: (data: RegisterRequest) => {
-    return apiPost<ApiResponse<LoginResponse>>(`${ENDPOINT}/register`, data);
+  register: async (data: RegisterRequest) => {
+    const response = await apiPost<ApiResponse<LoginResponse>>(`${ENDPOINT}/register`, data);
+    
+    // Lưu userInfo vào localStorage
+    if (response.data?.user) {
+      localStorage.setItem('userInfo', JSON.stringify(response.data.user));
+    }
+    
+    return response;
   },
 
   // Đăng nhập
-  login: (data: LoginRequest) => {
-    return apiPost<ApiResponse<LoginResponse>>(`${ENDPOINT}/login`, data);
+  login: async (data: LoginRequest) => {
+    const response = await apiPost<ApiResponse<LoginResponse>>(`${ENDPOINT}/login`, data);
+    
+    // Lưu userInfo vào localStorage sau khi login thành công
+    if (response.data?.user) {
+      localStorage.setItem('userInfo', JSON.stringify(response.data.user));
+    }
+    
+    return response;
   },
 
   // Làm mới token
-  refreshToken: (refreshToken: string) => {
-    return apiPost<ApiResponse<LoginResponse>>(`${ENDPOINT}/refresh-token`, {
+  refreshToken: async (refreshToken: string) => {
+    const response = await apiPost<ApiResponse<LoginResponse>>(`${ENDPOINT}/refresh-token`, {
       refreshToken,
     });
+    
+    // Cập nhật userInfo nếu có
+    if (response.data?.user) {
+      localStorage.setItem('userInfo', JSON.stringify(response.data.user));
+    }
+    
+    return response;
   },
 
   // Đăng xuất
   logout: (token: string) => {
+    // Xóa userInfo khi logout
+    localStorage.removeItem('userInfo');
     return apiPost<ApiResponse<void>>(`${ENDPOINT}/logout`, undefined, { token });
   },
 

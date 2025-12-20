@@ -33,10 +33,10 @@ export default function ApplicationModal({
       <DialogContent className="w-[90vw] max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl">Ứng tuyển công việc</DialogTitle>
-          <DialogDescription>
-            <div className="mt-2">
-              <p className="font-semibold text-gray-900 dark:text-gray-100">{jobTitle}</p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">{companyName}</p>
+          <DialogDescription asChild>
+            <div className="mt-2 space-y-1">
+              <span className="block font-semibold text-gray-900 dark:text-gray-100">{jobTitle}</span>
+              <span className="block text-sm text-gray-600 dark:text-gray-400">{companyName}</span>
             </div>
           </DialogDescription>
         </DialogHeader>

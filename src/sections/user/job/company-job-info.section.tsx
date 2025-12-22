@@ -30,6 +30,10 @@ interface JobHeaderProps {
     level: string;
     postedDate: string;
     applications: number;
+    // Additional fields for dynamic highlights
+    skills?: Array<{ id: number; name: string }>;
+    quantity?: number;
+    deadline?: string;
   };
 }
 
@@ -49,6 +53,9 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
     level: "Middle",
     postedDate: "2 ngày trước",
     applications: 24,
+    skills: [],
+    quantity: 1,
+    deadline: undefined,
   };
 
   const jobInfo = job || defaultJob;
@@ -180,27 +187,39 @@ const CompanyJobInfo = ({ job }: JobHeaderProps) => {
         <div className="mt-6 pt-6 border-t border-border">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="text-center">
-              <div className="text-2xl font-bold text-primary">2+</div>
+              <div className="text-2xl font-bold text-primary">
+                {jobInfo.level || "Middle"}
+              </div>
               <div className="text-xs text-muted-foreground">
-                Năm kinh nghiệm
+                Cấp bậc
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-primary">Flutter</div>
+              <div className="text-2xl font-bold text-primary">
+                {jobInfo.skills && jobInfo.skills.length > 0 
+                  ? jobInfo.skills[0].name 
+                  : "N/A"}
+              </div>
               <div className="text-xs text-muted-foreground">
                 Công nghệ chính
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-primary">Remote</div>
+              <div className="text-2xl font-bold text-primary">
+                {jobInfo.type || "Full-time"}
+              </div>
               <div className="text-xs text-muted-foreground">
                 Hình thức làm việc
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-primary">15-25M</div>
+              <div className="text-2xl font-bold text-primary">
+                {jobInfo.deadline 
+                  ? new Date(jobInfo.deadline).toLocaleDateString("vi-VN")
+                  : "Đang tuyển"}
+              </div>
               <div className="text-xs text-muted-foreground">
-                Mức lương (VND)
+                Hạn nộp hồ sơ
               </div>
             </div>
           </div>

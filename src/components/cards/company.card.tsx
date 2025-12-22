@@ -68,7 +68,11 @@ export const CompanyCard = ({ company}: { company: Company  }) => {
             )}
             <div className="flex items-center gap-2 text-sm text-primary font-medium">
               <Briefcase className="h-4 w-4 flex-shrink-0" />
-              <span>Đang tuyển 10 vị trí</span>
+              <span>
+                {company.jobs && company.jobs.length > 0
+                  ? `Đang tuyển ${company.jobs.length} vị trí`
+                  : "Chưa có vị trí tuyển dụng"}
+              </span>
             </div>
           </div>
 

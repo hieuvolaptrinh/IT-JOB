@@ -67,11 +67,15 @@ export default function JobDetailPage({ jobId }: Props) {
     company: jobData.company?.name || "",
     logo: jobData.company?.avatar || "/logo-company.jpg",
     location: jobData.company?.city || jobData.company?.address || "",
-    salary: "Thỏa thuận", // API không có field này
+    salary: "Thỏa thuận",
     type: jobData.type,
-    level: "Middle", // API không có field này
+    level: "Middle",
     postedDate: new Date(jobData.createdAt).toLocaleDateString("vi-VN"),
-    applications: 0, // API không có field này
+    applications: 0,
+    // Additional data for highlights
+    skills: jobData.skills || [],
+    quantity: jobData.quantity,
+    deadline: jobData.deadline,
   };
 
   const descriptionData = {

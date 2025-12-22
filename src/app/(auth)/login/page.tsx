@@ -11,7 +11,7 @@ function Page() {
   useEffect(() => {
     // Check if user is already logged in
     if (typeof window !== "undefined") {
-      const storedUser = localStorage.getItem("user");
+      const storedUser = localStorage.getItem("userInfo");
       const storedToken = localStorage.getItem("accessToken");
 
       if (storedUser && storedToken) {

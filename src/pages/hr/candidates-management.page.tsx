@@ -17,6 +17,7 @@ import {
 import { User, ExternalLink } from "lucide-react";
 import { DataTable } from "@/components/cards/data-table.card";
 import { applicationApi } from "@/apis/application.api";
+import { useAuth } from "@/providers/auth.provider";
 
 interface Application {
   jobId: number;
@@ -64,20 +65,20 @@ const getStatusBadge = (status: string) => {
 };
 
 function CandidatesManagement() {
+  const { token, company } = useAuth();
   const [applications, setApplications] = useState<Application[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalItems, setTotalItems] = useState(0);
 
   useEffect(() => {
     fetchApplications();
-  }, []);
+  }, [token, company?.id]);
 
   const fetchApplications = async () => {
+    if (!token || !company?.id) return;
     try {
       setLoading(true);
-      // TODO: Get token from auth context
-      const token = "your-token-here";
-      const companyId = 1; // TODO: Get from auth context
+      const companyId = company.id;
       
       const response = await applicationApi.getByCompany(companyId, 1, 50, token);
       
@@ -95,8 +96,8 @@ function CandidatesManagement() {
   };
 
   const handleAccept = async (row: Application) => {
+    if (!token) return;
     try {
-      const token = "your-token-here"; // TODO: Get from auth context
       await applicationApi.accept(row.jobId, row.userId, row.cvUrl, row.coverLetter, token);
       console.log(`✅ Đã chấp nhận ứng viên ${row.userFullName}`);
       alert(`✅ Đã chấp nhận ứng viên ${row.userFullName}`);

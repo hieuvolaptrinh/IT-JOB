@@ -1,9 +1,10 @@
 import BlogDetailPage from "@/pages/user/blog-detail.page";
 
-function page({ params }: { params: { id: string } }) {
+async function page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   return (
     <>
-      <BlogDetailPage id={params.id} />
+      <BlogDetailPage id={id} />
     </>
   );
 }

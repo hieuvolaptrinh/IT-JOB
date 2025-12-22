@@ -37,6 +37,7 @@ import { useState, useRef, useEffect } from "react";
 import { Dialog, DialogContent } from "@/components/ui/shadcn/dialog";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import PostCard from "@/components/cards/post-card";
+import EditPostDialog from "@/components/post/edit-post-dialog";
 
 import { userApi } from "@/apis/user.api";
 import { postApi } from "@/apis/post.api";
@@ -74,6 +75,10 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
   const [selectedVideo, setSelectedVideo] = useState<File | null>(null);
   const [isCreatingPost, setIsCreatingPost] = useState(false);
+
+  // State for editing posts
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [postToEdit, setPostToEdit] = useState<FullPostResponse | null>(null);
 
   // State for lightbox
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -355,6 +360,48 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
       );
     } catch (error) {
       console.error("Failed to add comment:", error);
+    }
+  };
+
+  // Handle edit post
+  const handleEditPost = (postId: number) => {
+    const post = posts.find((p: FullPostResponse) => p.id === postId);
+    if (post) {
+      setPostToEdit(post);
+      setEditDialogOpen(true);
+    }
+  };
+
+  // Handle save edited post
+  const handleSaveEditedPost = async (postId: number, content: string) => {
+    if (!token) return;
+
+    try {
+      // Find the post to get userId or companyId
+      const post = posts.find((p: FullPostResponse) => p.id === postId);
+      if (!post) {
+        throw new Error("Post not found");
+      }
+
+      // Prepare update data with userId or companyId
+      const updateData: any = { content };
+      if (post.user?.id) {
+        updateData.userId = post.user.id;
+      } else if (post.company?.id) {
+        updateData.companyId = post.company.id;
+      }
+
+      await postApi.update(postId, updateData, token);
+      // Update local state
+      setPosts((prev: FullPostResponse[]) =>
+        prev.map((p: FullPostResponse) =>
+          p.id === postId ? { ...p, content } : p
+        )
+      );
+    } catch (error) {
+      console.error("Error updating post:", error);
+      alert("Không thể cập nhật bài viết");
+      throw error;
     }
   };
 
@@ -932,6 +979,21 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
                     onLikePost={handleLikePost}
                     onToggleComments={handleToggleComments}
                     onAddComment={handleAddComment}
+                    onSavePost={(postId) => console.log("Save post:", postId)}
+                    onReportPost={(postId) => console.log("Report post:", postId)}
+                    onEditPost={handleEditPost}
+                    onDeletePost={async (postId) => {
+                      const token = localStorage.getItem("accessToken");
+                      if (!token) return;
+                      try {
+                        const { postApi } = await import("@/apis/post.api");
+                        await postApi.delete(postId, token);
+                        window.location.reload();
+                      } catch (error) {
+                        console.error("Error deleting post:", error);
+                        alert("Không thể xóa bài viết");
+                      }
+                    }}
                   />
                 ))}
                 <div ref={loadMoreRef} className="py-4 flex justify-center">
@@ -1030,6 +1092,14 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Edit Post Dialog */}
+      <EditPostDialog
+        open={editDialogOpen}
+        onOpenChange={setEditDialogOpen}
+        post={postToEdit}
+        onSave={handleSaveEditedPost}
+      />
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/shadcn/button";
 import { Separator } from "@/components/ui/shadcn/separator";
 import React, { useState, useRef } from "react";
 import PostCard from "@/components/cards/post-card";
+import EditPostDialog from "@/components/post/edit-post-dialog";
 import type { FullPostResponse } from "@/types/api.type";
 import { postApi } from "@/apis/post.api";
 import { useAuth } from "@/providers/auth.provider";
@@ -53,6 +54,10 @@ function MainContent({
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
   const [selectedVideo, setSelectedVideo] = useState<File | null>(null);
   const [isCreatingPost, setIsCreatingPost] = useState(false);
+
+  // Edit post state
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [postToEdit, setPostToEdit] = useState<FullPostResponse | null>(null);
 
   const imageInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -104,6 +109,44 @@ function MainContent({
       alert("Đăng bài thất bại");
     } finally {
       setIsCreatingPost(false);
+    }
+  };
+
+  // Handle edit post
+  const handleEditPost = (postId: number) => {
+    const post = posts.find((p) => p.id === postId);
+    if (post) {
+      setPostToEdit(post);
+      setEditDialogOpen(true);
+    }
+  };
+
+  // Handle save edited post
+  const handleSaveEditedPost = async (postId: number, content: string) => {
+    if (!token) return;
+
+    try {
+      // Find the post to get userId or companyId
+      const post = posts.find((p) => p.id === postId);
+      if (!post) {
+        throw new Error("Post not found");
+      }
+
+      // Prepare update data with userId or companyId
+      const updateData: any = { content };
+      if (post.user?.id) {
+        updateData.userId = post.user.id;
+      } else if (post.company?.id) {
+        updateData.companyId = post.company.id;
+      }
+
+      await postApi.update(postId, updateData, token);
+      // Refresh to show updated post
+      window.location.reload();
+    } catch (error) {
+      console.error("Error updating post:", error);
+      alert("Không thể cập nhật bài viết");
+      throw error;
     }
   };
 
@@ -267,6 +310,19 @@ function MainContent({
               onAddComment={onAddComment}
               onLoadMoreComments={onLoadMoreComments}
               loadingComments={loadingCommentsForPost === post.id}
+              onSavePost={(postId) => console.log("Save post:", postId)}
+              onReportPost={(postId) => console.log("Report post:", postId)}
+              onEditPost={handleEditPost}
+              onDeletePost={async (postId) => {
+                if (!token) return;
+                try {
+                  await postApi.delete(postId, token);
+                  window.location.reload();
+                } catch (error) {
+                  console.error("Error deleting post:", error);
+                  alert("Không thể xóa bài viết");
+                }
+              }}
             />
           ))
         )}
@@ -277,6 +333,14 @@ function MainContent({
           </div>
         )}
       </main>
+
+      {/* Edit Post Dialog */}
+      <EditPostDialog
+        open={editDialogOpen}
+        onOpenChange={setEditDialogOpen}
+        post={postToEdit}
+        onSave={handleSaveEditedPost}
+      />
     </div>
   );
 }

@@ -6,7 +6,6 @@ import {
   ThumbsUp,
   MessageCircle,
   Share2,
-  MoreHorizontal,
   Heart,
   Send,
   Loader2,
@@ -25,11 +24,13 @@ import {
 import { Button } from "@/components/ui/shadcn/button";
 import { Separator } from "@/components/ui/shadcn/separator";
 import { Dialog, DialogContent } from "@/components/ui/shadcn/dialog";
+import PostMenu from "@/components/post/post-menu";
 import type {
   FullPostResponse,
   CommentResponse,
   AttachmentResponse,
 } from "@/types/api.type";
+import { getUserId } from "@/utils/auth";
 import Routes from "@/routes";
 
 // Legacy types for backward compatibility
@@ -67,10 +68,15 @@ interface PostCardProps {
   index?: number;
   currentUserAvatar?: string;
   currentUserName?: string;
+  isSaved?: boolean;
   onLikePost: (postId: number) => void;
   onToggleComments: (postId: number) => void;
   onAddComment: (postId: number, content: string) => void;
   onLoadMoreComments?: (postId: number) => Promise<void>;
+  onSavePost?: (postId: number) => void;
+  onReportPost?: (postId: number) => void;
+  onEditPost?: (postId: number) => void;
+  onDeletePost?: (postId: number) => void;
   loadingComments?: boolean;
 }
 
@@ -79,14 +85,22 @@ export default function PostCard({
   index = 0,
   currentUserAvatar,
   currentUserName = "Bạn",
+  isSaved = false,
   onLikePost,
   onToggleComments,
   onAddComment,
   onLoadMoreComments,
+  onSavePost,
+  onReportPost,
+  onEditPost,
+  onDeletePost,
   loadingComments = false,
 }: PostCardProps) {
   const [commentInput, setCommentInput] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Get current user ID
+  const currentUserId = getUserId();
 
   // Lightbox state
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -277,13 +291,16 @@ export default function PostCard({
               </p>
             </div>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="cursor-target hover:bg-accent hover:rotate-90 transition-all duration-300"
-          >
-            <MoreHorizontal className="h-4 w-4" />
-          </Button>
+          <PostMenu
+            postId={post.id}
+            postUserId={normalizedPost.userId}
+            currentUserId={currentUserId || undefined}
+            isSaved={isSaved}
+            onSave={onSavePost}
+            onReport={onReportPost}
+            onEdit={onEditPost}
+            onDelete={onDeletePost}
+          />
         </div>
 
         {/* Post Title */}

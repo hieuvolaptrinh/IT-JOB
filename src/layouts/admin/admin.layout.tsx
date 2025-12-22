@@ -67,7 +67,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             key={item.href}
             href={item.href}
             className={cn(
-              "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200",
+              "flex items-center cursor-target gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200",
               isActive
                 ? "bg-gradient-to-r from-red-500 to-rose-600 text-white shadow-lg shadow-red-500/25"
                 : "text-muted-foreground hover:text-foreground hover:bg-accent"
@@ -185,7 +185,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Tìm kiếm users, jobs, posts..."
-                className="pl-10 bg-background/50 border-muted-foreground/20"
+                className="cursor-target pl-10 bg-background/50 border-muted-foreground/20"
               />
             </div>
           </div>

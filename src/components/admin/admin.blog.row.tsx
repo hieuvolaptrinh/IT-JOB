@@ -40,9 +40,9 @@ interface BlogRowProps {
 // Table row component for blogs - renders full tr
 export function AdminBlogRow({ blog, onEdit, onDelete }: BlogRowProps) {
   return (
-    <tr className="border-b hover:bg-muted/30 transition-colors">
+    <tr className="border-b hover:bg-muted/30 transition-colors cursor-target">
       {/* Blog Info with Image */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center gap-3">
           {blog.image ? (
             <img
@@ -70,7 +70,7 @@ export function AdminBlogRow({ blog, onEdit, onDelete }: BlogRowProps) {
       </td>
 
       {/* Author */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center gap-2">
           <Avatar className="h-8 w-8">
             <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-xs">
@@ -82,7 +82,7 @@ export function AdminBlogRow({ blog, onEdit, onDelete }: BlogRowProps) {
       </td>
 
       {/* Category */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         {blog.category ? (
           <Badge variant="outline" className="gap-1">
             <Tag className="h-3 w-3" />
@@ -94,7 +94,7 @@ export function AdminBlogRow({ blog, onEdit, onDelete }: BlogRowProps) {
       </td>
 
       {/* Read Time */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         {blog.readTime ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Clock className="h-4 w-4" />
@@ -106,7 +106,7 @@ export function AdminBlogRow({ blog, onEdit, onDelete }: BlogRowProps) {
       </td>
 
       {/* Created At */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Calendar className="h-4 w-4" />
           <span>{blog.createdAt ? new Date(blog.createdAt).toLocaleDateString("vi-VN") : "-"}</span>
@@ -114,7 +114,7 @@ export function AdminBlogRow({ blog, onEdit, onDelete }: BlogRowProps) {
       </td>
 
       {/* Actions */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center justify-end gap-1">
           <Button
             variant="ghost"

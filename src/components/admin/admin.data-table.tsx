@@ -249,11 +249,11 @@ export function AdminDataTable<T>({
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b bg-muted/40">
+                  <tr className="border-b bg-muted/40 cursor-target">
                     {columns.map((column) => (
                       <th
                         key={column.key}
-                        className="text-left p-4 font-semibold text-sm"
+                        className="text-left p-4 font-semibold text-sm cursor-target"
                         style={{ width: column.width }}
                       >
                         {column.header}

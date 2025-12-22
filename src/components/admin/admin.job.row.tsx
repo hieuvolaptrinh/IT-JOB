@@ -91,9 +91,9 @@ export function AdminJobRow({ job, onEdit, onDelete }: JobRowProps) {
   const skills = getSkillsArray(job.skills);
   
   return (
-    <tr className="border-b hover:bg-muted/30 transition-colors">
+    <tr className="border-b hover:bg-muted/30 transition-colors cursor-target">
       {/* Job Info with Company Avatar */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center gap-3">
           <Avatar className="h-12 w-12 rounded-lg ring-2 ring-primary/10">
             <AvatarImage src={job.company?.avatar} alt={job.company?.name} />
@@ -119,7 +119,7 @@ export function AdminJobRow({ job, onEdit, onDelete }: JobRowProps) {
       </td>
 
       {/* Type & Status */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex flex-col gap-2">
           <Badge className={cn("text-xs w-fit", getTypeColor(job.type))}>
             {job.type || "N/A"}
@@ -131,7 +131,7 @@ export function AdminJobRow({ job, onEdit, onDelete }: JobRowProps) {
       </td>
 
       {/* Skills */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex flex-wrap gap-1 max-w-[200px]">
           {skills.slice(0, 3).map((skill) => (
             <Badge key={skill.id} variant="outline" className="text-xs">
@@ -150,7 +150,7 @@ export function AdminJobRow({ job, onEdit, onDelete }: JobRowProps) {
       </td>
 
       {/* Quantity */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center gap-2 text-sm">
           <Users className="h-4 w-4 text-muted-foreground" />
           <span className="font-medium">{job.quantity || 1}</span>
@@ -158,7 +158,7 @@ export function AdminJobRow({ job, onEdit, onDelete }: JobRowProps) {
       </td>
 
       {/* Deadline */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         {job.deadline ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Calendar className="h-4 w-4" />
@@ -170,7 +170,7 @@ export function AdminJobRow({ job, onEdit, onDelete }: JobRowProps) {
       </td>
 
       {/* Created */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Clock className="h-4 w-4" />
           <span>{job.createdAt ? new Date(job.createdAt).toLocaleDateString("vi-VN") : "-"}</span>
@@ -178,7 +178,7 @@ export function AdminJobRow({ job, onEdit, onDelete }: JobRowProps) {
       </td>
 
       {/* Actions */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center justify-end gap-1">
           <Button
             variant="ghost"

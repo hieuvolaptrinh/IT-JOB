@@ -58,9 +58,9 @@ export function AdminCompanyRow({ company, onEdit, onDelete }: CompanyRowProps) 
   const followsCount = getArrayLength(company.follows);
   
   return (
-    <tr className="border-b hover:bg-muted/30 transition-colors">
+    <tr className="border-b hover:bg-muted/30 transition-colors cursor-target">
       {/* Company Info with Avatar */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center gap-3">
           <Avatar className="h-12 w-12 ring-2 ring-primary/10">
             <AvatarImage src={company.avatar} alt={company.name} />
@@ -83,7 +83,7 @@ export function AdminCompanyRow({ company, onEdit, onDelete }: CompanyRowProps) 
       </td>
 
       {/* Nationality */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         {company.nationality ? (
           <Badge variant="outline" className="gap-1">
             <Globe className="h-3 w-3" />
@@ -95,7 +95,7 @@ export function AdminCompanyRow({ company, onEdit, onDelete }: CompanyRowProps) 
       </td>
 
       {/* Website */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         {company.website ? (
           <a
             href={company.website}
@@ -114,7 +114,7 @@ export function AdminCompanyRow({ company, onEdit, onDelete }: CompanyRowProps) 
       </td>
 
       {/* Stats */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex flex-col gap-1 text-sm">
           <div className="flex items-center gap-2">
             <Briefcase className="h-3 w-3 text-blue-500" />
@@ -128,7 +128,7 @@ export function AdminCompanyRow({ company, onEdit, onDelete }: CompanyRowProps) 
       </td>
 
       {/* Founded */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         {company.foundedYear ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Calendar className="h-4 w-4" />
@@ -140,7 +140,7 @@ export function AdminCompanyRow({ company, onEdit, onDelete }: CompanyRowProps) 
       </td>
 
       {/* Address */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         {company.address ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground max-w-[150px]">
             <MapPin className="h-4 w-4 flex-shrink-0" />
@@ -152,7 +152,7 @@ export function AdminCompanyRow({ company, onEdit, onDelete }: CompanyRowProps) 
       </td>
 
       {/* Actions */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center justify-end gap-1">
           <Button
             variant="ghost"

@@ -85,9 +85,9 @@ export function AdminUserRow({ user, onEdit, onDelete }: UserRowProps) {
   const coverSrc = user.coverImage || DEFAULT_COVER;
   
   return (
-    <tr className="border-b hover:bg-muted/30 transition-colors group">
+    <tr className="border-b hover:bg-muted/30 transition-colors group cursor-target">
       {/* User Info with Avatar and Cover Image */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center gap-3">
           {/* Avatar with Cover Background */}
           <div className="relative">
@@ -122,7 +122,7 @@ export function AdminUserRow({ user, onEdit, onDelete }: UserRowProps) {
       </td>
 
       {/* Contact Info */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
             <Mail className="h-3.5 w-3.5 text-blue-500" />
@@ -138,7 +138,7 @@ export function AdminUserRow({ user, onEdit, onDelete }: UserRowProps) {
       </td>
 
       {/* Role Badge */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <Badge className={cn("gap-1.5 font-medium", roleStyle.bg, roleStyle.text)}>
           {roleStyle.icon}
           {roleStyle.label}
@@ -146,7 +146,7 @@ export function AdminUserRow({ user, onEdit, onDelete }: UserRowProps) {
       </td>
 
       {/* Status */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center gap-2">
           <div className="relative">
             <div className="h-2.5 w-2.5 rounded-full bg-green-500 animate-pulse" />
@@ -159,7 +159,7 @@ export function AdminUserRow({ user, onEdit, onDelete }: UserRowProps) {
       </td>
 
       {/* Gender */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <span className="text-sm">
           {user.gender === "male" ? "Nam" : 
            user.gender === "female" ? "Nữ" : 
@@ -168,7 +168,7 @@ export function AdminUserRow({ user, onEdit, onDelete }: UserRowProps) {
       </td>
 
       {/* Date of Birth */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Calendar className="h-4 w-4" />
           <span>
@@ -184,7 +184,7 @@ export function AdminUserRow({ user, onEdit, onDelete }: UserRowProps) {
       </td>
 
       {/* Actions */}
-      <td className="p-4">
+      <td className="p-4 cursor-target">
         <div className="flex items-center justify-end gap-1">
           <Button
             variant="ghost"

@@ -153,6 +153,11 @@ export const userApi = {
     return apiDelete<void>(`${ENDPOINT}/${id}/skills/${skillId}`, { token });
   },
 
+  // Xóa user (admin only - cascade delete)
+  delete: (id: number, token: string) => {
+    return apiDelete<void>(`${ENDPOINT}/${id}`, { token });
+  },
+
   // Cập nhật CV
   updateCV: async (id: number, file: File, token: string) => {
     const formData = new FormData();

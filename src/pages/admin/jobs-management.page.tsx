@@ -12,6 +12,14 @@ import {
 } from "@/components/admin";
 import { jobApi } from "@/apis";
 
+// Helper to get token from localStorage
+const getAuthToken = () => {
+  if (typeof window !== "undefined") {
+    return localStorage.getItem("accessToken") || undefined;
+  }
+  return undefined;
+};
+
 const JobsManagement = () => {
   const [jobs, setJobs] = useState<AdminJob[]>([]);
   const [loading, setLoading] = useState(true);
@@ -93,10 +101,23 @@ const JobsManagement = () => {
     // TODO: Open edit modal
   };
 
-  const handleDelete = (job: AdminJob) => {
-    if (confirm(`Bạn có chắc muốn xóa "${job.title}"?`)) {
-      console.log("Delete job:", job);
-      // TODO: Call delete API
+  const handleDelete = async (job: AdminJob) => {
+    if (!confirm(`Bạn có chắc muốn xóa "${job.title}"?\n\nCẢNH BÁO: Các đơn ứng tuyển liên quan cũng sẽ bị xóa.`)) {
+      return;
+    }
+    
+    try {
+      const token = getAuthToken();
+      if (!token) {
+        alert("Vui lòng đăng nhập với quyền Admin");
+        return;
+      }
+      
+      await jobApi.delete(job.id, token);
+      alert("Xóa công việc thành công");
+      fetchJobs(); // Refresh list
+    } catch (err) {
+      alert("Không thể xóa công việc: " + (err instanceof Error ? err.message : "Lỗi không xác định"));
     }
   };
 

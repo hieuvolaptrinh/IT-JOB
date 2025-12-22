@@ -254,15 +254,6 @@ const UserHeader = () => {
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild>
                         <Link
-                          href={Routes.dashboardMyBlogs}
-                          className="cursor-target flex items-center"
-                        >
-                          <BookOpen className="mr-2 h-4 w-4" />
-                          <span>Blog của tôi</span>
-                        </Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem asChild>
-                        <Link
                           href={Routes.dashboardMessages}
                           className="cursor-target flex items-center"
                         >
@@ -272,6 +263,17 @@ const UserHeader = () => {
                       </DropdownMenuItem>
                     </>
                   )}
+
+                  {/* Blog của tôi - Show for ALL users */}
+                  <DropdownMenuItem asChild>
+                    <Link
+                      href={Routes.dashboardMyBlogs}
+                      className="cursor-target flex items-center"
+                    >
+                      <BookOpen className="mr-2 h-4 w-4" />
+                      <span>Blog của tôi</span>
+                    </Link>
+                  </DropdownMenuItem>
                   
                   {/* HR/Admin Management Sections */}
                   {(user?.role?.toLowerCase() === "hr" || 

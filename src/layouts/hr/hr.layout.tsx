@@ -46,7 +46,7 @@ const BASE_NAVIGATION_ITEMS: NavigationItem[] = [
 ];
 
 export function HRLayout({ children }: { children: React.ReactNode }) {
-  const { logout, user, company } = useAuth();
+  const { logout, user, company, token } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [jobCount, setJobCount] = React.useState(0);
   const [candidateCount, setCandidateCount] = React.useState(0);
@@ -58,9 +58,9 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
   // Fetch dynamic data
   React.useEffect(() => {
     const fetchData = async () => {
+      if (!token || !company?.id) return;
       try {
-        const token = "your-token-here";
-        const companyId = 1;
+        const companyId = company.id;
 
         const jobsResponse = await jobApi.getByCompany(companyId, 1, 1, token);
         setJobCount(jobsResponse.totalItems || 0);
@@ -73,7 +73,7 @@ export function HRLayout({ children }: { children: React.ReactNode }) {
     };
 
     fetchData();
-  }, []);
+  }, [token, company?.id]);
 
   // Dynamic navigation items with badges
   const navigationItems = BASE_NAVIGATION_ITEMS.map(item => {

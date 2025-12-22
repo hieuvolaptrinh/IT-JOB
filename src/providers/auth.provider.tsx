@@ -3,6 +3,7 @@ import { jwtDecode } from "jwt-decode";
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { authApi } from "@/apis/auth.api";
+import { companyApi } from "@/apis/company.api";
 import type {
   UserResponse,
   RegisterRequest,
@@ -100,12 +101,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Check localStorage for existing session (only in browser)
     if (typeof window !== "undefined") {
-      const storedUser = localStorage.getItem("user");
+      const storedUser = localStorage.getItem("userInfo");
       const storedCompany = localStorage.getItem("company");
       const storedToken = localStorage.getItem("accessToken");
 
       if (storedUser && storedToken) {
-        setUser(JSON.parse(storedUser));
+        const parsedUser = JSON.parse(storedUser);
+        setUser(parsedUser);
         setToken(storedToken);
         
         // Decode JWT token
@@ -114,6 +116,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setJwtPayload(decoded);
         } catch (error) {
           console.error("Failed to decode JWT token:", error);
+        }
+
+        // If user is HR/Employer but company is missing, fetch it
+        if ((parsedUser.role === 'employer' || parsedUser.role === 'hr') && !storedCompany) {
+          companyApi.getMyCompany(storedToken)
+            .then((companyData) => {
+              if (companyData) {
+                setCompany(companyData);
+                localStorage.setItem("company", JSON.stringify(companyData));
+              }
+            })
+            .catch((err) => console.error("Failed to fetch company info:", err));
         }
       }
       if (storedCompany) {
@@ -180,13 +194,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         // Save to localStorage
         if (typeof window !== "undefined") {
-          localStorage.setItem("user", JSON.stringify(userData));
+          localStorage.setItem("userInfo", JSON.stringify(userData));
           localStorage.setItem("accessToken", accessToken);
           localStorage.setItem("refreshToken", refreshToken);
         }
 
         setUser(userData);
         setToken(accessToken);
+
+        // If user is HR/Employer, fetch company info
+        if (userData.role === 'employer' || userData.role === 'hr') {
+          try {
+            const companyData = await companyApi.getMyCompany(accessToken);
+            if (companyData) {
+              setCompany(companyData);
+              if (typeof window !== "undefined") {
+                localStorage.setItem("company", JSON.stringify(companyData));
+              }
+            }
+          } catch (error) {
+            console.error("Failed to fetch company info after login:", error);
+          }
+        }
 
         // Decode JWT token immediately after login
         try {
@@ -223,7 +252,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         // Save to localStorage
         if (typeof window !== "undefined") {
-          localStorage.setItem("user", JSON.stringify(userData));
+          localStorage.setItem("userInfo", JSON.stringify(userData));
           localStorage.setItem("accessToken", accessToken);
           localStorage.setItem("refreshToken", refreshToken);
         }
@@ -263,7 +292,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         // Save to localStorage
         if (typeof window !== "undefined") {
-          localStorage.setItem("user", JSON.stringify(userData));
+          localStorage.setItem("userInfo", JSON.stringify(userData));
           localStorage.setItem("company", JSON.stringify(companyData));
           localStorage.setItem("accessToken", accessToken);
           localStorage.setItem("refreshToken", refreshToken);
@@ -292,7 +321,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = () => {
     // Remove from localStorage (only in browser)
     if (typeof window !== "undefined") {
-      localStorage.removeItem("user");
+      localStorage.removeItem("userInfo");
       localStorage.removeItem("company");
       localStorage.removeItem("accessToken");
       localStorage.removeItem("refreshToken");
@@ -310,7 +339,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const updatedUser = { ...prev, ...userData };
       // Also update localStorage
       if (typeof window !== "undefined") {
-        localStorage.setItem("user", JSON.stringify(updatedUser));
+        localStorage.setItem("userInfo", JSON.stringify(updatedUser));
       }
       return updatedUser;
     });

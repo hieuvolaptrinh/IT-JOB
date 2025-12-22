@@ -41,9 +41,20 @@ export function UserDashboardLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const { user, logout } = useAuth();
 
+  const filteredSidebarItems = React.useMemo(() => {
+    // Nếu là admin hoặc employer (HR) thì chỉ hiện Blog và Cài đặt
+    if (user?.role === 'admin' || user?.role === 'employer') {
+      return sidebarItems.filter(item => 
+        item.href === Routes.dashboardMyBlogs || 
+        item.href === Routes.dashboardSettings
+      );
+    }
+    return sidebarItems;
+  }, [user]);
+
   const NavigationContent = () => (
     <nav className="space-y-1">
-      {sidebarItems.map((item) => {
+      {filteredSidebarItems.map((item) => {
         const Icon = item.icon;
         const isActive = pathname === item.href;
         return (

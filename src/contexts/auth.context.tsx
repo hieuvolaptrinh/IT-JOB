@@ -60,6 +60,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
 
         setUser(userData);
+
+        // Redirect based on role
+        const role = userData.role?.toLowerCase();
+        if (role === "admin") {
+          router.push("/admin");
+        } else if (role === "hr" || role === "employer") {
+          router.push("/hr");
+        } else {
+          router.push("/home");
+        }
+
         return true;
       }
       return false;

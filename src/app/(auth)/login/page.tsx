@@ -15,8 +15,23 @@ function Page() {
       const storedToken = localStorage.getItem("accessToken");
 
       if (storedUser && storedToken) {
-        // User is already logged in, redirect to home
-        router.push(Routes.home);
+        try {
+          const user = JSON.parse(storedUser);
+          const role = user.role?.toLowerCase();
+
+          // Redirect based on role
+          let redirectPath = Routes.home;
+          if (role === "admin") {
+            redirectPath = "/admin";
+          } else if (role === "hr" || role === "employer") {
+            redirectPath = "/hr";
+          }
+
+          router.push(redirectPath);
+        } catch (error) {
+          console.error("Error parsing user data:", error);
+          router.push(Routes.home);
+        }
       }
     }
   }, [router]);

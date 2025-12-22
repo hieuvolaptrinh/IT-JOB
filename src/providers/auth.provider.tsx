@@ -52,19 +52,29 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const hasRouteAccess = (role: string | undefined, pathname: string): boolean => {
   if (!role) return false;
 
-  const normalizedRole = role.toLowerCase();
+  const normalizedRole = role.toLowerCase().trim();
 
-  // Admin can access everything
+  // Admin can ONLY access /admin/*
   if (normalizedRole === "admin") {
-    return true;
+    if (pathname.startsWith("/admin")) {
+      return true;
+    }
+    // Admin cannot access /hr or other routes
+    if (pathname.startsWith("/hr")) {
+      return false;
+    }
+    return true; // Can access public routes
   }
 
-  // Employer/HR can access /hr/* but NOT /admin/*
+  // Employer/HR can ONLY access /hr/* (NOT /admin/*)
   if (normalizedRole === "employer" || normalizedRole === "hr") {
     if (pathname.startsWith("/admin")) {
       return false;
     }
-    return true;
+    if (pathname.startsWith("/hr")) {
+      return true;
+    }
+    return true; // Can access public routes
   }
 
   // User can NOT access /hr/* and /admin/*
@@ -118,10 +128,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (loading || !pathname) return;
 
+    // Don't check access-denied page itself
+    if (pathname === "/access-denied") return;
+
     // Only check protected routes
     if (pathname.startsWith("/hr") || pathname.startsWith("/admin")) {
       const role = jwtPayload?.role || user?.role;
-      
+
       if (!token || !role) {
         // Not logged in, redirect to login
         router.push("/login");
@@ -129,11 +142,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (!hasRouteAccess(role, pathname)) {
-        // No access, redirect to appropriate page
-        router.push(getRedirectPath(role));
+        // No access, redirect to access denied page
+        router.push("/access-denied");
       }
     }
-  }, [pathname, loading, jwtPayload, user, token]);
+  }, [pathname, loading, jwtPayload, user, token, router]);
 
   // Check if current user has access to a specific route
   const checkRouteAccess = (routePath: string): boolean => {
@@ -174,6 +187,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         setUser(userData);
         setToken(accessToken);
+
+        // Decode JWT token immediately after login
+        try {
+          const decoded = jwtDecode<JwtPayload>(accessToken);
+          setJwtPayload(decoded);
+        } catch (error) {
+          console.error("Failed to decode JWT token on login:", error);
+        }
+
         return { success: true, role: userData.role };
       }
 
@@ -208,6 +230,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         setUser(userData);
         setToken(accessToken);
+
+        // Redirect to home for regular users
+        router.push(Routes.home);
+
         return { success: true };
       }
 
@@ -246,6 +272,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(userData);
         setCompany(companyData);
         setToken(accessToken);
+
+        // Redirect to HR dashboard
+        router.push("/hr");
+
         return { success: true };
       }
 

@@ -39,6 +39,7 @@ import {
 } from "@/components/ui/shadcn/avatar";
 import Routes from "@/routes";
 import { ScrollArea } from "@/components/ui/shadcn/scroll-area";
+import { useAuth } from "@/providers/auth.provider";
 
 const NAVIGATION_ITEMS: NavigationItem[] = [
   { href: "/admin", icon: LayoutDashboard, label: "Dashboard" },
@@ -54,6 +55,7 @@ const NAVIGATION_ITEMS: NavigationItem[] = [
 export function AdminLayout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const pathname = usePathname();
+  const { logout } = useAuth();
 
   const NavigationContent = () => (
     <nav className="space-y-1">
@@ -91,44 +93,41 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   );
 
   const ProfileCard = () => (
-    <div className="p-4 bg-gradient-to-br from-red-500/10 to-rose-500/10 rounded-xl border border-red-500/20">
-      <div className="space-y-3">
-        <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-gradient-to-br from-red-500 to-rose-600 text-white">
-            <Shield className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="font-semibold">Admin Panel</h3>
-            <p className="text-xs text-muted-foreground">System Administrator</p>
-          </div>
+    <div className="p-3 bg-gradient-to-br from-red-500/10 to-rose-500/10 rounded-lg border border-red-500/20">
+      <div className="flex items-center gap-2 mb-2">
+        <div className="p-1.5 rounded-md bg-gradient-to-br from-red-500 to-rose-600 text-white">
+          <Shield className="h-4 w-4" />
         </div>
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <div className="p-2 rounded-lg bg-background/50">
-            <span className="text-muted-foreground block">Jobs</span>
-            <span className="font-bold text-red-500">156</span>
-          </div>
-          <div className="p-2 rounded-lg bg-background/50">
-            <span className="text-muted-foreground block">Users</span>
-            <span className="font-bold text-green-500">1,245</span>
-          </div>
-          <div className="p-2 rounded-lg bg-background/50">
-            <span className="text-muted-foreground block">Companies</span>
-            <span className="font-bold text-blue-500">89</span>
-          </div>
-          <div className="p-2 rounded-lg bg-background/50">
-            <span className="text-muted-foreground block">Posts</span>
-            <span className="font-bold text-purple-500">324</span>
-          </div>
+        <div>
+          <h3 className="text-sm font-semibold">Admin Panel</h3>
+          <p className="text-[10px] text-muted-foreground">
+            System Administrator
+          </p>
+        </div>
+      </div>
+      <div className="grid grid-cols-4 gap-1.5 text-[10px]">
+        <div className="p-1.5 rounded bg-background/50 text-center">
+          <span className="text-muted-foreground block">Jobs</span>
+          <span className="font-bold text-red-500">156</span>
+        </div>
+        <div className="p-1.5 rounded bg-background/50 text-center">
+          <span className="text-muted-foreground block">Users</span>
+          <span className="font-bold text-green-500">1.2K</span>
+        </div>
+        <div className="p-1.5 rounded bg-background/50 text-center">
+          <span className="text-muted-foreground block">Co.</span>
+          <span className="font-bold text-blue-500">89</span>
+        </div>
+        <div className="p-1.5 rounded bg-background/50 text-center">
+          <span className="text-muted-foreground block">Posts</span>
+          <span className="font-bold text-purple-500">324</span>
         </div>
       </div>
     </div>
   );
 
   const SidebarFooter = () => (
-    <div className="p-4 space-y-3 border-t">
-   
-      
-      
+    <div className="pt-4 space-y-3 border-t bg-background">
       {/* Back to Home */}
       <Button variant="outline" className="w-full justify-start gap-3" asChild>
         <Link href={Routes.home}>
@@ -136,17 +135,15 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           <span>Về trang chủ</span>
         </Link>
       </Button>
-      
+
       {/* Logout */}
-      <Button 
-        variant="ghost" 
-        className="w-full justify-start gap-3 text-muted-foreground hover:text-destructive"
-        asChild
+      <Button
+        variant="ghost"
+        className="w-full justify-start gap-3 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+        onClick={logout}
       >
-        <Link href={Routes.home}>
-          <LogOut className="h-4 w-4" />
-          <span>Đăng xuất</span>
-        </Link>
+        <LogOut className="h-4 w-4" />
+        <span>Đăng xuất</span>
       </Button>
     </div>
   );
@@ -212,19 +209,22 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
 
       <div className="flex">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex lg:flex-col w-64 border-r bg-gradient-to-b from-red-500/15 via-rose-500/10 to-background backdrop-blur-md h-[calc(100vh-4rem)] sticky top-16">
-          <ScrollArea className="flex-1 p-4">
-            <div className="space-y-6">
+        <aside className="hidden lg:flex lg:flex-col w-64 border-r bg-background h-[calc(100vh-4rem)] sticky top-16">
+          <ScrollArea className="flex-1">
+            <div className="p-4 space-y-6">
               <ProfileCard />
               <NavigationContent />
+              <SidebarFooter />
             </div>
           </ScrollArea>
-          <SidebarFooter />
         </aside>
 
         {/* Mobile Sidebar */}
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-          <SheetContent side="left" className="w-72 p-0 bg-gradient-to-b from-red-500/25 via-rose-500/15 to-background/95 backdrop-blur-xl border-r-red-500/30">
+          <SheetContent
+            side="left"
+            className="w-72 p-0 bg-gradient-to-b from-red-500/25 via-rose-500/15 to-background/95 backdrop-blur-xl border-r-red-500/30"
+          >
             <div className="flex flex-col h-full">
               <div className="p-4 border-b bg-gradient-to-r from-red-500/10 to-rose-500/10">
                 <div className="flex items-center gap-3">
@@ -233,17 +233,19 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                   </div>
                   <div>
                     <h2 className="font-bold">Admin Panel</h2>
-                    <p className="text-xs text-muted-foreground">Quản trị hệ thống</p>
+                    <p className="text-xs text-muted-foreground">
+                      Quản trị hệ thống
+                    </p>
                   </div>
                 </div>
               </div>
-              <ScrollArea className="flex-1 p-4">
-                <div className="space-y-6">
+              <ScrollArea className="flex-1">
+                <div className="p-4 space-y-6">
                   <ProfileCard />
                   <NavigationContent />
+                  <SidebarFooter />
                 </div>
               </ScrollArea>
-              <SidebarFooter />
             </div>
           </SheetContent>
         </Sheet>

@@ -5,6 +5,7 @@ const Routes = {
   login: "/login",
   register: "/register",
   registerHR: "/register/hr",
+  accessDenied: "/access-denied",
 
   // User routes
   profile: (userId: string | number) => `/profile/${userId}`,

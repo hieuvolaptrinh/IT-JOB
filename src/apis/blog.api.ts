@@ -24,13 +24,34 @@ export const blogApi = {
     return apiGetById<BlogResponse>(ENDPOINT, id, { token });
   },
 
+  // Lấy blog theo userId
+  getByUserId: (userId: number, token: string) => {
+    return apiGet<ApiResponse<BlogResponse[]>>(`${ENDPOINT}/user/${userId}`, { token });
+  },
+
   // Tạo blog mới
-  create: (data: Partial<BlogResponse>, token: string) => {
+  create: (data: {
+    userId: number;
+    categoryId: number;
+    title: string;
+    excerpt: string;
+    content: string;
+    readTime: string;
+    image?: string;
+  }, token: string) => {
     return apiPost<ApiResponse<BlogResponse>>(ENDPOINT, data, { token });
   },
 
   // Cập nhật blog
-  update: (id: number, data: Partial<BlogResponse>, token: string) => {
+  update: (id: number, data: {
+    userId: number;
+    categoryId: number;
+    title: string;
+    excerpt: string;
+    content: string;
+    readTime: string;
+    image?: string;
+  }, token: string) => {
     return apiPut<ApiResponse<BlogResponse>>(`${ENDPOINT}/${id}`, data, {
       token,
     });

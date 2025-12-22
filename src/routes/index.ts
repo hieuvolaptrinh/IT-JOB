@@ -18,6 +18,7 @@ const Routes = {
   dashboardSavedJobs: "/user/saved-jobs",
   dashboardMessages: "/user/messages",
   dashboardSettings: "/user/settings",
+  dashboardMyBlogs: "/user/my-blogs",
 
   // HR routes (employer)
   hr: "/hr",
@@ -26,6 +27,7 @@ const Routes = {
   hrJobCreate: "/hr/jobs/create",
   hrCandidates: "/hr/candidates",
   hrCompany: "/hr/company",
+  hrBlog: "/hr/blog",
   hrSettings: "/hr/settings",
 
   // Admin routes

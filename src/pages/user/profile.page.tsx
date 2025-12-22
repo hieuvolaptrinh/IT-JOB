@@ -36,7 +36,7 @@ import {
 import { useState, useRef, useEffect } from "react";
 import { Dialog, DialogContent } from "@/components/ui/shadcn/dialog";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import PostCard from "@/components/post/post-card";
+import PostCard from "@/components/cards/post-card";
 
 import { userApi } from "@/apis/user.api";
 import { postApi } from "@/apis/post.api";
@@ -455,13 +455,23 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
       />
 
       {/* Cover Photo */}
-      <div className="relative h-72 md:h-96 bg-gradient-to-r from-primary/20 via-purple-500/20 to-pink-500/20 overflow-hidden group">
-        <img
-          src={displayUser.coverImage || "/cover.png"}
-          alt="Cover"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <div className="relative h-72 md:h-96 bg-white overflow-hidden group">
+        {displayUser.coverImage ? (
+          <>
+            <img
+              src={displayUser.coverImage}
+              alt="Cover"
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          </>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <p className="text-muted-foreground text-lg">
+              {isOwnProfile ? "Chưa có ảnh bìa" : ""}
+            </p>
+          </div>
+        )}
         {isOwnProfile && (
           <div className="absolute bottom-4 right-4">
             <Button
@@ -476,7 +486,7 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
               ) : (
                 <Camera className="h-4 w-4 mr-2" />
               )}
-              Chỉnh sửa ảnh bìa
+              {displayUser.coverImage ? "Chỉnh sửa ảnh bìa" : "Thêm ảnh bìa"}
             </Button>
           </div>
         )}

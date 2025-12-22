@@ -8,7 +8,7 @@ import {
 import { Button } from "@/components/ui/shadcn/button";
 import { Separator } from "@/components/ui/shadcn/separator";
 import React, { useState, useRef } from "react";
-import PostCard from "@/components/post/post-card";
+import PostCard from "@/components/cards/post-card";
 import type { FullPostResponse } from "@/types/api.type";
 import { postApi } from "@/apis/post.api";
 import { useAuth } from "@/providers/auth.provider";

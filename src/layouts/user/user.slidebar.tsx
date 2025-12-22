@@ -13,14 +13,13 @@ import {
 import {
   FileText,
   Briefcase,
-  Bookmark,
   MessageSquare,
   Settings,
   LayoutDashboard,
   Menu,
   Home,
   LogOut,
-  User,
+  BookOpen,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -46,6 +45,11 @@ const sidebarItems = [
     icon: Briefcase,
   },
   {
+    title: "Blog của tôi",
+    href: Routes.dashboardMyBlogs,
+    icon: BookOpen,
+  },
+  {
     title: "Tin nhắn",
     href: Routes.dashboardMessages,
     icon: MessageSquare,
@@ -56,6 +60,9 @@ const sidebarItems = [
     icon: Settings,
   },
 ];
+
+console.log("Sidebar items:", sidebarItems);
+console.log("Routes.dashboardMyBlogs:", Routes.dashboardMyBlogs);
 
 export default function UserDashboardSidebar() {
   const pathname = usePathname();

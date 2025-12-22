@@ -107,14 +107,17 @@ export default function MyBlogsPage() {
     setEditBlog(null);
   };
 
-  const handleSave = async (formData: {
-    title: string;
-    excerpt: string;
-    content: string;
-    categoryId: number;
-    readTime: string;
-    image: string;
-  }) => {
+  const handleSave = async (
+    formData: {
+      title: string;
+      excerpt: string;
+      content: string;
+      categoryId: number;
+      readTime: string;
+      image?: string | File;
+    },
+    imageFile?: File
+  ) => {
     if (!user || !token) {
       toast.error("Vui lòng đăng nhập");
       return;
@@ -130,21 +133,42 @@ export default function MyBlogsPage() {
 
     try {
       setSaving(true);
-      const blogData = {
-        userId: user.id,
-        categoryId: formData.categoryId,
-        title: formData.title,
-        excerpt: formData.excerpt,
-        content: formData.content,
-        readTime: formData.readTime || "5 phút",
-        image: formData.image || "",
-      };
+      
+      // Tạo FormData để gửi multipart/form-data
+      const data = new FormData();
+      
+      if (createMode) {
+        // Create mode: gửi đầy đủ fields
+        data.append("UserId", user.id.toString());
+        data.append("CategoryId", formData.categoryId.toString());
+        data.append("Title", formData.title);
+        data.append("Excerpt", formData.excerpt);
+        data.append("Content", formData.content);
+        data.append("ReadTime", formData.readTime || "5 phút đọc");
+      } else {
+        // Update mode: chỉ gửi các fields có trong BlogUpdateRequest
+        data.append("CategoryId", formData.categoryId.toString());
+        data.append("Title", formData.title);
+        data.append("Excerpt", formData.excerpt);
+        data.append("Content", formData.content);
+        data.append("ReadTime", formData.readTime || "5 phút đọc");
+      }
+      
+      if (imageFile) {
+        data.append("Image", imageFile);
+      }
+
+      // Debug: Log FormData content
+      console.log("FormData entries:");
+      for (let pair of data.entries()) {
+        console.log(pair[0], pair[1]);
+      }
 
       if (createMode) {
-        await blogApi.create(blogData, token);
+        await blogApi.create(data, token);
         toast.success("Tạo blog thành công");
       } else if (editBlog) {
-        await blogApi.update(editBlog.id, blogData, token);
+        await blogApi.update(editBlog.id, data, token);
         toast.success("Cập nhật blog thành công");
       }
 

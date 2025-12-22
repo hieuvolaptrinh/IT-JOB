@@ -29,32 +29,57 @@ export const blogApi = {
     return apiGet<ApiResponse<BlogResponse[]>>(`${ENDPOINT}/user/${userId}`, { token });
   },
 
-  // Tạo blog mới
-  create: (data: {
-    userId: number;
-    categoryId: number;
-    title: string;
-    excerpt: string;
-    content: string;
-    readTime: string;
-    image?: string;
-  }, token: string) => {
-    return apiPost<ApiResponse<BlogResponse>>(ENDPOINT, data, { token });
+  // Tạo blog mới với multipart/form-data
+  create: async (formData: FormData, token: string) => {
+    const BE_ENDPOINT = process.env.NEXT_PUBLIC_BE_ENDPOINT;
+    
+    console.log("Creating blog with FormData:");
+    for (let pair of formData.entries()) {
+      console.log(pair[0], pair[1]);
+    }
+    
+    const response = await fetch(`${BE_ENDPOINT}${ENDPOINT}`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        // Không set Content-Type, để browser tự động set với boundary
+      },
+      body: formData,
+    });
+
+    console.log("Response status:", response.status);
+    console.log("Response headers:", response.headers);
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({
+        message: response.statusText,
+      }));
+      console.error("Error response:", error);
+      throw new Error(error.message || `HTTP Error: ${response.status}`);
+    }
+
+    return response.json();
   },
 
-  // Cập nhật blog
-  update: (id: number, data: {
-    userId: number;
-    categoryId: number;
-    title: string;
-    excerpt: string;
-    content: string;
-    readTime: string;
-    image?: string;
-  }, token: string) => {
-    return apiPut<ApiResponse<BlogResponse>>(`${ENDPOINT}/${id}`, data, {
-      token,
+  // Cập nhật blog với multipart/form-data
+  update: async (id: number, formData: FormData, token: string) => {
+    const BE_ENDPOINT = process.env.NEXT_PUBLIC_BE_ENDPOINT;
+    const response = await fetch(`${BE_ENDPOINT}${ENDPOINT}/${id}`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: formData,
     });
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({
+        message: response.statusText,
+      }));
+      throw new Error(error.message || `HTTP Error: ${response.status}`);
+    }
+
+    return response.json();
   },
 
   // Xóa blog

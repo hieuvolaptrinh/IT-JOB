@@ -1,21 +1,21 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import MainContent from "@/sections/user/QA/main-content/mainContent";
 import RightSidebar from "@/sections/user/QA/right-sidebar/rightSidebar";
 import LeftSidebar from "@/sections/user/QA/left-sidebar/leftSidebar";
 import { companyPosts, followList } from "@/types/test.type";
 import { usePosts, useInfiniteScroll } from "@/hooks/usePost";
 import { interactionApi } from "@/apis/interaction.api";
-import { postApi } from "@/apis/post.api";
 import { useAuth } from "@/providers/auth.provider";
-import { useRouter } from "next/navigation";
-import type { FullPostResponse, CommentResponse } from "@/types/api.type";
+import type { FullPostResponse } from "@/types/api.type";
+import Routes from "@/routes";
 
 export default function QAPage() {
   const { user, token, isAuthenticated } = useAuth();
   const router = useRouter();
-  
+
   // All useState hooks must be at the top, before any conditional returns
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [loadingCommentsForPost, setLoadingCommentsForPost] = useState<
@@ -36,26 +36,19 @@ export default function QAPage() {
     const checkAuthentication = () => {
       // Check localStorage for token
       const accessToken = localStorage.getItem("accessToken");
-      
+
       if (!accessToken && !isAuthenticated) {
-        router.push("/login");
+        router.push(Routes.accessDenied);
         return;
       }
-      
+
       setIsCheckingAuth(false);
     };
 
     checkAuthentication();
   }, [isAuthenticated, router]);
 
-  // Auth check helper
-  const checkAuth = () => {
-    if (!isAuthenticated) {
-      router.push("/login");
-      return false;
-    }
-    return true;
-  };
+
 
   // Show loading while checking auth (conditional return after all hooks)
   if (isCheckingAuth) {
@@ -71,7 +64,7 @@ export default function QAPage() {
 
   // Handle like post with auth check
   const handleLikePost = async (postId: number) => {
-    if (!checkAuth()) return;
+    if (!isAuthenticated) return;
     if (!user || !token) return;
 
     try {
@@ -109,7 +102,7 @@ export default function QAPage() {
 
   // Handle add comment with auth check
   const handleAddComment = async (postId: number, content: string) => {
-    if (!checkAuth()) return;
+    if (!isAuthenticated) return;
     if (!user || !token) return;
 
     try {

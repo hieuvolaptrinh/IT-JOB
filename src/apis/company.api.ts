@@ -1,5 +1,6 @@
 import { apiGet, apiPost, apiPut, apiDelete, apiGetPaginated, apiGetById, apiUploadFile } from './api';
 import type { ApiResponse, ResponseData, Company, CompanyUpdateRequest } from '@/types/api.type';
+import { getUserRole } from '@/utils/auth';
 
 const ENDPOINT = '/api/Companies';
 
@@ -46,7 +47,8 @@ export const companyApi = {
 
   // Lấy công ty của HR đang đăng nhập
   getMyCompany: (token?: string) => {
-    return apiGet<Company>(`${ENDPOINT}/my-company`, { token });
+    const role = getUserRole();
+    return apiGet<Company>(`${ENDPOINT}/my-company`, { token, params: { role } });
   },
 
   // Upload ảnh đại diện công ty

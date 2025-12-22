@@ -7,6 +7,7 @@ import {
   apiGetById,
 } from "./api";
 import type { ApiResponse, BlogResponse } from "@/types/api.type";
+import { getUserRole } from '@/utils/auth';
 
 const ENDPOINT = "/api/Blog";
 
@@ -26,7 +27,8 @@ export const blogApi = {
 
   // Lấy blog theo userId
   getByUserId: (userId: number, token: string) => {
-    return apiGet<ApiResponse<BlogResponse[]>>(`${ENDPOINT}/user/${userId}`, { token });
+    const role = getUserRole();
+    return apiGet<ApiResponse<BlogResponse[]>>(`${ENDPOINT}/user/${userId}`, { token, params: { role } });
   },
 
   // Tạo blog mới với multipart/form-data

@@ -1,5 +1,6 @@
 import { apiGet, apiPost, apiPut, apiDelete, apiGetPaginated, apiGetById } from './api';
 import type { ApiResponse, JobResponse } from '@/types/api.type';
+import { getUserRole } from '@/utils/auth';
 
 const ENDPOINT = '/api/Job';
 
@@ -16,8 +17,9 @@ export const jobApi = {
 
   // Lấy công việc theo công ty
   getByCompany: (companyId: number, pageNumber: number = 1, pageSize: number = 10, token?: string) => {
+    const role = getUserRole();
     return apiGetPaginated<JobResponse>(`${ENDPOINT}/by-company`, pageNumber, pageSize, { 
-      params: { companyId },
+      params: { companyId, role },
       token 
     });
   },
@@ -67,6 +69,7 @@ export const jobApi = {
 
   // Lấy công việc theo user (HR)
   getByUser: (userId: number, pageNumber: number = 1, pageSize: number = 10, token?: string) => {
-    return apiGetPaginated<JobResponse>(`${ENDPOINT}/by-user/${userId}`, pageNumber, pageSize, { token });
+    const role = getUserRole();
+    return apiGetPaginated<JobResponse>(`${ENDPOINT}/by-user/${userId}`, pageNumber, pageSize, { token, params: { role } });
   },
 };

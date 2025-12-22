@@ -35,7 +35,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Check localStorage for existing session (only in browser)
     if (typeof window !== "undefined") {
-      const storedUser = localStorage.getItem("user");
+      const storedUser = localStorage.getItem("userInfo");
       const accessToken = localStorage.getItem("accessToken");
 
       if (storedUser && accessToken) {

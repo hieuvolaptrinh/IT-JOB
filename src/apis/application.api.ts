@@ -1,5 +1,6 @@
 import { apiPost, apiGet, apiGetPaginated, apiPut, apiDelete } from './api';
 import type { ApplicationRequest, ApplicationResponse } from '@/types/application.type';
+import { getUserRole } from '@/utils/auth';
 
 const ENDPOINT = '/api/Application';
 
@@ -27,7 +28,11 @@ export const applicationApi = {
 
   // Lấy danh sách đơn ứng tuyển theo company
   getByCompany: (companyId: number, pageNumber: number = 1, pageSize: number = 10, token: string) => {
-    return apiGetPaginated<ApplicationResponse>(`${ENDPOINT}/company/${companyId}`, pageNumber, pageSize, { token });
+    const role = getUserRole();
+    return apiGetPaginated<ApplicationResponse>(`${ENDPOINT}/company/${companyId}`, pageNumber, pageSize, { 
+      token,
+      params: { role }
+    });
   },
 
   // Lấy chi tiết đơn ứng tuyển

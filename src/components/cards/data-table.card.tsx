@@ -283,7 +283,7 @@ export function DataTable<T extends Record<string, any>>({
                             <DropdownMenuItem
                               key={action.key}
                               onClick={() => onRowAction(action.key, row)}
-                              className={action.className}
+                              className={`${action.className}  `}
                             >
                               {action.label}
                             </DropdownMenuItem>

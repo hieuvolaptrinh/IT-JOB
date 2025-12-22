@@ -161,6 +161,17 @@ export interface CompanyRequest {
   foundedYear?: number;
 }
 
+// Company Update Request for HR
+export interface CompanyUpdateRequest {
+  name: string;
+  nationality?: string;
+  website?: string;
+  description?: string;
+  foundedYear?: number;
+  address?: string;
+  wardId?: number;
+}
+
 export interface Company {
   id: number;
   name: string;

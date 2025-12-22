@@ -267,7 +267,6 @@ function CandidatesManagement() {
     { value: "pending", label: "Chờ Xử Lý" },
     { value: "reviewed", label: "Đã Xem" },
     { value: "interview", label: "Phỏng Vấn" },
-    { value: "offered", label: "Đề Nghị" },
     { value: "accepted", label: "Chấp Nhận" },
     { value: "rejected", label: "Từ Chối" },
   ];

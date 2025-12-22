@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/shadcn/card";
 import { Button } from "@/components/ui/shadcn/button";
 import { Input } from "@/components/ui/shadcn/input";
@@ -21,48 +21,240 @@ import {
   Camera,
   Briefcase,
   Star,
-  TrendingUp
+  TrendingUp,
+  Loader2,
+  X
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { companyApi } from "@/apis/company.api";
+import type { Company, CompanyUpdateRequest } from "@/types/api.type";
+import { toast } from "sonner";
 
 const HRCompanyInfo = () => {
   const [isEditing, setIsEditing] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
+  
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+  const coverInputRef = useRef<HTMLInputElement>(null);
 
-  // Hard-coded company data
-  const [companyData, setCompanyData] = useState({
-    name: "TechVision Solutions",
-    tagline: "Innovating the Future of Technology",
-    industry: "Information Technology",
-    companySize: "500-1000 employees",
-    founded: "2015",
-    website: "https://techvision.com",
-    email: "hr@techvision.com",
-    phone: "+84 28 1234 5678",
-    address: "123 Nguyen Hue Street, District 1",
-    city: "Ho Chi Minh City",
-    country: "Vietnam",
-    description: "TechVision Solutions is a leading technology company specializing in software development, cloud solutions, and digital transformation services. We help businesses leverage cutting-edge technology to achieve their goals.",
-    logo: "https://api.dicebear.com/7.x/initials/svg?seed=TechVision",
-    coverImage: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&h=400&fit=crop",
-    benefits: [
-      "Competitive salary and bonuses",
-      "Health insurance",
-      "Flexible working hours",
-      "Remote work options",
-      "Professional development",
-      "Team building activities"
-    ],
-    stats: {
-      totalJobs: 24,
-      activeJobs: 18,
-      totalApplications: 456,
-      hiredCandidates: 89,
-      rating: 4.7
-    }
+  // Company data from API
+  const [companyData, setCompanyData] = useState<Company | null>(null);
+  
+  // Form data for editing
+  const [formData, setFormData] = useState({
+    name: "",
+    nationality: "",
+    website: "",
+    description: "",
+    foundedYear: "",
+    address: "",
   });
+
+  // Fetch company data on mount
+  useEffect(() => {
+    fetchCompanyData();
+  }, []);
+
+  const fetchCompanyData = async () => {
+    try {
+      setLoading(true);
+      const token = localStorage.getItem("accessToken") || undefined;
+      const company = await companyApi.getMyCompany(token);
+      setCompanyData(company);
+      setFormData({
+        name: company.name || "",
+        nationality: company.nationality || "",
+        website: company.website || "",
+        description: company.description || "",
+        foundedYear: company.foundedYear?.toString() || "",
+        address: company.address || "",
+      });
+    } catch (error) {
+      console.error("Error fetching company:", error);
+      toast.error("Không thể tải thông tin công ty");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target;
+    setFormData(prev => ({ ...prev, [id]: value }));
+  };
+
+  const handleSave = async () => {
+    if (!companyData) return;
+
+    try {
+      setSaving(true);
+      const token = localStorage.getItem("accessToken") || undefined;
+      
+      const updateData: CompanyUpdateRequest = {
+        name: formData.name,
+        nationality: formData.nationality || undefined,
+        website: formData.website || undefined,
+        description: formData.description || undefined,
+        foundedYear: formData.foundedYear ? parseInt(formData.foundedYear) : undefined,
+        address: formData.address || undefined,
+      };
+
+      const result = await companyApi.updateMyCompany(updateData, token);
+      setCompanyData(result.data);
+      setIsEditing(false);
+      toast.success("Cập nhật thông tin công ty thành công!");
+    } catch (error) {
+      console.error("Error updating company:", error);
+      toast.error("Không thể cập nhật thông tin công ty");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleAvatarClick = () => {
+    if (isEditing && avatarInputRef.current) {
+      avatarInputRef.current.click();
+    }
+  };
+
+  const handleCoverClick = () => {
+    if (isEditing && coverInputRef.current) {
+      coverInputRef.current.click();
+    }
+  };
+
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file type
+    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      toast.error("Chỉ chấp nhận file ảnh (jpg, png, gif, webp)");
+      return;
+    }
+
+    // Validate file size (10MB)
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error("File không được vượt quá 10MB");
+      return;
+    }
+
+    try {
+      setUploadingAvatar(true);
+      const token = localStorage.getItem("accessToken") || undefined;
+      const result = await companyApi.uploadAvatar(file, token);
+      
+      setCompanyData(prev => prev ? { ...prev, avatar: result.avatarUrl } : prev);
+      toast.success("Upload ảnh đại diện thành công!");
+    } catch (error) {
+      console.error("Error uploading avatar:", error);
+      toast.error("Không thể upload ảnh đại diện");
+    } finally {
+      setUploadingAvatar(false);
+      // Reset input
+      if (avatarInputRef.current) {
+        avatarInputRef.current.value = "";
+      }
+    }
+  };
+
+  const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file type
+    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      toast.error("Chỉ chấp nhận file ảnh (jpg, png, gif, webp)");
+      return;
+    }
+
+    // Validate file size (10MB)
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error("File không được vượt quá 10MB");
+      return;
+    }
+
+    try {
+      setUploadingCover(true);
+      const token = localStorage.getItem("accessToken") || undefined;
+      const result = await companyApi.uploadCover(file, token);
+      
+      setCompanyData(prev => prev ? { ...prev, coverImage: result.coverImageUrl } : prev);
+      toast.success("Upload ảnh bìa thành công!");
+    } catch (error) {
+      console.error("Error uploading cover:", error);
+      toast.error("Không thể upload ảnh bìa");
+    } finally {
+      setUploadingCover(false);
+      // Reset input
+      if (coverInputRef.current) {
+        coverInputRef.current.value = "";
+      }
+    }
+  };
+
+  const handleCancelEdit = () => {
+    // Reset form to original data
+    if (companyData) {
+      setFormData({
+        name: companyData.name || "",
+        nationality: companyData.nationality || "",
+        website: companyData.website || "",
+        description: companyData.description || "",
+        foundedYear: companyData.foundedYear?.toString() || "",
+        address: companyData.address || "",
+      });
+    }
+    setIsEditing(false);
+  };
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="flex flex-col items-center gap-4">
+          <Loader2 className="h-12 w-12 animate-spin text-blue-600" />
+          <p className="text-muted-foreground">Đang tải thông tin công ty...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // No company data
+  if (!companyData) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="flex flex-col items-center gap-4">
+          <Building2 className="h-16 w-16 text-muted-foreground" />
+          <h2 className="text-2xl font-bold">Chưa có thông tin công ty</h2>
+          <p className="text-muted-foreground">Bạn chưa được liên kết với công ty nào</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
+      {/* Hidden file inputs */}
+      <input
+        type="file"
+        ref={avatarInputRef}
+        onChange={handleAvatarUpload}
+        accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+        className="hidden"
+      />
+      <input
+        type="file"
+        ref={coverInputRef}
+        onChange={handleCoverUpload}
+        accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+        className="hidden"
+      />
+
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-2">
@@ -73,45 +265,79 @@ const HRCompanyInfo = () => {
             Quản lý hồ sơ và thông tin công ty của bạn
           </p>
         </div>
-        <Button 
-          onClick={() => setIsEditing(!isEditing)}
-          className={cn(
-            "gap-2 cursor-target",
-            isEditing 
-              ? "bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
-              : "bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700"
+        <div className="flex gap-2">
+          {isEditing && (
+            <Button 
+              onClick={handleCancelEdit}
+              variant="outline"
+              className="gap-2 cursor-target"
+              disabled={saving}
+            >
+              <X className="h-4 w-4" />
+              Hủy
+            </Button>
           )}
-        >
-          {isEditing ? (
-            <>
-              <Save className="h-4 w-4" />
-              Lưu Thay Đổi
-            </>
-          ) : (
-            <>
-              <Edit className="h-4 w-4" />
-              Chỉnh Sửa
-            </>
-          )}
-        </Button>
+          <Button 
+            onClick={() => isEditing ? handleSave() : setIsEditing(true)}
+            disabled={saving}
+            className={cn(
+              "gap-2 cursor-target",
+              isEditing 
+                ? "bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+                : "bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700"
+            )}
+          >
+            {saving ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Đang lưu...
+              </>
+            ) : isEditing ? (
+              <>
+                <Save className="h-4 w-4" />
+                Lưu Thay Đổi
+              </>
+            ) : (
+              <>
+                <Edit className="h-4 w-4" />
+                Chỉnh Sửa
+              </>
+            )}
+          </Button>
+        </div>
       </div>
 
       {/* Cover Image & Logo */}
       <Card className="overflow-hidden cursor-target">
         <div className="relative h-64 bg-gradient-to-r from-blue-500 to-cyan-500">
-          <img 
-            src={companyData.coverImage} 
-            alt="Cover" 
-            className="w-full h-full object-cover"
-          />
+          {companyData.coverImage ? (
+            <img 
+              src={companyData.coverImage} 
+              alt="Cover" 
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="w-full h-full bg-gradient-to-r from-blue-500 to-cyan-500" />
+          )}
           {isEditing && (
             <Button 
               variant="secondary" 
               size="sm" 
               className="absolute top-4 right-4 gap-2 cursor-target"
+              onClick={handleCoverClick}
+              disabled={uploadingCover}
             >
-              <Camera className="h-4 w-4" />
-              Đổi Ảnh Bìa
+              {uploadingCover ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Đang tải...
+                </>
+              ) : (
+                <>
+                  <Camera className="h-4 w-4" />
+                  Đổi Ảnh Bìa
+                </>
+              )}
             </Button>
           )}
         </div>
@@ -119,18 +345,30 @@ const HRCompanyInfo = () => {
           <div className="absolute -top-16 left-6">
             <div className="relative">
               <div className="w-32 h-32 rounded-2xl bg-white p-2 shadow-xl ring-4 ring-background">
-                <img 
-                  src={companyData.logo} 
-                  alt={companyData.name}
-                  className="w-full h-full rounded-xl object-cover"
-                />
+                {companyData.avatar ? (
+                  <img 
+                    src={companyData.avatar} 
+                    alt={companyData.name}
+                    className="w-full h-full rounded-xl object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                    <Building2 className="h-12 w-12 text-white" />
+                  </div>
+                )}
               </div>
               {isEditing && (
                 <Button 
                   size="sm" 
                   className="absolute -bottom-2 -right-2 h-8 w-8 p-0 rounded-full cursor-target"
+                  onClick={handleAvatarClick}
+                  disabled={uploadingAvatar}
                 >
-                  <Upload className="h-4 w-4" />
+                  {uploadingAvatar ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Upload className="h-4 w-4" />
+                  )}
                 </Button>
               )}
             </div>
@@ -139,43 +377,45 @@ const HRCompanyInfo = () => {
             <div className="flex items-start justify-between">
               <div>
                 <h2 className="text-3xl font-bold">{companyData.name}</h2>
-                <p className="text-muted-foreground mt-1">{companyData.tagline}</p>
+                <p className="text-muted-foreground mt-1">{companyData.description?.substring(0, 100) || "Chưa có mô tả"}{companyData.description && companyData.description.length > 100 ? "..." : ""}</p>
               </div>
               <div className="flex items-center gap-2">
                 <Star className="h-5 w-5 fill-yellow-500 text-yellow-500" />
-                <span className="text-2xl font-bold">{companyData.stats.rating}</span>
+                <span className="text-2xl font-bold">4.5</span>
               </div>
             </div>
             <div className="flex flex-wrap gap-2 mt-4">
-              <Badge variant="outline" className="gap-1">
-                <Building2 className="h-3 w-3" />
-                {companyData.industry}
-              </Badge>
-              <Badge variant="outline" className="gap-1">
-                <Users className="h-3 w-3" />
-                {companyData.companySize}
-              </Badge>
-              <Badge variant="outline" className="gap-1">
-                <Calendar className="h-3 w-3" />
-                Founded {companyData.founded}
-              </Badge>
-              <Badge variant="outline" className="gap-1">
-                <MapPin className="h-3 w-3" />
-                {companyData.city}
-              </Badge>
+              {companyData.nationality && (
+                <Badge variant="outline" className="gap-1">
+                  <Globe className="h-3 w-3" />
+                  {companyData.nationality}
+                </Badge>
+              )}
+              {companyData.foundedYear && (
+                <Badge variant="outline" className="gap-1">
+                  <Calendar className="h-3 w-3" />
+                  Founded {companyData.foundedYear}
+                </Badge>
+              )}
+              {companyData.address && (
+                <Badge variant="outline" className="gap-1">
+                  <MapPin className="h-3 w-3" />
+                  {companyData.address}
+                </Badge>
+              )}
             </div>
           </div>
         </CardContent>
       </Card>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="cursor-target hover:shadow-lg transition-shadow">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Tổng Công Việc</p>
-                <p className="text-3xl font-bold text-blue-600">{companyData.stats.totalJobs}</p>
+                <p className="text-3xl font-bold text-blue-600">{companyData.jobs?.length || 0}</p>
               </div>
               <Briefcase className="h-10 w-10 text-blue-600" />
             </div>
@@ -185,8 +425,8 @@ const HRCompanyInfo = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Đang Tuyển</p>
-                <p className="text-3xl font-bold text-green-600">{companyData.stats.activeJobs}</p>
+                <p className="text-sm text-muted-foreground">Bài Viết</p>
+                <p className="text-3xl font-bold text-green-600">{companyData.posts?.length || 0}</p>
               </div>
               <TrendingUp className="h-10 w-10 text-green-600" />
             </div>
@@ -196,8 +436,8 @@ const HRCompanyInfo = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Đơn Ứng Tuyển</p>
-                <p className="text-3xl font-bold text-purple-600">{companyData.stats.totalApplications}</p>
+                <p className="text-sm text-muted-foreground">Người Theo Dõi</p>
+                <p className="text-3xl font-bold text-purple-600">{companyData.follows?.length || 0}</p>
               </div>
               <Users className="h-10 w-10 text-purple-600" />
             </div>
@@ -207,23 +447,10 @@ const HRCompanyInfo = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Đã Tuyển</p>
-                <p className="text-3xl font-bold text-orange-600">{companyData.stats.hiredCandidates}</p>
+                <p className="text-sm text-muted-foreground">Đánh Giá</p>
+                <p className="text-3xl font-bold text-orange-600">{companyData.reviews?.length || 0}</p>
               </div>
               <Star className="h-10 w-10 text-orange-600" />
-            </div>
-          </CardContent>
-        </Card>
-        <Card className="cursor-target hover:shadow-lg transition-shadow">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground">Tỷ Lệ Thành Công</p>
-                <p className="text-3xl font-bold text-cyan-600">
-                  {Math.round((companyData.stats.hiredCandidates / companyData.stats.totalApplications) * 100)}%
-                </p>
-              </div>
-              <TrendingUp className="h-10 w-10 text-cyan-600" />
             </div>
           </CardContent>
         </Card>
@@ -231,10 +458,9 @@ const HRCompanyInfo = () => {
 
       {/* Detailed Information */}
       <Tabs defaultValue="basic" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="basic" className="cursor-target">Thông Tin Cơ Bản</TabsTrigger>
           <TabsTrigger value="contact" className="cursor-target">Thông Tin Liên Hệ</TabsTrigger>
-          <TabsTrigger value="benefits" className="cursor-target">Phúc Lợi & Văn Hóa</TabsTrigger>
         </TabsList>
 
         <TabsContent value="basic" className="space-y-4 mt-6">
@@ -244,40 +470,40 @@ const HRCompanyInfo = () => {
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
-                <Label htmlFor="companyName">Tên Công Ty</Label>
+                <Label htmlFor="name">Tên Công Ty *</Label>
                 <Input 
-                  id="companyName" 
-                  value={companyData.name} 
+                  id="name" 
+                  value={formData.name} 
+                  onChange={handleInputChange}
                   disabled={!isEditing}
                   className="cursor-target"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="tagline">Khẩu Hiệu</Label>
-                <Input 
-                  id="tagline" 
-                  value={companyData.tagline} 
-                  disabled={!isEditing}
-                  className="cursor-target"
+                  placeholder="Nhập tên công ty"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="industry">Ngành Nghề</Label>
+                  <Label htmlFor="nationality">Quốc Tịch</Label>
                   <Input 
-                    id="industry" 
-                    value={companyData.industry} 
+                    id="nationality" 
+                    value={formData.nationality} 
+                    onChange={handleInputChange}
                     disabled={!isEditing}
                     className="cursor-target"
+                    placeholder="VD: Việt Nam"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="size">Quy Mô Công Ty</Label>
+                  <Label htmlFor="foundedYear">Năm Thành Lập</Label>
                   <Input 
-                    id="size" 
-                    value={companyData.companySize} 
+                    id="foundedYear" 
+                    type="number"
+                    value={formData.foundedYear} 
+                    onChange={handleInputChange}
                     disabled={!isEditing}
                     className="cursor-target"
+                    placeholder="VD: 2020"
+                    min="1800"
+                    max="2100"
                   />
                 </div>
               </div>
@@ -285,10 +511,12 @@ const HRCompanyInfo = () => {
                 <Label htmlFor="description">Mô Tả</Label>
                 <textarea 
                   id="description"
-                  value={companyData.description}
+                  value={formData.description}
+                  onChange={handleInputChange}
                   disabled={!isEditing}
                   rows={5}
-                  className="w-full px-3 py-2 border rounded-md cursor-target"
+                  className="w-full px-3 py-2 border rounded-md cursor-target resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+                  placeholder="Mô tả về công ty của bạn..."
                 />
               </div>
             </CardContent>
@@ -307,33 +535,12 @@ const HRCompanyInfo = () => {
                   <Globe className="h-5 w-5 text-muted-foreground mt-2" />
                   <Input 
                     id="website" 
-                    value={companyData.website} 
+                    type="url"
+                    value={formData.website} 
+                    onChange={handleInputChange}
                     disabled={!isEditing}
                     className="cursor-target"
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <div className="flex gap-2">
-                  <Mail className="h-5 w-5 text-muted-foreground mt-2" />
-                  <Input 
-                    id="email" 
-                    value={companyData.email} 
-                    disabled={!isEditing}
-                    className="cursor-target"
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="phone">Số Điện Thoại</Label>
-                <div className="flex gap-2">
-                  <Phone className="h-5 w-5 text-muted-foreground mt-2" />
-                  <Input 
-                    id="phone" 
-                    value={companyData.phone} 
-                    disabled={!isEditing}
-                    className="cursor-target"
+                    placeholder="https://example.com"
                   />
                 </div>
               </div>
@@ -343,54 +550,13 @@ const HRCompanyInfo = () => {
                   <MapPin className="h-5 w-5 text-muted-foreground mt-2" />
                   <Input 
                     id="address" 
-                    value={companyData.address} 
+                    value={formData.address} 
+                    onChange={handleInputChange}
                     disabled={!isEditing}
                     className="cursor-target"
+                    placeholder="Nhập địa chỉ công ty"
                   />
                 </div>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="city">Thành Phố</Label>
-                  <Input 
-                    id="city" 
-                    value={companyData.city} 
-                    disabled={!isEditing}
-                    className="cursor-target"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="country">Quốc Gia</Label>
-                  <Input 
-                    id="country" 
-                    value={companyData.country} 
-                    disabled={!isEditing}
-                    className="cursor-target"
-                  />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="benefits" className="space-y-4 mt-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Phúc Lợi Nhân Viên</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {companyData.benefits.map((benefit, index) => (
-                  <div 
-                    key={index} 
-                    className="flex items-center gap-3 p-4 rounded-lg border hover:bg-muted/50 transition-colors cursor-target"
-                  >
-                    <div className="h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold">
-                      {index + 1}
-                    </div>
-                    <p className="font-medium">{benefit}</p>
-                  </div>
-                ))}
               </div>
             </CardContent>
           </Card>

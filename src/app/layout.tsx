@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/providers/theme-provider";
 
 import TargetCursor from "@/components/ui/react.bits/target.cursor";
 import { AuthProvider } from "@/providers/auth.provider";
+import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -22,6 +23,7 @@ export default function RootLayout({
       <html lang="en" suppressHydrationWarning>
         <head />
         <body>
+          <Toaster />
           <ThemeProvider
             attribute="class"
             defaultTheme="system"

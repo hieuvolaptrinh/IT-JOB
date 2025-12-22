@@ -165,6 +165,33 @@ export async function apiPost<T>(
   return handleResponse<T>(response);
 }
 
+// POST request with FormData (for file uploads)
+export async function apiUploadFile<T>(
+  endpoint: string,
+  file: File,
+  fieldName: string = 'file',
+  config?: ApiConfig
+): Promise<T> {
+  const url = buildURL(endpoint, config?.params);
+  
+  const formData = new FormData();
+  formData.append(fieldName, file);
+  
+  const headers: Record<string, string> = {};
+  if (config?.token) {
+    headers['Authorization'] = `Bearer ${config.token}`;
+  }
+  // Note: Don't set Content-Type for FormData, browser will set it automatically with boundary
+  
+  const response = await fetch(url, {
+    method: 'POST',
+    headers,
+    body: formData,
+  });
+  
+  return handleResponse<T>(response);
+}
+
 // PUT request
 export async function apiPut<T>(
   endpoint: string,

@@ -12,7 +12,7 @@ import {
   AdminBlogRow, 
   getBlogTableColumns,
   type AdminBlog 
-} from "@/components/cards/admin";
+} from "@/components/admin";
 import { blogApi } from "@/apis";
 import { toast } from "sonner";
 import {

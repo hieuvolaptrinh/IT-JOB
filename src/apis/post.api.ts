@@ -103,11 +103,48 @@ export const postApi = {
     return response.json() as Promise<PostResponse>;
   },
 
-  // Cập nhật bài đăng
+  // Cập nhật bài đăng (chỉ text)
   update: (id: number, data: PostRequest, token: string) => {
     return apiPut<ApiResponse<PostResponse>>(`${ENDPOINT}/${id}`, data, {
       token,
     });
+  },
+
+  // Cập nhật bài đăng với ảnh
+  updateWithImages: async (
+    id: number,
+    data: { content: string; userId?: number; companyId?: number },
+    images?: File[],
+    token?: string
+  ) => {
+    const formData = new FormData();
+    formData.append("Content", data.content);
+    if (data.userId) formData.append("UserId", data.userId.toString());
+    if (data.companyId) formData.append("CompanyId", data.companyId.toString());
+
+    if (images && images.length > 0) {
+      images.forEach((image) => {
+        formData.append("Images", image);
+      });
+    }
+
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BE_ENDPOINT}${ENDPOINT}/${id}`,
+      {
+        method: "PUT",
+        headers: {
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: formData,
+      }
+    );
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.message || "Failed to update post");
+    }
+
+    return response.json() as Promise<PostResponse>;
   },
 
   // Xóa bài đăng

@@ -122,7 +122,11 @@ function MainContent({
   };
 
   // Handle save edited post
-  const handleSaveEditedPost = async (postId: number, content: string) => {
+  const handleSaveEditedPost = async (
+    postId: number,
+    content: string,
+    newImages: File[]
+  ) => {
     if (!token) return;
 
     try {
@@ -140,7 +144,13 @@ function MainContent({
         updateData.companyId = post.company.id;
       }
 
-      await postApi.update(postId, updateData, token);
+      // Use updateWithImages if there are new images, otherwise use regular update
+      if (newImages.length > 0) {
+        await postApi.updateWithImages(postId, updateData, newImages, token);
+      } else {
+        await postApi.update(postId, updateData, token);
+      }
+
       // Refresh to show updated post
       window.location.reload();
     } catch (error) {

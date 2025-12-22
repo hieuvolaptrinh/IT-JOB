@@ -23,7 +23,12 @@ import {
 } from "@/components/ui/shadcn/avatar";
 import { Button } from "@/components/ui/shadcn/button";
 import { Separator } from "@/components/ui/shadcn/separator";
-import { Dialog, DialogContent } from "@/components/ui/shadcn/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/shadcn/dialog";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import PostMenu from "@/components/post/post-menu";
 import type {
   FullPostResponse,
@@ -641,6 +646,9 @@ export default function PostCard({
       {/* Lightbox Dialog */}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent className="max-w-[90vw] max-h-[90vh] p-0 bg-black/95 border-none">
+          <VisuallyHidden>
+            <DialogTitle>Xem ảnh</DialogTitle>
+          </VisuallyHidden>
           <div className="relative flex items-center justify-center min-h-[60vh]">
             {/* Close button */}
             <Button

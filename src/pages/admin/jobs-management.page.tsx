@@ -9,7 +9,7 @@ import {
   AdminJobRow, 
   getJobTableColumns,
   type AdminJob 
-} from "@/components/cards/admin";
+} from "@/components/admin";
 import { jobApi } from "@/apis";
 
 const JobsManagement = () => {

@@ -9,7 +9,7 @@ import {
   AdminCompanyRow, 
   getCompanyTableColumns,
   type AdminCompany 
-} from "@/components/cards/admin";
+} from "@/components/admin";
 import { companyApi } from "@/apis";
 
 const CompanyManagement = () => {

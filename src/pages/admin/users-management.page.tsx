@@ -9,7 +9,7 @@ import {
   AdminUserRow, 
   getUserTableColumns,
   type AdminUser 
-} from "@/components/cards/admin";
+} from "@/components/admin";
 import { userApi } from "@/apis";
 
 // Helper to get token from localStorage

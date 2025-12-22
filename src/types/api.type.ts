@@ -245,14 +245,16 @@ export interface BlogRequest {
 
 export interface BlogResponse {
   id: number;
+  userId: number;
+  categoryId: number;
+  categoryName?: string;
   title: string;
   excerpt: string;
   content: string;
   readTime: string;
   image?: string;
-  author: string;
-  category: string;
-  date: string;
+  author?: string;
+  views?: number;
   createdAt: string;
   updatedAt: string;
 }

@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/shadcn/button";
 import { Input } from "@/components/ui/shadcn/input";
 import { Textarea } from "@/components/ui/shadcn/textarea";
 import { Label } from "@/components/ui/shadcn/label";
-import { Loader2 } from "lucide-react";
+import { Loader2, X, Image as ImageIcon } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -47,7 +47,7 @@ interface BlogFormData {
   content: string;
   categoryId: number;
   readTime: string;
-  image: string;
+  image?: string | File; // Có thể là URL string hoặc File object
 }
 
 interface BlogFormModalProps {
@@ -56,7 +56,7 @@ interface BlogFormModalProps {
   mode: "create" | "edit";
   blog?: Blog | null;
   categories: Category[];
-  onSave: (data: BlogFormData) => Promise<void>;
+  onSave: (data: BlogFormData, imageFile?: File) => Promise<void>;
   saving?: boolean;
 }
 
@@ -77,6 +77,10 @@ export function BlogFormModal({
     readTime: "",
     image: "",
   });
+  
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (blog && mode === "edit") {
@@ -88,6 +92,8 @@ export function BlogFormModal({
         readTime: blog.readTime || "",
         image: blog.image || "",
       });
+      setImagePreview(blog.image || null);
+      setImageFile(null);
     } else if (mode === "create") {
       setFormData({
         title: "",
@@ -97,11 +103,34 @@ export function BlogFormModal({
         readTime: "",
         image: "",
       });
+      setImagePreview(null);
+      setImageFile(null);
     }
   }, [blog, mode, open]);
 
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setImageFile(file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removeImage = () => {
+    setImageFile(null);
+    setImagePreview(null);
+    setFormData({ ...formData, image: "" });
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
   const handleSubmit = async () => {
-    await onSave(formData);
+    await onSave(formData, imageFile || undefined);
   };
 
   return (
@@ -180,28 +209,59 @@ export function BlogFormModal({
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="readTime">Thời gian đọc</Label>
-              <Input
-                id="readTime"
-                value={formData.readTime}
-                onChange={(e) =>
-                  setFormData({ ...formData, readTime: e.target.value })
-                }
-                placeholder="VD: 5 phút"
-              />
-            </div>
+          <div className="space-y-2">
+            <Label htmlFor="readTime">Thời gian đọc</Label>
+            <Input
+              id="readTime"
+              value={formData.readTime}
+              onChange={(e) =>
+                setFormData({ ...formData, readTime: e.target.value })
+              }
+              placeholder="VD: 5 phút đọc"
+            />
+          </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="image">URL ảnh</Label>
-              <Input
-                id="image"
-                value={formData.image}
-                onChange={(e) =>
-                  setFormData({ ...formData, image: e.target.value })
-                }
-                placeholder="https://..."
+          {/* Image Upload */}
+          <div className="space-y-2">
+            <Label>Ảnh bìa</Label>
+            <div className="border-2 border-dashed border-border rounded-lg p-4">
+              {imagePreview ? (
+                <div className="relative">
+                  <img
+                    src={imagePreview}
+                    alt="Preview"
+                    className="w-full h-48 object-cover rounded-lg"
+                  />
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="sm"
+                    className="absolute top-2 right-2"
+                    onClick={removeImage}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              ) : (
+                <div
+                  className="flex flex-col items-center justify-center py-8 cursor-pointer hover:bg-muted/50 rounded-lg transition-colors"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <ImageIcon className="h-12 w-12 text-muted-foreground mb-2" />
+                  <p className="text-sm text-muted-foreground mb-1">
+                    Click để chọn ảnh hoặc kéo thả vào đây
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    PNG, JPG, GIF (tối đa 5MB)
+                  </p>
+                </div>
+              )}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+                className="hidden"
               />
             </div>
           </div>

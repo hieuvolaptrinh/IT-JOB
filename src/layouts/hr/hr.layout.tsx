@@ -15,6 +15,7 @@ import {
   Home,
   LogOut,
   Plus,
+  FileText,
 } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { Input } from "@/components/ui/shadcn/input";
@@ -40,6 +41,7 @@ const BASE_NAVIGATION_ITEMS: NavigationItem[] = [
   { href: "/hr", icon: LayoutDashboard, label: "Bảng Điều Khiển" },
   { href: "/hr/jobs", icon: Briefcase, label: "Công Việc" },
   { href: "/hr/candidates", icon: Users, label: "Ứng Viên" },
+  { href: "/hr/blog", icon: FileText, label: "Quản lý Blog" },
   { href: "/hr/infor", icon: Building2, label: "Thông Tin Công Ty" },
 ];
 

@@ -1,5 +1,6 @@
 import ProfilePage from "@/pages/user/profile.page";
 
-export default function Page({ params }: { params: { userId: string } }) {
-  return <ProfilePage userId={params.userId} />;
+export default async function Page({ params }: { params: Promise<{ userId: string }> }) {
+  const { userId } = await params;
+  return <ProfilePage userId={userId} />;
 }

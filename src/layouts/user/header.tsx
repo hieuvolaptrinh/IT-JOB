@@ -25,6 +25,7 @@ import {
   LayoutDashboard,
   BarChart3,
   Users as UsersIcon,
+  BookOpen,
 } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
@@ -229,33 +230,48 @@ const UserHeader = () => {
                       <span>Trang cá nhân</span>
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link
-                      href={Routes.dashboardResume}
-                      className="cursor-target flex items-center"
-                    >
-                      <FileText className="mr-2 h-4 w-4" />
-                      <span>Hồ sơ / CV</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link
-                      href={Routes.dashboardAppliedJobs}
-                      className="cursor-target flex items-center"
-                    >
-                      <Briefcase className="mr-2 h-4 w-4" />
-                      <span>Việc đã ứng tuyển</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link
-                      href={Routes.dashboardMessages}
-                      className="cursor-target flex items-center"
-                    >
-                      <MessageSquare className="mr-2 h-4 w-4" />
-                      <span>Tin nhắn</span>
-                    </Link>
-                  </DropdownMenuItem>
+                  
+                  {/* Only show these items for regular users (not HR/Employer/Admin) */}
+                  {user?.role?.toLowerCase() === "user" && (
+                    <>
+                      <DropdownMenuItem asChild>
+                        <Link
+                          href={Routes.dashboardResume}
+                          className="cursor-target flex items-center"
+                        >
+                          <FileText className="mr-2 h-4 w-4" />
+                          <span>Hồ sơ / CV</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link
+                          href={Routes.dashboardAppliedJobs}
+                          className="cursor-target flex items-center"
+                        >
+                          <Briefcase className="mr-2 h-4 w-4" />
+                          <span>Việc đã ứng tuyển</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link
+                          href={Routes.dashboardMyBlogs}
+                          className="cursor-target flex items-center"
+                        >
+                          <BookOpen className="mr-2 h-4 w-4" />
+                          <span>Blog của tôi</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link
+                          href={Routes.dashboardMessages}
+                          className="cursor-target flex items-center"
+                        >
+                          <MessageSquare className="mr-2 h-4 w-4" />
+                          <span>Tin nhắn</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    </>
+                  )}
                   
                   {/* HR/Admin Management Sections */}
                   {(user?.role?.toLowerCase() === "hr" || 

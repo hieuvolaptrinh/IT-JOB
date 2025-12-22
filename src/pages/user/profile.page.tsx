@@ -36,7 +36,8 @@ import {
 import { useState, useRef, useEffect } from "react";
 import { Dialog, DialogContent } from "@/components/ui/shadcn/dialog";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import PostCard from "@/components/post/post-card";
+import PostCard from "@/components/cards/post-card";
+import EditPostDialog from "@/components/post/edit-post-dialog";
 
 import { userApi } from "@/apis/user.api";
 import { postApi } from "@/apis/post.api";
@@ -74,6 +75,10 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
   const [selectedVideo, setSelectedVideo] = useState<File | null>(null);
   const [isCreatingPost, setIsCreatingPost] = useState(false);
+
+  // State for editing posts
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [postToEdit, setPostToEdit] = useState<FullPostResponse | null>(null);
 
   // State for lightbox
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -358,6 +363,48 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
     }
   };
 
+  // Handle edit post
+  const handleEditPost = (postId: number) => {
+    const post = posts.find((p: FullPostResponse) => p.id === postId);
+    if (post) {
+      setPostToEdit(post);
+      setEditDialogOpen(true);
+    }
+  };
+
+  // Handle save edited post
+  const handleSaveEditedPost = async (postId: number, content: string) => {
+    if (!token) return;
+
+    try {
+      // Find the post to get userId or companyId
+      const post = posts.find((p: FullPostResponse) => p.id === postId);
+      if (!post) {
+        throw new Error("Post not found");
+      }
+
+      // Prepare update data with userId or companyId
+      const updateData: any = { content };
+      if (post.user?.id) {
+        updateData.userId = post.user.id;
+      } else if (post.company?.id) {
+        updateData.companyId = post.company.id;
+      }
+
+      await postApi.update(postId, updateData, token);
+      // Update local state
+      setPosts((prev: FullPostResponse[]) =>
+        prev.map((p: FullPostResponse) =>
+          p.id === postId ? { ...p, content } : p
+        )
+      );
+    } catch (error) {
+      console.error("Error updating post:", error);
+      alert("Không thể cập nhật bài viết");
+      throw error;
+    }
+  };
+
   // Open lightbox
   const openLightbox = (
     mediaList: AttachmentResponse[],
@@ -455,13 +502,23 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
       />
 
       {/* Cover Photo */}
-      <div className="relative h-72 md:h-96 bg-gradient-to-r from-primary/20 via-purple-500/20 to-pink-500/20 overflow-hidden group">
-        <img
-          src={displayUser.coverImage || "/cover.png"}
-          alt="Cover"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <div className="relative h-72 md:h-96 bg-white overflow-hidden group">
+        {displayUser.coverImage ? (
+          <>
+            <img
+              src={displayUser.coverImage}
+              alt="Cover"
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          </>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <p className="text-muted-foreground text-lg">
+              {isOwnProfile ? "Chưa có ảnh bìa" : ""}
+            </p>
+          </div>
+        )}
         {isOwnProfile && (
           <div className="absolute bottom-4 right-4">
             <Button
@@ -476,7 +533,7 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
               ) : (
                 <Camera className="h-4 w-4 mr-2" />
               )}
-              Chỉnh sửa ảnh bìa
+              {displayUser.coverImage ? "Chỉnh sửa ảnh bìa" : "Thêm ảnh bìa"}
             </Button>
           </div>
         )}
@@ -922,6 +979,21 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
                     onLikePost={handleLikePost}
                     onToggleComments={handleToggleComments}
                     onAddComment={handleAddComment}
+                    onSavePost={(postId) => console.log("Save post:", postId)}
+                    onReportPost={(postId) => console.log("Report post:", postId)}
+                    onEditPost={handleEditPost}
+                    onDeletePost={async (postId) => {
+                      const token = localStorage.getItem("accessToken");
+                      if (!token) return;
+                      try {
+                        const { postApi } = await import("@/apis/post.api");
+                        await postApi.delete(postId, token);
+                        window.location.reload();
+                      } catch (error) {
+                        console.error("Error deleting post:", error);
+                        alert("Không thể xóa bài viết");
+                      }
+                    }}
                   />
                 ))}
                 <div ref={loadMoreRef} className="py-4 flex justify-center">
@@ -1020,6 +1092,14 @@ export default function ProfilePage({ userId }: ProfilePageProps) {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Edit Post Dialog */}
+      <EditPostDialog
+        open={editDialogOpen}
+        onOpenChange={setEditDialogOpen}
+        post={postToEdit}
+        onSave={handleSaveEditedPost}
+      />
     </div>
   );
 }

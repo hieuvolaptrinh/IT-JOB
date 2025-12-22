@@ -6,7 +6,7 @@ import {
   apiGetById,
   apiGet,
 } from "./api";
-import type { ApiResponse, PostResponse, ResponseData } from "@/types/api.type";
+import type { ApiResponse, PostResponse, PostRequest, ResponseData } from "@/types/api.type";
 
 const ENDPOINT = "/api/Post";
 
@@ -104,7 +104,7 @@ export const postApi = {
   },
 
   // Cập nhật bài đăng
-  update: (id: number, data: Partial<PostResponse>, token: string) => {
+  update: (id: number, data: PostRequest, token: string) => {
     return apiPut<ApiResponse<PostResponse>>(`${ENDPOINT}/${id}`, data, {
       token,
     });
@@ -128,5 +128,65 @@ export const postApi = {
       pageSize,
       { token }
     );
+  },
+
+  // Toggle like bài đăng
+  toggleLike: (postId: number, userId: number, token?: string) => {
+    return apiPost<{ isLiked: boolean; totalLikes: number }>(
+      `${ENDPOINT}/${postId}/like`,
+      { userId },
+      { token }
+    );
+  },
+
+  // Thêm comment
+  addComment: async (
+    postId: number,
+    content: string,
+    userId: number,
+    attachments?: File[],
+    token?: string
+  ) => {
+    const formData = new FormData();
+    formData.append("Content", content);
+    formData.append("UserId", userId.toString());
+    formData.append("PostId", postId.toString());
+
+    if (attachments && attachments.length > 0) {
+      attachments.forEach((file) => {
+        formData.append("Attachments", file);
+      });
+    }
+
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BE_ENDPOINT}${ENDPOINT}/${postId}/comment`,
+      {
+        method: "POST",
+        headers: {
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: formData,
+      }
+    );
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.message || "Failed to add comment");
+    }
+
+    return response.json();
+  },
+
+  // Xóa comment
+  deleteComment: (
+    postId: number,
+    commentId: number,
+    userId: number,
+    token?: string
+  ) => {
+    return apiDelete<void>(`${ENDPOINT}/${postId}/comment/${commentId}`, {
+      params: { userId },
+      token,
+    });
   },
 };

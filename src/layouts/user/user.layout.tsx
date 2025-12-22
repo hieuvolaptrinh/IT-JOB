@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   FileText,
   Briefcase,
-  Bookmark,
   MessageSquare,
   Settings,
   Bell,
@@ -16,6 +15,7 @@ import {
   Home,
   LogOut,
   User,
+  BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/shadcn/button";
 import { Input } from "@/components/ui/shadcn/input";
@@ -31,6 +31,7 @@ const sidebarItems = [
   { title: "Tổng quan", href: Routes.dashboard, icon: LayoutDashboard },
   { title: "Hồ sơ / CV", href: Routes.dashboardResume, icon: FileText },
   { title: "Việc đã ứng tuyển", href: Routes.dashboardAppliedJobs, icon: Briefcase },
+  { title: "Blog của tôi", href: Routes.dashboardMyBlogs, icon: BookOpen },
   { title: "Tin nhắn", href: Routes.dashboardMessages, icon: MessageSquare },
   { title: "Cài đặt", href: Routes.dashboardSettings, icon: Settings },
 ];

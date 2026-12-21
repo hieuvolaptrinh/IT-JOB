@@ -1,0 +1,54 @@
+.vs/
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Rr]elease/
+[Xx]64/
+[Xx]86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.dbmdl
+*.dbproj.schemaview
+*.bak
+*.log
+*.vspscc
+*.vssscc
+*.pdb
+*.exe
+*.dll
+
+# Visual Studio working folders
+.vs/
+.vscode/
+
+# ASP.NET Core build outputs
+/wwwroot/dist/
+/wwwroot/lib/
+
+# Publish
+/publish/
+/out/
+/app.publish/
+
+# JetBrains Rider
+.idea/
+
+# Environment and secrets
+appsettings.Development.json
+appsettings.Local.json
+*.env
+secrets.json
+
+# Entity Framework Migrations history
+_ReSharper*/
+*.resharper
+*_Resharper.*
